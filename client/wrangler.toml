@@ -1,0 +1,19 @@
+name = "build-australia"
+compatibility_date = "2024-11-19"
+
+[build]
+command = "pnpm run build"
+
+[env.production]
+compatibility_date = "2024-11-19"
+
+# TanStack Start builds to .tanstack/start/build/
+# The server output goes to .tanstack/start/build/server/
+# The client assets go to .tanstack/start/build/client-dist/
+
+# Cloudflare Workers will serve the server bundle
+main = ".tanstack/start/build/server/index.js"
+
+# Static assets will be served from the client-dist directory
+[assets]
+bucket = ".tanstack/start/build/client-dist"
