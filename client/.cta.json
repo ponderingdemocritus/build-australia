@@ -1,0 +1,16 @@
+{
+  "projectName": "build australai",
+  "mode": "file-router",
+  "typescript": true,
+  "tailwind": true,
+  "packageManager": "npm",
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "start",
+    "shadcn",
+    "tanstack-query",
+    "table"
+  ]
+}
