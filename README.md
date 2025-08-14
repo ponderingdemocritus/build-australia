@@ -2,7 +2,7 @@
 
 A pre-launch website tracking key performance indicators for Australia's progress across energy, housing, productivity, and innovation.
 
-**🌐 Live Site**: https://build-australia.netlify.app/ (custom domain coming later)
+**🌐 Live Site**: https://build-australia.pages.dev/ (custom domain coming later)
 
 ## Overview
 
@@ -80,9 +80,11 @@ All metrics currently show "Coming Soon" status. To go live:
 
 ## Deployment
 
-The site is deployed via **Netlify** with automatic deployments from the main branch:
-- **Live URL**: https://build-australia.netlify.app/
+The site is deployed via **Cloudflare Pages** with automatic deployments from the main branch:
+- **Live URL**: https://build-australia.pages.dev/
 - **Auto-deploy**: Pushes to `master` trigger automatic builds
+- **Build command**: `npm run build`
+- **Output directory**: `dist`
 - **Custom domain**: Coming soon
 
 ## Contributing
