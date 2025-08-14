@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:data.gov.au)",
+      "WebFetch(domain:api.gov.au)",
+      "Bash(rm:*)",
+      "WebFetch(domain:www.aemc.gov.au)",
+      "WebFetch(domain:energyse.com.au)"
+    ],
+    "deny": []
+  }
+}
