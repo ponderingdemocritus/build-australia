@@ -2,7 +2,7 @@
 
 A pre-launch website tracking key performance indicators for Australia's progress across energy, housing, productivity, and innovation.
 
-**🌐 Live Site**: https://build-australia.pages.dev/ (custom domain coming later)
+**🌐 Live Site**: TBD
 
 ## Overview
 
