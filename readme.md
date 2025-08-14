@@ -17,44 +17,79 @@ Build Australia provides data-driven insights on the metrics that matter most fo
 
 ## Tech Stack
 
+### Client (Frontend)
+
 - **React 18** + **TypeScript**
 - **Vite** for build tooling
-- **React Router** for navigation
+- **TanStack Router** for navigation
+- **TanStack Query** for data fetching
+- **Tailwind CSS** + **shadcn/ui** for styling
 - **CSS Grid** for responsive layouts
-- Clean, semantic HTML with no external dependencies
+
+### Server (Backend)
+
+- **Bun** runtime for data scraping and processing
 
 ## Development
 
+### Client Setup
+
 ```bash
+# Navigate to client directory
+cd client
+
 # Install dependencies
-npm install
+pnpm install
 
 # Start development server
-npm run dev
+pnpm run dev
 
 # Build for production
-npm run build
+pnpm run build
 
 # Preview production build
-npm run preview
+pnpm run preview
+```
+
+### Server Setup
+
+```bash
+# Navigate to server directory
+cd server
+
+# Install dependencies (if any)
+bun install
+
+# Run the scraper
+bun run index.ts
 ```
 
 ## Project Structure
 
 ```
-src/
-├── components/          # Reusable components
-│   ├── Layout.tsx      # Site header/footer
-│   └── MetricCard.tsx  # KPI display cards
-├── pages/              # Route components
-│   ├── Home.tsx        # Main dashboard
-│   ├── About.tsx       # About page
-│   ├── Projects.tsx    # Coming soon page
-│   ├── Essays.tsx      # Coming soon page
-│   └── Newsletter.tsx  # Newsletter signup
-├── data/
-│   └── metrics.ts      # KPI definitions
-└── index.css           # Global styles
+build-australia/
+├── client/                    # Frontend React application
+│   ├── src/
+│   │   ├── components/       # Reusable components
+│   │   │   ├── Header.tsx    # Site header
+│   │   │   ├── MetricCard.tsx # KPI display cards
+│   │   │   └── ui/          # shadcn/ui components
+│   │   ├── routes/          # TanStack Router pages
+│   │   │   ├── home.tsx     # Main dashboard
+│   │   │   ├── about.tsx    # About page
+│   │   │   ├── projects.tsx # Coming soon page
+│   │   │   ├── essays.tsx   # Coming soon page
+│   │   │   └── newsletter.tsx # Newsletter signup
+│   │   ├── data/
+│   │   │   └── metrics.ts   # KPI definitions
+│   │   ├── integrations/    # Third-party integrations
+│   │   │   └── tanstack-query/
+│   │   ├── router.tsx       # Route configuration
+│   │   └── styles.css       # Global styles with Tailwind
+│   ├── package.json
+│   └── vite.config.ts
+└── server/                   # Backend Bun application
+    └── readme.md            # Server documentation
 ```
 
 ## Metrics Tracked
@@ -73,10 +108,11 @@ src/
 
 All metrics currently show "Coming Soon" status. To go live:
 
-1. Update `src/data/metrics.ts` with real data
-2. Add actual source URLs
-3. Update trend indicators
-4. Consider adding historical context and expert quotes
+1. Update `client/src/data/metrics.ts` with real data
+2. Configure the server scraper to fetch live data
+3. Add actual source URLs
+4. Update trend indicators
+5. Consider adding historical context and expert quotes
 
 ## Deployment
 
@@ -84,8 +120,8 @@ The site is deployed via **Cloudflare Pages** with automatic deployments from th
 
 - **Live URL**: https://build-australia.pages.dev/
 - **Auto-deploy**: Pushes to `master` trigger automatic builds
-- **Build command**: `npm run build`
-- **Output directory**: `dist`
+- **Build command**: `cd client && pnpm install && pnpm run build`
+- **Output directory**: `client/dist`
 - **Custom domain**: Coming soon
 
 ## Contributing
