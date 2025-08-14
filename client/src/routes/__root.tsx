@@ -3,19 +3,51 @@ import {
   Scripts,
   createRootRouteWithContext,
 } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanstackDevtools } from "@tanstack/react-devtools";
 
 import Header from "../components/Header";
-
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
 import appCss from "../styles.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
+import React, { useEffect, useState } from "react";
 
 interface MyRouterContext {
   queryClient: QueryClient;
+}
+
+function DevtoolsClientOnly() {
+  const [devtools, setDevtools] = useState<React.ComponentType | null>(null);
+
+  useEffect(() => {
+    // Only load devtools on client side
+    if (typeof window !== 'undefined') {
+      Promise.all([
+        import("@tanstack/react-devtools"),
+        import("@tanstack/react-router-devtools"),
+        import("../integrations/tanstack-query/devtools")
+      ]).then(([reactDevtools, routerDevtools, queryDevtools]) => {
+        const DevtoolsComponent = () => (
+          <reactDevtools.TanstackDevtools
+            config={{
+              position: "bottom-left",
+            }}
+            plugins={[
+              {
+                name: "Tanstack Router",
+                render: React.createElement(routerDevtools.TanStackRouterDevtoolsPanel),
+              },
+              queryDevtools.default,
+            ]}
+          />
+        );
+        setDevtools(() => DevtoolsComponent);
+      }).catch(() => {
+        // Silently fail if devtools can't be loaded
+      });
+    }
+  }, []);
+
+  return devtools ? React.createElement(devtools) : null;
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
@@ -65,18 +97,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </div>
-        <TanstackDevtools
-          config={{
-            position: "bottom-left",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            TanStackQueryDevtools,
-          ]}
-        />
+        {process.env.NODE_ENV === 'development' && <DevtoolsClientOnly />}
         <Scripts />
       </body>
     </html>
