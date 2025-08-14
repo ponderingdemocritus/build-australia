@@ -20,6 +20,14 @@ const config = defineConfig({
   server: {
     port: 3000,
   },
+  ssr: {
+    // Exclude devtools from SSR build to prevent solid-js/web errors
+    external: [
+      "@tanstack/react-devtools",
+      "@tanstack/react-router-devtools", 
+      "@tanstack/react-query-devtools"
+    ],
+  },
 });
 
 export default config;
