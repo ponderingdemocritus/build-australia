@@ -53,17 +53,17 @@ code {
   --font-sans: Libre Baskerville, serif;
   --font-serif: Lora, serif;
   --font-mono: IBM Plex Mono, monospace;
-  --radius: 0.25rem;
-  --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.06);
-  --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.06);
-  --shadow-sm: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-md: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 2px 4px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-lg: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 4px 6px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 8px 10px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-2xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.30);
+  --radius: 0rem;
+  --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
+  --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
+  --shadow-sm: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-md: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 2px 4px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-lg: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 4px 6px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 8px 10px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-2xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
   --tracking-normal: 0em;
-  --spacing: 0.25rem;
+  --spacing: 0.27rem;
 }
 
 .dark {
@@ -102,15 +102,15 @@ code {
   --font-sans: Libre Baskerville, serif;
   --font-serif: Lora, serif;
   --font-mono: IBM Plex Mono, monospace;
-  --radius: 0.25rem;
-  --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.06);
-  --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.06);
-  --shadow-sm: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-md: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 2px 4px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-lg: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 4px 6px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.12), 2px 8px 10px -1px hsl(30 7.8431% 20% / 0.12);
-  --shadow-2xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.30);
+  --radius: 0rem;
+  --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
+  --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
+  --shadow-sm: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 1px 2px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-md: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 2px 4px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-lg: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 4px 6px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00), 2px 8px 10px -1px hsl(30 7.8431% 20% / 0.00);
+  --shadow-2xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.00);
 }
 
 @theme inline {
