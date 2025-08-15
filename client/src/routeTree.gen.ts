@@ -15,6 +15,7 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as EssaysRouteImport } from './routes/essays'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsAustralianInventionsRouteImport } from './routes/projects/australian-inventions'
 
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
@@ -46,6 +47,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsAustralianInventionsRoute =
+  ProjectsAustralianInventionsRouteImport.update({
+    id: '/australian-inventions',
+    path: '/australian-inventions',
+    getParentRoute: () => ProjectsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,7 +60,8 @@ export interface FileRoutesByFullPath {
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
-  '/projects': typeof ProjectsRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +69,8 @@ export interface FileRoutesByTo {
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
-  '/projects': typeof ProjectsRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,13 +79,28 @@ export interface FileRoutesById {
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
-  '/projects': typeof ProjectsRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/essays' | '/home' | '/newsletter' | '/projects'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/essays'
+    | '/home'
+    | '/newsletter'
+    | '/projects'
+    | '/projects/australian-inventions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/essays' | '/home' | '/newsletter' | '/projects'
+  to:
+    | '/'
+    | '/about'
+    | '/essays'
+    | '/home'
+    | '/newsletter'
+    | '/projects'
+    | '/projects/australian-inventions'
   id:
     | '__root__'
     | '/'
@@ -85,6 +109,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/newsletter'
     | '/projects'
+    | '/projects/australian-inventions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -93,7 +118,7 @@ export interface RootRouteChildren {
   EssaysRoute: typeof EssaysRoute
   HomeRoute: typeof HomeRoute
   NewsletterRoute: typeof NewsletterRoute
-  ProjectsRoute: typeof ProjectsRoute
+  ProjectsRoute: typeof ProjectsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -140,8 +165,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/australian-inventions': {
+      id: '/projects/australian-inventions'
+      path: '/australian-inventions'
+      fullPath: '/projects/australian-inventions'
+      preLoaderRoute: typeof ProjectsAustralianInventionsRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
   }
 }
+
+interface ProjectsRouteChildren {
+  ProjectsAustralianInventionsRoute: typeof ProjectsAustralianInventionsRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsAustralianInventionsRoute: ProjectsAustralianInventionsRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -149,7 +193,7 @@ const rootRouteChildren: RootRouteChildren = {
   EssaysRoute: EssaysRoute,
   HomeRoute: HomeRoute,
   NewsletterRoute: NewsletterRoute,
-  ProjectsRoute: ProjectsRoute,
+  ProjectsRoute: ProjectsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
