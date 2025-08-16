@@ -19,12 +19,15 @@ function DevtoolsClientOnly() {
   const [devtools, setDevtools] = useState<React.ComponentType | null>(null);
 
   useEffect(() => {
-    // Only load devtools on client side
-    if (typeof window !== 'undefined') {
+    // Only load devtools on client side in development. Use dynamic paths to avoid SSR bundling.
+    if (typeof window !== 'undefined' && import.meta.env.DEV) {
+      const rqd = '@tanstack/react-devtools';
+      const rrd = '@tanstack/react-router-devtools';
+      const qd = '../integrations/tanstack-query/devtools';
       Promise.all([
-        import("@tanstack/react-devtools"),
-        import("@tanstack/react-router-devtools"),
-        import("../integrations/tanstack-query/devtools")
+        import(/* @vite-ignore */ rqd),
+        import(/* @vite-ignore */ rrd),
+        import(/* @vite-ignore */ qd)
       ]).then(([reactDevtools, routerDevtools, queryDevtools]) => {
         const DevtoolsComponent = () => (
           <reactDevtools.TanstackDevtools

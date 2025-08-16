@@ -15,7 +15,10 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as EssaysRouteImport } from './routes/essays'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsPoliticianTrackerRouteImport } from './routes/projects/politician-tracker'
+import { Route as ProjectsPartyCommitmentTrackerRouteImport } from './routes/projects/party-commitment-tracker'
 import { Route as ProjectsAustralianInventionsRouteImport } from './routes/projects/australian-inventions'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
@@ -47,12 +50,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsPoliticianTrackerRoute =
+  ProjectsPoliticianTrackerRouteImport.update({
+    id: '/politician-tracker',
+    path: '/politician-tracker',
+    getParentRoute: () => ProjectsRoute,
+  } as any)
+const ProjectsPartyCommitmentTrackerRoute =
+  ProjectsPartyCommitmentTrackerRouteImport.update({
+    id: '/party-commitment-tracker',
+    path: '/party-commitment-tracker',
+    getParentRoute: () => ProjectsRoute,
+  } as any)
 const ProjectsAustralianInventionsRoute =
   ProjectsAustralianInventionsRouteImport.update({
     id: '/australian-inventions',
     path: '/australian-inventions',
     getParentRoute: () => ProjectsRoute,
   } as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProjectsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,7 +81,10 @@ export interface FileRoutesByFullPath {
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
+  '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
+  '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,7 +93,10 @@ export interface FileRoutesByTo {
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
+  '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
+  '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,7 +106,10 @@ export interface FileRoutesById {
   '/home': typeof HomeRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
+  '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
+  '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,7 +120,10 @@ export interface FileRouteTypes {
     | '/home'
     | '/newsletter'
     | '/projects'
+    | '/projects/$slug'
     | '/projects/australian-inventions'
+    | '/projects/party-commitment-tracker'
+    | '/projects/politician-tracker'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,7 +132,10 @@ export interface FileRouteTypes {
     | '/home'
     | '/newsletter'
     | '/projects'
+    | '/projects/$slug'
     | '/projects/australian-inventions'
+    | '/projects/party-commitment-tracker'
+    | '/projects/politician-tracker'
   id:
     | '__root__'
     | '/'
@@ -109,7 +144,10 @@ export interface FileRouteTypes {
     | '/home'
     | '/newsletter'
     | '/projects'
+    | '/projects/$slug'
     | '/projects/australian-inventions'
+    | '/projects/party-commitment-tracker'
+    | '/projects/politician-tracker'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,6 +203,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/politician-tracker': {
+      id: '/projects/politician-tracker'
+      path: '/politician-tracker'
+      fullPath: '/projects/politician-tracker'
+      preLoaderRoute: typeof ProjectsPoliticianTrackerRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
+    '/projects/party-commitment-tracker': {
+      id: '/projects/party-commitment-tracker'
+      path: '/party-commitment-tracker'
+      fullPath: '/projects/party-commitment-tracker'
+      preLoaderRoute: typeof ProjectsPartyCommitmentTrackerRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
     '/projects/australian-inventions': {
       id: '/projects/australian-inventions'
       path: '/australian-inventions'
@@ -172,15 +224,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsAustralianInventionsRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
   }
 }
 
 interface ProjectsRouteChildren {
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsAustralianInventionsRoute: typeof ProjectsAustralianInventionsRoute
+  ProjectsPartyCommitmentTrackerRoute: typeof ProjectsPartyCommitmentTrackerRoute
+  ProjectsPoliticianTrackerRoute: typeof ProjectsPoliticianTrackerRoute
 }
 
 const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsAustralianInventionsRoute: ProjectsAustralianInventionsRoute,
+  ProjectsPartyCommitmentTrackerRoute: ProjectsPartyCommitmentTrackerRoute,
+  ProjectsPoliticianTrackerRoute: ProjectsPoliticianTrackerRoute,
 }
 
 const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
