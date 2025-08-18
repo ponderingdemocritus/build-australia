@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { InteractiveTimeline } from "../../projects/australian-inventions";
+import { InteractiveTimeline } from "../../components/InteractiveTimeline";
 
 export const Route = createFileRoute("/projects/australian-inventions")({
   component: AustralianInventions,

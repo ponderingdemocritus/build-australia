@@ -1,5 +1,5 @@
-import { Button } from "../../../components/ui/button";
-import { categories } from "../../../data/australian-inventions";
+import { Button } from "./ui/button";
+import { categories } from "../data/australian-inventions";
 
 interface CategoryFilterProps {
   selectedCategory: string;
@@ -7,13 +7,17 @@ interface CategoryFilterProps {
   inventionCounts: Record<string, number>;
 }
 
-export function CategoryFilter({ selectedCategory, onCategoryChange, inventionCounts }: CategoryFilterProps) {
+export function CategoryFilter({
+  selectedCategory,
+  onCategoryChange,
+  inventionCounts,
+}: CategoryFilterProps) {
   return (
     <div className="flex flex-wrap gap-2 mb-8">
       {categories.map((category) => {
         const count = inventionCounts[category] || 0;
         const isSelected = selectedCategory === category;
-        
+
         return (
           <Button
             key={category}
@@ -24,11 +28,13 @@ export function CategoryFilter({ selectedCategory, onCategoryChange, inventionCo
           >
             {category}
             {category !== "All" && (
-              <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full ${
-                isSelected 
-                  ? 'bg-primary-foreground text-primary' 
-                  : 'bg-muted text-muted-foreground'
-              }`}>
+              <span
+                className={`ml-2 text-xs px-1.5 py-0.5 rounded-full ${
+                  isSelected
+                    ? "bg-primary-foreground text-primary"
+                    : "bg-muted text-muted-foreground"
+                }`}
+              >
                 {count}
               </span>
             )}

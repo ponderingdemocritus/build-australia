@@ -25,7 +25,8 @@ const config = defineConfig({
     external: [
       "@tanstack/react-devtools",
       "@tanstack/react-router-devtools", 
-      "@tanstack/react-query-devtools"
+      "@tanstack/react-query-devtools",
+      "@tanstack/devtools"
     ],
   },
 });
