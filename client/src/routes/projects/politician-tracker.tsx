@@ -8,15 +8,20 @@ import {
 import { Button } from "../../components/ui/button";
 import { PROJECTS_BY_SLUG } from "../../data/projects-registry";
 import {
-  ResponsiveContainer,
   BarChart,
   CartesianGrid,
   XAxis,
   YAxis,
-  Tooltip,
   Bar,
-  Legend,
 } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  type ChartConfig,
+} from "../../components/ui/chart";
 
 type MiniSeriesPoint = { month: string; alignment: number };
 
@@ -104,6 +109,13 @@ export const Route = createFileRoute("/projects/politician-tracker")({
 function PoliticianTracker() {
   const project = PROJECTS_BY_SLUG["politician-tracker"];
 
+  const chartConfig = {
+    alignment: {
+      label: "Alignment %",
+      color: "var(--chart-1)",
+    },
+  } satisfies ChartConfig;
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-6xl mx-auto space-y-8">
@@ -115,7 +127,7 @@ function PoliticianTracker() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full">
+            <span className="bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded-full">
               Example
             </span>
             <Link to="/projects">
@@ -169,26 +181,32 @@ function PoliticianTracker() {
                   </div>
                 </div>
 
-                <div className="h-[160px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={p.series}
-                      margin={{ top: 8, right: 16, bottom: 8, left: 8 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="month" />
-                      <YAxis domain={[60, 100]} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar
-                        dataKey="alignment"
-                        name="Alignment %"
-                        fill="#2563eb"
-                        radius={[4, 4, 0, 0]}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
+                <ChartContainer config={chartConfig} className="min-h-[160px] w-full">
+                  <BarChart data={p.series}>
+                    <CartesianGrid vertical={false} />
+                    <XAxis 
+                      dataKey="month"
+                      tickLine={false}
+                      axisLine={false}
+                      tickMargin={8}
+                    />
+                    <YAxis 
+                      domain={[60, 100]}
+                      tickLine={false}
+                      axisLine={false}
+                      tickMargin={8}
+                    />
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <ChartLegend content={<ChartLegendContent />} />
+                    <Bar
+                      dataKey="alignment"
+                      name="Alignment %"
+                      fill="var(--color-alignment)"
+                      fillOpacity={0.8}
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ChartContainer>
 
                 <div className="mt-4 text-xs text-muted-foreground">
                   Data is illustrative for demonstration only.

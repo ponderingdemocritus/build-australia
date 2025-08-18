@@ -26,6 +26,18 @@ const chartConfig = {
     label: "Inventions",
     color: "var(--chart-1)",
   },
+  historical: {
+    label: "Historical",
+    color: "var(--chart-2)",
+  },
+  recent: {
+    label: "Recent", 
+    color: "var(--chart-1)",
+  },
+  current: {
+    label: "Current",
+    color: "var(--chart-3)",
+  },
 } satisfies ChartConfig;
 
 export function InventionDensityChart({
@@ -58,10 +70,10 @@ export function InventionDensityChart({
           inventions: inventionList,
           rate: inventionList.length / 10, // per year
           fill: isCurrentDecade
-            ? "var(--chart-3)"
+            ? "var(--color-current)"
             : isRecent
-            ? "var(--chart-1)"
-            : "var(--chart-2)",
+            ? "var(--color-recent)"
+            : "var(--color-historical)",
         };
       })
       .sort((a, b) => parseInt(a.decade) - parseInt(b.decade));

@@ -11,8 +11,6 @@ import {
   CartesianGrid,
   XAxis,
   YAxis,
-  Tooltip,
-  Legend,
   LineChart,
   Line,
   BarChart,
@@ -23,8 +21,15 @@ import {
   PieChart,
   Pie,
   Cell,
-  ResponsiveContainer,
 } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  type ChartConfig,
+} from "../../components/ui/chart";
 
 export const Route = createFileRoute("/projects/$slug")({
   component: ProjectDetail,
@@ -52,10 +57,10 @@ function ProjectDetail() {
             <span
               className={
                 project.status === "Live"
-                  ? "bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                  ? "bg-primary/10 text-primary text-xs px-2 py-1 rounded-full"
                   : project.status === "Example"
-                  ? "bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full"
-                  : "bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full"
+                  ? "bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded-full"
+                  : "bg-muted text-muted-foreground text-xs px-2 py-1 rounded-full"
               }
             >
               {project.status}
@@ -79,11 +84,7 @@ function ProjectDetail() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-[360px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  {renderChart(project)}
-                </ResponsiveContainer>
-              </div>
+              {renderChart(project)}
               {project.chart.notes && project.chart.notes.length > 0 && (
                 <div className="mt-4 text-sm text-muted-foreground">
                   {project.chart.notes.map((n, i) => (
@@ -112,14 +113,32 @@ function ProjectDetail() {
 
 function renderChart(project: ProjectConfig) {
   const c = project.chart!;
-  const colors = [
-    "#2563eb",
-    "#16a34a",
-    "#f59e0b",
-    "#ef4444",
-    "#8b5cf6",
-    "#0ea5e9",
+  
+  // Create chart config with theme colors
+  const chartConfig: ChartConfig = {};
+  const themeColors = [
+    "var(--chart-1)",
+    "var(--chart-2)", 
+    "var(--chart-3)",
+    "var(--chart-4)",
+    "var(--chart-5)",
   ];
+  
+  // Configure series or default keys
+  if (c.series) {
+    c.series.forEach((series, index) => {
+      chartConfig[series.key] = {
+        label: series.name,
+        color: series.color || themeColors[index % themeColors.length],
+      };
+    });
+  } else {
+    const defaultKey = c.yKey || "value";
+    chartConfig[defaultKey] = {
+      label: defaultKey,
+      color: themeColors[0],
+    };
+  }
 
   switch (c.type) {
     case "line": {
@@ -127,47 +146,66 @@ function renderChart(project: ProjectConfig) {
         c.series && c.series.length > 0
           ? c.series
           : [{ key: c.yKey || "value", name: c.yKey || "Value" }]
-      ).map((s, i) => (
+      ).map((s) => (
         <Line
           key={s.key}
           type="monotone"
           dataKey={s.key}
           name={s.name}
-          stroke={s.color || colors[i % colors.length]}
+          stroke={`var(--color-${s.key})`}
           strokeWidth={2}
           dot={false}
         />
       ));
       return (
-        <LineChart
-          data={c.data}
-          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || "year"} />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          {lines}
-        </LineChart>
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <LineChart data={c.data}>
+            <CartesianGrid vertical={false} />
+            <XAxis 
+              dataKey={c.xKey || "year"}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <YAxis 
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            {lines}
+          </LineChart>
+        </ChartContainer>
       );
     }
     case "bar": {
+      const dataKey = c.yKey || (c.series?.[0].key ?? "value");
       return (
-        <BarChart
-          data={c.data}
-          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || "label"} />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Bar
-            dataKey={c.yKey || (c.series?.[0].key ?? "value")}
-            fill={colors[0]}
-          />
-        </BarChart>
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <BarChart data={c.data}>
+            <CartesianGrid vertical={false} />
+            <XAxis 
+              dataKey={c.xKey || "label"}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <YAxis 
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            <Bar
+              dataKey={dataKey}
+              fill={`var(--color-${dataKey})`}
+              fillOpacity={0.8}
+              radius={4}
+            />
+          </BarChart>
+        </ChartContainer>
       );
     }
     case "area": {
@@ -175,94 +213,132 @@ function renderChart(project: ProjectConfig) {
         c.series && c.series.length > 0
           ? c.series
           : [{ key: c.yKey || "value", name: c.yKey || "Value" }]
-      ).map((s, i) => (
+      ).map((s) => (
         <Area
           key={s.key}
           type="monotone"
           dataKey={s.key}
           name={s.name}
-          stroke={s.color || colors[i % colors.length]}
-          fill={s.color || colors[i % colors.length]}
+          stroke={`var(--color-${s.key})`}
+          fill={`var(--color-${s.key})`}
           fillOpacity={0.25}
         />
       ));
       return (
-        <AreaChart
-          data={c.data}
-          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || "year"} />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          {areas}
-        </AreaChart>
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <AreaChart data={c.data}>
+            <CartesianGrid vertical={false} />
+            <XAxis 
+              dataKey={c.xKey || "year"}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <YAxis 
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            {areas}
+          </AreaChart>
+        </ChartContainer>
       );
     }
     case "stackedBar": {
       return (
-        <BarChart
-          data={c.data}
-          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || "label"} />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          {(c.series || []).map((s, i) => (
-            <Bar
-              key={s.key}
-              dataKey={s.key}
-              stackId="a"
-              fill={s.color || colors[i % colors.length]}
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <BarChart data={c.data}>
+            <CartesianGrid vertical={false} />
+            <XAxis 
+              dataKey={c.xKey || "label"}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
             />
-          ))}
-        </BarChart>
+            <YAxis 
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            {(c.series || []).map((s) => (
+              <Bar
+                key={s.key}
+                dataKey={s.key}
+                stackId="a"
+                fill={`var(--color-${s.key})`}
+                fillOpacity={0.8}
+                radius={[0, 0, 4, 4]}
+              />
+            ))}
+          </BarChart>
+        </ChartContainer>
       );
     }
     case "pie": {
+      // For pie charts, add data items to config
+      c.data.forEach((item: any, index: number) => {
+        const key = item.name || `item-${index}`;
+        chartConfig[key] = {
+          label: item.name || `Item ${index + 1}`,
+          color: themeColors[index % themeColors.length],
+        };
+      });
+      
       return (
-        <PieChart>
-          <Tooltip />
-          <Legend />
-          <Pie
-            data={c.data}
-            dataKey="value"
-            nameKey="name"
-            outerRadius={120}
-            label
-          >
-            {c.data.map((_: any, i: number) => (
-              <Cell key={i} fill={colors[i % colors.length]} />
-            ))}
-          </Pie>
-        </PieChart>
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <PieChart>
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            <Pie
+              data={c.data}
+              dataKey="value"
+              nameKey="name"
+              outerRadius={120}
+              label
+            >
+              {c.data.map((entry: any, i: number) => (
+                <Cell key={i} fill={`var(--color-${entry.name || `item-${i}`})`} />
+              ))}
+            </Pie>
+          </PieChart>
+        </ChartContainer>
       );
     }
     case "composed": {
       return (
-        <ComposedChart
-          data={c.data}
-          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || "year"} />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          {(c.series || []).map((s, i) => (
-            <Line
-              key={s.key}
-              type="monotone"
-              dataKey={s.key}
-              name={s.name}
-              stroke={s.color || colors[i % colors.length]}
-              dot={false}
+        <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
+          <ComposedChart data={c.data}>
+            <CartesianGrid vertical={false} />
+            <XAxis 
+              dataKey={c.xKey || "year"}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
             />
-          ))}
-        </ComposedChart>
+            <YAxis 
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            {(c.series || []).map((s) => (
+              <Line
+                key={s.key}
+                type="monotone"
+                dataKey={s.key}
+                name={s.name}
+                stroke={`var(--color-${s.key})`}
+                strokeWidth={2}
+                dot={false}
+              />
+            ))}
+          </ComposedChart>
+        </ChartContainer>
       );
     }
     default:
