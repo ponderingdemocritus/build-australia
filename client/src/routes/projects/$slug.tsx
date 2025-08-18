@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, NotFoundRoute } from "@tanstack/react-router";
 import { PROJECTS_BY_SLUG, ProjectConfig } from "../../data/projects-registry";
 import {
   Card,
@@ -33,15 +33,20 @@ import {
 
 export const Route = createFileRoute("/projects/$slug")({
   component: ProjectDetail,
+  loader: async ({ params }) => {
+    const project = PROJECTS_BY_SLUG[params.slug];
+    return { project };
+  },
+  errorComponent: ({ error }) => {
+    if (error instanceof NotFoundRoute) {
+      return <div>Project not found</div>;
+    }
+    return <div>An error occurred</div>;
+  },
 });
 
 function ProjectDetail() {
-  const { slug } = Route.useParams();
-  const project: ProjectConfig | undefined = PROJECTS_BY_SLUG[slug];
-
-  if (!project) {
-    throw notFound({ resetScroll: true });
-  }
+  const { project } = Route.useLoaderData();
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -113,17 +118,17 @@ function ProjectDetail() {
 
 function renderChart(project: ProjectConfig) {
   const c = project.chart!;
-  
+
   // Create chart config with theme colors
   const chartConfig: ChartConfig = {};
   const themeColors = [
     "var(--chart-1)",
-    "var(--chart-2)", 
+    "var(--chart-2)",
     "var(--chart-3)",
     "var(--chart-4)",
     "var(--chart-5)",
   ];
-  
+
   // Configure series or default keys
   if (c.series) {
     c.series.forEach((series, index) => {
@@ -161,17 +166,13 @@ function renderChart(project: ProjectConfig) {
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <LineChart data={c.data}>
             <CartesianGrid vertical={false} />
-            <XAxis 
+            <XAxis
               dataKey={c.xKey || "year"}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <YAxis 
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             {lines}
@@ -185,17 +186,13 @@ function renderChart(project: ProjectConfig) {
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <BarChart data={c.data}>
             <CartesianGrid vertical={false} />
-            <XAxis 
+            <XAxis
               dataKey={c.xKey || "label"}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <YAxis 
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             <Bar
@@ -228,17 +225,13 @@ function renderChart(project: ProjectConfig) {
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <AreaChart data={c.data}>
             <CartesianGrid vertical={false} />
-            <XAxis 
+            <XAxis
               dataKey={c.xKey || "year"}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <YAxis 
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             {areas}
@@ -251,17 +244,13 @@ function renderChart(project: ProjectConfig) {
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <BarChart data={c.data}>
             <CartesianGrid vertical={false} />
-            <XAxis 
+            <XAxis
               dataKey={c.xKey || "label"}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <YAxis 
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             {(c.series || []).map((s) => (
@@ -287,7 +276,7 @@ function renderChart(project: ProjectConfig) {
           color: themeColors[index % themeColors.length],
         };
       });
-      
+
       return (
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <PieChart>
@@ -301,7 +290,10 @@ function renderChart(project: ProjectConfig) {
               label
             >
               {c.data.map((entry: any, i: number) => (
-                <Cell key={i} fill={`var(--color-${entry.name || `item-${i}`})`} />
+                <Cell
+                  key={i}
+                  fill={`var(--color-${entry.name || `item-${i}`})`}
+                />
               ))}
             </Pie>
           </PieChart>
@@ -313,17 +305,13 @@ function renderChart(project: ProjectConfig) {
         <ChartContainer config={chartConfig} className="min-h-[360px] w-full">
           <ComposedChart data={c.data}>
             <CartesianGrid vertical={false} />
-            <XAxis 
+            <XAxis
               dataKey={c.xKey || "year"}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <YAxis 
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             {(c.series || []).map((s) => (
