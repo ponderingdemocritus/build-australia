@@ -69,7 +69,7 @@ importers:
         specifier: ^19.0.0
         version: 19.1.1(react@19.1.1)
       recharts:
-        specifier: ^2.12.7
+        specifier: ^2.15.4
         version: 2.15.4(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       tailwind-merge:
         specifier: ^3.0.2

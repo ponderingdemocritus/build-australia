@@ -1,6 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PROJECTS_BY_SLUG, ProjectConfig } from "../../data/projects-registry";
-import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../../components/ui/card";
 import { Button } from "../../components/ui/button";
 import {
   CartesianGrid,
@@ -39,7 +44,9 @@ function ProjectDetail() {
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-3xl font-bold mb-2">{project.title}</h1>
-            <p className="text-muted-foreground max-w-3xl">{project.description}</p>
+            <p className="text-muted-foreground max-w-3xl">
+              {project.description}
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <span
@@ -106,35 +113,38 @@ function ProjectDetail() {
 function renderChart(project: ProjectConfig) {
   const c = project.chart!;
   const colors = [
-    '#2563eb',
-    '#16a34a',
-    '#f59e0b',
-    '#ef4444',
-    '#8b5cf6',
-    '#0ea5e9',
+    "#2563eb",
+    "#16a34a",
+    "#f59e0b",
+    "#ef4444",
+    "#8b5cf6",
+    "#0ea5e9",
   ];
 
   switch (c.type) {
-    case 'line': {
-      const lines = (c.series && c.series.length > 0
-        ? c.series
-        : [{ key: c.yKey || 'value', name: c.yKey || 'Value' }]).map(
-        (s, i) => (
-          <Line
-            key={s.key}
-            type="monotone"
-            dataKey={s.key}
-            name={s.name}
-            stroke={s.color || colors[i % colors.length]}
-            strokeWidth={2}
-            dot={false}
-          />
-        ),
-      );
+    case "line": {
+      const lines = (
+        c.series && c.series.length > 0
+          ? c.series
+          : [{ key: c.yKey || "value", name: c.yKey || "Value" }]
+      ).map((s, i) => (
+        <Line
+          key={s.key}
+          type="monotone"
+          dataKey={s.key}
+          name={s.name}
+          stroke={s.color || colors[i % colors.length]}
+          strokeWidth={2}
+          dot={false}
+        />
+      ));
       return (
-        <LineChart data={c.data} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+        <LineChart
+          data={c.data}
+          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || 'year'} />
+          <XAxis dataKey={c.xKey || "year"} />
           <YAxis />
           <Tooltip />
           <Legend />
@@ -142,22 +152,30 @@ function renderChart(project: ProjectConfig) {
         </LineChart>
       );
     }
-    case 'bar': {
+    case "bar": {
       return (
-        <BarChart data={c.data} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+        <BarChart
+          data={c.data}
+          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || 'label'} />
+          <XAxis dataKey={c.xKey || "label"} />
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar dataKey={c.yKey || (c.series?.[0].key ?? 'value')} fill={colors[0]} />
+          <Bar
+            dataKey={c.yKey || (c.series?.[0].key ?? "value")}
+            fill={colors[0]}
+          />
         </BarChart>
       );
     }
-    case 'area': {
-      const areas = (c.series && c.series.length > 0
-        ? c.series
-        : [{ key: c.yKey || 'value', name: c.yKey || 'Value' }]).map((s, i) => (
+    case "area": {
+      const areas = (
+        c.series && c.series.length > 0
+          ? c.series
+          : [{ key: c.yKey || "value", name: c.yKey || "Value" }]
+      ).map((s, i) => (
         <Area
           key={s.key}
           type="monotone"
@@ -169,9 +187,12 @@ function renderChart(project: ProjectConfig) {
         />
       ));
       return (
-        <AreaChart data={c.data} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+        <AreaChart
+          data={c.data}
+          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || 'year'} />
+          <XAxis dataKey={c.xKey || "year"} />
           <YAxis />
           <Tooltip />
           <Legend />
@@ -179,26 +200,40 @@ function renderChart(project: ProjectConfig) {
         </AreaChart>
       );
     }
-    case 'stackedBar': {
+    case "stackedBar": {
       return (
-        <BarChart data={c.data} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+        <BarChart
+          data={c.data}
+          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || 'label'} />
+          <XAxis dataKey={c.xKey || "label"} />
           <YAxis />
           <Tooltip />
           <Legend />
           {(c.series || []).map((s, i) => (
-            <Bar key={s.key} dataKey={s.key} stackId="a" fill={s.color || colors[i % colors.length]} />
+            <Bar
+              key={s.key}
+              dataKey={s.key}
+              stackId="a"
+              fill={s.color || colors[i % colors.length]}
+            />
           ))}
         </BarChart>
       );
     }
-    case 'pie': {
+    case "pie": {
       return (
         <PieChart>
           <Tooltip />
           <Legend />
-          <Pie data={c.data} dataKey="value" nameKey="name" outerRadius={120} label>
+          <Pie
+            data={c.data}
+            dataKey="value"
+            nameKey="name"
+            outerRadius={120}
+            label
+          >
             {c.data.map((_: any, i: number) => (
               <Cell key={i} fill={colors[i % colors.length]} />
             ))}
@@ -206,16 +241,26 @@ function renderChart(project: ProjectConfig) {
         </PieChart>
       );
     }
-    case 'composed': {
+    case "composed": {
       return (
-        <ComposedChart data={c.data} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+        <ComposedChart
+          data={c.data}
+          margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={c.xKey || 'year'} />
+          <XAxis dataKey={c.xKey || "year"} />
           <YAxis />
           <Tooltip />
           <Legend />
           {(c.series || []).map((s, i) => (
-            <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color || colors[i % colors.length]} dot={false} />
+            <Line
+              key={s.key}
+              type="monotone"
+              dataKey={s.key}
+              name={s.name}
+              stroke={s.color || colors[i % colors.length]}
+              dot={false}
+            />
           ))}
         </ComposedChart>
       );
@@ -224,5 +269,3 @@ function renderChart(project: ProjectConfig) {
       return null;
   }
 }
-
-
