@@ -21,12 +21,6 @@ export default function Header() {
               Projects
             </Link>
             <Link
-              to="/essays"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Essays
-            </Link>
-            <Link
               to="/about"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >

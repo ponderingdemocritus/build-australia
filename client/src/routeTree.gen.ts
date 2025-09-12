@@ -15,10 +15,16 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as EssaysRouteImport } from './routes/essays'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsWhatCanAustraliaBuildRouteImport } from './routes/projects/what-can-australia-build'
 import { Route as ProjectsPoliticianTrackerRouteImport } from './routes/projects/politician-tracker'
 import { Route as ProjectsPartyCommitmentTrackerRouteImport } from './routes/projects/party-commitment-tracker'
 import { Route as ProjectsAustralianInventionsRouteImport } from './routes/projects/australian-inventions'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as ProjectsWhatCanAustraliaBuildSubmitRouteImport } from './routes/projects/what-can-australia-build/submit'
+import { Route as ProjectsWhatCanAustraliaBuildSearchRouteImport } from './routes/projects/what-can-australia-build/search'
+import { Route as ProjectsWhatCanAustraliaBuildDatabaseRouteImport } from './routes/projects/what-can-australia-build/database'
+import { Route as ProjectsWhatCanAustraliaBuildAboutRouteImport } from './routes/projects/what-can-australia-build/about'
+import { Route as ProjectsWhatCanAustraliaBuildProductIdRouteImport } from './routes/projects/what-can-australia-build/product/$id'
 
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
@@ -50,6 +56,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsWhatCanAustraliaBuildRoute =
+  ProjectsWhatCanAustraliaBuildRouteImport.update({
+    id: '/what-can-australia-build',
+    path: '/what-can-australia-build',
+    getParentRoute: () => ProjectsRoute,
+  } as any)
 const ProjectsPoliticianTrackerRoute =
   ProjectsPoliticianTrackerRouteImport.update({
     id: '/politician-tracker',
@@ -73,6 +85,36 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const ProjectsWhatCanAustraliaBuildSubmitRoute =
+  ProjectsWhatCanAustraliaBuildSubmitRouteImport.update({
+    id: '/submit',
+    path: '/submit',
+    getParentRoute: () => ProjectsWhatCanAustraliaBuildRoute,
+  } as any)
+const ProjectsWhatCanAustraliaBuildSearchRoute =
+  ProjectsWhatCanAustraliaBuildSearchRouteImport.update({
+    id: '/search',
+    path: '/search',
+    getParentRoute: () => ProjectsWhatCanAustraliaBuildRoute,
+  } as any)
+const ProjectsWhatCanAustraliaBuildDatabaseRoute =
+  ProjectsWhatCanAustraliaBuildDatabaseRouteImport.update({
+    id: '/database',
+    path: '/database',
+    getParentRoute: () => ProjectsWhatCanAustraliaBuildRoute,
+  } as any)
+const ProjectsWhatCanAustraliaBuildAboutRoute =
+  ProjectsWhatCanAustraliaBuildAboutRouteImport.update({
+    id: '/about',
+    path: '/about',
+    getParentRoute: () => ProjectsWhatCanAustraliaBuildRoute,
+  } as any)
+const ProjectsWhatCanAustraliaBuildProductIdRoute =
+  ProjectsWhatCanAustraliaBuildProductIdRouteImport.update({
+    id: '/product/$id',
+    path: '/product/$id',
+    getParentRoute: () => ProjectsWhatCanAustraliaBuildRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -85,6 +127,12 @@ export interface FileRoutesByFullPath {
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
   '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
   '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
+  '/projects/what-can-australia-build': typeof ProjectsWhatCanAustraliaBuildRouteWithChildren
+  '/projects/what-can-australia-build/about': typeof ProjectsWhatCanAustraliaBuildAboutRoute
+  '/projects/what-can-australia-build/database': typeof ProjectsWhatCanAustraliaBuildDatabaseRoute
+  '/projects/what-can-australia-build/search': typeof ProjectsWhatCanAustraliaBuildSearchRoute
+  '/projects/what-can-australia-build/submit': typeof ProjectsWhatCanAustraliaBuildSubmitRoute
+  '/projects/what-can-australia-build/product/$id': typeof ProjectsWhatCanAustraliaBuildProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -97,6 +145,12 @@ export interface FileRoutesByTo {
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
   '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
   '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
+  '/projects/what-can-australia-build': typeof ProjectsWhatCanAustraliaBuildRouteWithChildren
+  '/projects/what-can-australia-build/about': typeof ProjectsWhatCanAustraliaBuildAboutRoute
+  '/projects/what-can-australia-build/database': typeof ProjectsWhatCanAustraliaBuildDatabaseRoute
+  '/projects/what-can-australia-build/search': typeof ProjectsWhatCanAustraliaBuildSearchRoute
+  '/projects/what-can-australia-build/submit': typeof ProjectsWhatCanAustraliaBuildSubmitRoute
+  '/projects/what-can-australia-build/product/$id': typeof ProjectsWhatCanAustraliaBuildProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -110,6 +164,12 @@ export interface FileRoutesById {
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
   '/projects/party-commitment-tracker': typeof ProjectsPartyCommitmentTrackerRoute
   '/projects/politician-tracker': typeof ProjectsPoliticianTrackerRoute
+  '/projects/what-can-australia-build': typeof ProjectsWhatCanAustraliaBuildRouteWithChildren
+  '/projects/what-can-australia-build/about': typeof ProjectsWhatCanAustraliaBuildAboutRoute
+  '/projects/what-can-australia-build/database': typeof ProjectsWhatCanAustraliaBuildDatabaseRoute
+  '/projects/what-can-australia-build/search': typeof ProjectsWhatCanAustraliaBuildSearchRoute
+  '/projects/what-can-australia-build/submit': typeof ProjectsWhatCanAustraliaBuildSubmitRoute
+  '/projects/what-can-australia-build/product/$id': typeof ProjectsWhatCanAustraliaBuildProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -124,6 +184,12 @@ export interface FileRouteTypes {
     | '/projects/australian-inventions'
     | '/projects/party-commitment-tracker'
     | '/projects/politician-tracker'
+    | '/projects/what-can-australia-build'
+    | '/projects/what-can-australia-build/about'
+    | '/projects/what-can-australia-build/database'
+    | '/projects/what-can-australia-build/search'
+    | '/projects/what-can-australia-build/submit'
+    | '/projects/what-can-australia-build/product/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -136,6 +202,12 @@ export interface FileRouteTypes {
     | '/projects/australian-inventions'
     | '/projects/party-commitment-tracker'
     | '/projects/politician-tracker'
+    | '/projects/what-can-australia-build'
+    | '/projects/what-can-australia-build/about'
+    | '/projects/what-can-australia-build/database'
+    | '/projects/what-can-australia-build/search'
+    | '/projects/what-can-australia-build/submit'
+    | '/projects/what-can-australia-build/product/$id'
   id:
     | '__root__'
     | '/'
@@ -148,6 +220,12 @@ export interface FileRouteTypes {
     | '/projects/australian-inventions'
     | '/projects/party-commitment-tracker'
     | '/projects/politician-tracker'
+    | '/projects/what-can-australia-build'
+    | '/projects/what-can-australia-build/about'
+    | '/projects/what-can-australia-build/database'
+    | '/projects/what-can-australia-build/search'
+    | '/projects/what-can-australia-build/submit'
+    | '/projects/what-can-australia-build/product/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -203,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/what-can-australia-build': {
+      id: '/projects/what-can-australia-build'
+      path: '/what-can-australia-build'
+      fullPath: '/projects/what-can-australia-build'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
     '/projects/politician-tracker': {
       id: '/projects/politician-tracker'
       path: '/politician-tracker'
@@ -231,14 +316,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/projects/what-can-australia-build/submit': {
+      id: '/projects/what-can-australia-build/submit'
+      path: '/submit'
+      fullPath: '/projects/what-can-australia-build/submit'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildSubmitRouteImport
+      parentRoute: typeof ProjectsWhatCanAustraliaBuildRoute
+    }
+    '/projects/what-can-australia-build/search': {
+      id: '/projects/what-can-australia-build/search'
+      path: '/search'
+      fullPath: '/projects/what-can-australia-build/search'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildSearchRouteImport
+      parentRoute: typeof ProjectsWhatCanAustraliaBuildRoute
+    }
+    '/projects/what-can-australia-build/database': {
+      id: '/projects/what-can-australia-build/database'
+      path: '/database'
+      fullPath: '/projects/what-can-australia-build/database'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildDatabaseRouteImport
+      parentRoute: typeof ProjectsWhatCanAustraliaBuildRoute
+    }
+    '/projects/what-can-australia-build/about': {
+      id: '/projects/what-can-australia-build/about'
+      path: '/about'
+      fullPath: '/projects/what-can-australia-build/about'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildAboutRouteImport
+      parentRoute: typeof ProjectsWhatCanAustraliaBuildRoute
+    }
+    '/projects/what-can-australia-build/product/$id': {
+      id: '/projects/what-can-australia-build/product/$id'
+      path: '/product/$id'
+      fullPath: '/projects/what-can-australia-build/product/$id'
+      preLoaderRoute: typeof ProjectsWhatCanAustraliaBuildProductIdRouteImport
+      parentRoute: typeof ProjectsWhatCanAustraliaBuildRoute
+    }
   }
 }
+
+interface ProjectsWhatCanAustraliaBuildRouteChildren {
+  ProjectsWhatCanAustraliaBuildAboutRoute: typeof ProjectsWhatCanAustraliaBuildAboutRoute
+  ProjectsWhatCanAustraliaBuildDatabaseRoute: typeof ProjectsWhatCanAustraliaBuildDatabaseRoute
+  ProjectsWhatCanAustraliaBuildSearchRoute: typeof ProjectsWhatCanAustraliaBuildSearchRoute
+  ProjectsWhatCanAustraliaBuildSubmitRoute: typeof ProjectsWhatCanAustraliaBuildSubmitRoute
+  ProjectsWhatCanAustraliaBuildProductIdRoute: typeof ProjectsWhatCanAustraliaBuildProductIdRoute
+}
+
+const ProjectsWhatCanAustraliaBuildRouteChildren: ProjectsWhatCanAustraliaBuildRouteChildren =
+  {
+    ProjectsWhatCanAustraliaBuildAboutRoute:
+      ProjectsWhatCanAustraliaBuildAboutRoute,
+    ProjectsWhatCanAustraliaBuildDatabaseRoute:
+      ProjectsWhatCanAustraliaBuildDatabaseRoute,
+    ProjectsWhatCanAustraliaBuildSearchRoute:
+      ProjectsWhatCanAustraliaBuildSearchRoute,
+    ProjectsWhatCanAustraliaBuildSubmitRoute:
+      ProjectsWhatCanAustraliaBuildSubmitRoute,
+    ProjectsWhatCanAustraliaBuildProductIdRoute:
+      ProjectsWhatCanAustraliaBuildProductIdRoute,
+  }
+
+const ProjectsWhatCanAustraliaBuildRouteWithChildren =
+  ProjectsWhatCanAustraliaBuildRoute._addFileChildren(
+    ProjectsWhatCanAustraliaBuildRouteChildren,
+  )
 
 interface ProjectsRouteChildren {
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsAustralianInventionsRoute: typeof ProjectsAustralianInventionsRoute
   ProjectsPartyCommitmentTrackerRoute: typeof ProjectsPartyCommitmentTrackerRoute
   ProjectsPoliticianTrackerRoute: typeof ProjectsPoliticianTrackerRoute
+  ProjectsWhatCanAustraliaBuildRoute: typeof ProjectsWhatCanAustraliaBuildRouteWithChildren
 }
 
 const ProjectsRouteChildren: ProjectsRouteChildren = {
@@ -246,6 +394,8 @@ const ProjectsRouteChildren: ProjectsRouteChildren = {
   ProjectsAustralianInventionsRoute: ProjectsAustralianInventionsRoute,
   ProjectsPartyCommitmentTrackerRoute: ProjectsPartyCommitmentTrackerRoute,
   ProjectsPoliticianTrackerRoute: ProjectsPoliticianTrackerRoute,
+  ProjectsWhatCanAustraliaBuildRoute:
+    ProjectsWhatCanAustraliaBuildRouteWithChildren,
 }
 
 const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(

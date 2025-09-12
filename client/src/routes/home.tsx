@@ -1,6 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import MetricCard from "../components/MetricCard";
-import { keyMetrics } from "../data/metrics";
 import { Button } from "../components/ui/button";
 
 export const Route = createFileRoute("/home")({
@@ -8,7 +6,6 @@ export const Route = createFileRoute("/home")({
 });
 
 function Home() {
-  const featuredMetrics = keyMetrics;
 
   return (
     <div className="min-h-screen">
@@ -54,25 +51,6 @@ function Home() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-accent/5 to-transparent" />
       </section>
 
-      {/* Metrics Section */}
-      <section className="container mx-auto px-6 py-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-light mb-4">
-              Key Performance Indicators
-            </h2>
-            <p className="text-muted-foreground text-lg font-light">
-              Real-time metrics tracking Australia's progress
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredMetrics.map((metric) => (
-              <MetricCard key={metric.id} metric={metric} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Call to Action Section */}
       <section className="border-t">
