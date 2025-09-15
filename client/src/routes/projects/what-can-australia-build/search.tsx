@@ -78,19 +78,19 @@ function SearchResultsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Searching...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Searching...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header with search */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-card border-b">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
             <Link to="/projects/what-can-australia-build">
@@ -117,7 +117,6 @@ function SearchResultsPage() {
             <Button
               onClick={handleNewSearch}
               disabled={!searchQuery.trim() || searchQuery === q}
-              className="bg-orange-600 hover:bg-orange-700"
             >
               Search
             </Button>
@@ -130,19 +129,19 @@ function SearchResultsPage() {
           /* Results Found */
           <div className="space-y-6">
             {results.map((product) => (
-              <div key={product.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+              <div key={product.id} className="bg-card rounded-lg border p-6">
                 {/* Product Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div className="text-2xl">{product.icon || '📦'}</div>
                     <div>
-                      <h2 className="text-xl font-bold text-gray-900">{product.name}</h2>
-                      <p className="text-sm text-gray-600">{product.category}</p>
+                      <h2 className="text-xl font-bold">{product.name}</h2>
+                      <p className="text-sm text-muted-foreground">{product.category}</p>
                     </div>
                   </div>
                   
                   <div className="text-right">
-                    <p className="text-sm text-gray-600 mb-1">Built in Australia?</p>
+                    <p className="text-sm text-muted-foreground mb-1">Built in Australia?</p>
                     <Badge className={getBuildStatusColor(product.builtInAustralia)}>
                       {getBuildStatusText(product.builtInAustralia)}
                     </Badge>
@@ -151,38 +150,38 @@ function SearchResultsPage() {
 
                 {/* Context */}
                 <div className="mb-4">
-                  <p className="text-gray-700 leading-relaxed">{product.context}</p>
+                  <p className="text-foreground leading-relaxed">{product.context}</p>
                 </div>
 
                 {/* Manufacturers */}
                 {product.manufacturers.length > 0 && (
                   <div className="mb-6">
-                    <h3 className="font-semibold text-gray-900 mb-3">
+                    <h3 className="font-semibold mb-3">
                       Manufacturers ({product.manufacturers.length})
                     </h3>
                     <div className="grid gap-3">
                       {product.manufacturers.map((manufacturer, index) => (
-                        <div key={manufacturer.id} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div key={manufacturer.id} className="bg-muted/50 rounded-lg p-4 border">
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="font-medium text-gray-900">
+                                <span className="font-medium">
                                   {index + 1}. {manufacturer.name}
                                 </span>
                                 <a
                                   href={manufacturer.website}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-orange-600 hover:text-orange-700 transition-colors"
+                                  className="text-primary hover:text-primary/80 transition-colors"
                                 >
                                   <ExternalLink className="h-4 w-4" />
                                 </a>
                               </div>
                               {manufacturer.notes && (
-                                <p className="text-sm text-gray-600 mb-1">Notes: {manufacturer.notes}</p>
+                                <p className="text-sm text-muted-foreground mb-1">Notes: {manufacturer.notes}</p>
                               )}
                               {manufacturer.location && (
-                                <p className="text-sm text-gray-500">📍 {manufacturer.location}</p>
+                                <p className="text-sm text-muted-foreground">📍 {manufacturer.location}</p>
                               )}
                             </div>
                           </div>
@@ -193,7 +192,7 @@ function SearchResultsPage() {
                 )}
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
+                <div className="flex flex-wrap gap-3 pt-4 border-t">
                   <Button variant="outline" size="sm" className="flex items-center gap-2">
                     <Flag className="h-4 w-4" />
                     Report issue
@@ -205,8 +204,8 @@ function SearchResultsPage() {
                 </div>
 
                 {/* Icon/Sticker placeholder */}
-                <div className="mt-4 pt-4 border-t border-gray-100">
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
+                <div className="mt-4 pt-4 border-t">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <span>🏷️</span>
                     <span>(GPT-generated sticker/icon 💾 placeholder)</span>
                   </div>
@@ -217,23 +216,23 @@ function SearchResultsPage() {
         ) : (
           /* No Results - "Not Yet Listed" */
           <div className="max-w-2xl mx-auto">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
+            <div className="bg-card rounded-lg border p-8 text-center">
               <div className="text-4xl mb-4">🔍</div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">Not Yet Listed</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-xl font-bold mb-2">Not Yet Listed</h2>
+              <p className="text-muted-foreground mb-6">
                 We don't have this product in the database (yet).
               </p>
               
-              <div className="bg-blue-50 rounded-lg p-4 mb-6 text-left">
-                <h3 className="font-semibold text-blue-900 mb-2">What we did:</h3>
-                <ul className="text-sm text-blue-800 space-y-1">
+              <div className="bg-muted/50 rounded-lg p-4 mb-6 text-left">
+                <h3 className="font-semibold mb-2">What we did:</h3>
+                <ul className="text-sm text-muted-foreground space-y-1">
                   <li>• Logged your search <span className="font-medium">for review/enrichment</span>.</li>
                   <li>• Will attempt automatic research (v2) <span className="font-medium">to populate this item</span>.</li>
                 </ul>
               </div>
 
               <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-3">Want to help?</h3>
+                <h3 className="font-semibold mb-3">Want to help?</h3>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Button variant="outline" className="flex items-center gap-2">
                     <UserPlus className="h-4 w-4" />
@@ -246,8 +245,8 @@ function SearchResultsPage() {
                 </div>
               </div>
 
-              <div className="border-t border-gray-200 pt-6">
-                <h3 className="font-semibold text-gray-900 mb-3">Keep exploring:</h3>
+              <div className="border-t pt-6">
+                <h3 className="font-semibold mb-3">Keep exploring:</h3>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Button
                     onClick={() => navigate({ to: '/projects/what-can-australia-build/database' })}

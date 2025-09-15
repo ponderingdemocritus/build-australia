@@ -47,51 +47,17 @@ function Newsletter() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 py-8 sm:py-12">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold tracking-tight mb-4">Newsletter</h1>
-          <p className="text-xl text-muted-foreground">
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Newsletter</h1>
+          <p className="text-lg sm:text-xl text-muted-foreground px-4">
             Stay updated on Australia's progress with monthly insights, data
             updates, and analysis on the metrics that matter.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>What you'll get:</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>Monthly metric updates with trend analysis</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>
-                    Deep dives into policy changes affecting key indicators
-                  </span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>
-                    Expert commentary on Australia's economic performance
-                  </span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>Early access to new data projects and tools</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>No spam, unsubscribe anytime</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-
+        <div className="max-w-md mx-auto">
           <Card>
             <CardHeader>
               <CardTitle>Subscribe</CardTitle>

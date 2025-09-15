@@ -103,9 +103,9 @@ function DatabasePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-card border-b">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
             <Link to="/projects/what-can-australia-build">
@@ -116,8 +116,8 @@ function DatabasePage() {
             </Link>
             
             <div>
-              <h1 className="text-xl font-bold text-gray-900">Browse Database</h1>
-              <p className="text-sm text-gray-600">
+              <h1 className="text-xl font-bold">Browse Database</h1>
+              <p className="text-sm text-muted-foreground">
                 {filteredProducts.length} of {PRODUCTS.length} products
               </p>
             </div>
@@ -127,10 +127,10 @@ function DatabasePage() {
 
       <div className="container mx-auto px-6 py-8">
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+        <div className="bg-card rounded-lg border p-6 mb-6">
           <div className="flex items-center gap-4 mb-4">
-            <Filter className="h-5 w-5 text-gray-600" />
-            <span className="font-medium text-gray-900">Filters:</span>
+            <Filter className="h-5 w-5 text-muted-foreground" />
+            <span className="font-medium">Filters:</span>
             
             <div className="flex-1 flex items-center gap-4">
               {/* Category Filter */}
@@ -189,7 +189,7 @@ function DatabasePage() {
 
           {/* Search within DB */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
               type="text"
               placeholder="Type to filter..."
@@ -204,26 +204,26 @@ function DatabasePage() {
         </div>
 
         {/* Results Table */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-card rounded-lg border overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
+              <thead className="bg-muted/50 border-b">
                 <tr>
-                  <th className="text-left py-3 px-6 font-semibold text-gray-900">Product</th>
-                  <th className="text-left py-3 px-6 font-semibold text-gray-900">Built in AU</th>
-                  <th className="text-left py-3 px-6 font-semibold text-gray-900">Manufacturers</th>
-                  <th className="text-left py-3 px-6 font-semibold text-gray-900">Details</th>
+                  <th className="text-left py-3 px-6 font-semibold">Product</th>
+                  <th className="text-left py-3 px-6 font-semibold">Built in AU</th>
+                  <th className="text-left py-3 px-6 font-semibold">Manufacturers</th>
+                  <th className="text-left py-3 px-6 font-semibold">Details</th>
                 </tr>
               </thead>
               <tbody>
                 {paginatedProducts.map((product) => (
-                  <tr key={product.id} className="border-b border-gray-100 hover:bg-gray-50">
+                  <tr key={product.id} className="border-b hover:bg-muted/30">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         <span className="text-xl">{product.icon || '📦'}</span>
                         <div>
-                          <div className="font-medium text-gray-900">{product.name}</div>
-                          <div className="text-sm text-gray-600">{product.category}</div>
+                          <div className="font-medium">{product.name}</div>
+                          <div className="text-sm text-muted-foreground">{product.category}</div>
                         </div>
                       </div>
                     </td>
@@ -233,7 +233,7 @@ function DatabasePage() {
                       </Badge>
                     </td>
                     <td className="py-4 px-6">
-                      <span className="text-gray-900 font-medium">
+                      <span className="font-medium">
                         {product.manufacturers.length}
                       </span>
                     </td>
@@ -257,8 +257,8 @@ function DatabasePage() {
           {filteredProducts.length === 0 && (
             <div className="text-center py-12">
               <div className="text-4xl mb-4">🔍</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">No products found</h3>
-              <p className="text-gray-600 mb-4">Try adjusting your filters or search term.</p>
+              <h3 className="text-lg font-semibold mb-2">No products found</h3>
+              <p className="text-muted-foreground mb-4">Try adjusting your filters or search term.</p>
               <Button onClick={clearFilters} variant="outline">
                 Clear all filters
               </Button>
@@ -270,7 +270,7 @@ function DatabasePage() {
         {totalPages > 1 && (
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-muted-foreground">
                 Page: 
               </span>
               <div className="flex gap-1">
@@ -300,7 +300,7 @@ function DatabasePage() {
                 })}
                 
                 {totalPages > 5 && currentPage < totalPages - 2 && (
-                  <span className="px-2 py-1 text-gray-600">...</span>
+                  <span className="px-2 py-1 text-muted-foreground">...</span>
                 )}
                 
                 {currentPage < totalPages && (
@@ -316,7 +316,7 @@ function DatabasePage() {
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">Rows per page:</span>
+              <span className="text-sm text-muted-foreground">Rows per page:</span>
               <Select
                 value={itemsPerPage.toString()}
                 onValueChange={(value) => {

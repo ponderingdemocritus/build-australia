@@ -85,17 +85,50 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col overflow-x-hidden">
           <Header />
           <main className="flex-1">{children}</main>
-          <footer className="border-t bg-background mt-16">
-            <div className="container mx-auto px-4 py-8">
-              <div className="text-center text-sm text-muted-foreground">
-                <p>Building a better Australia through data-driven insights</p>
-                <p className="mt-2">
-                  Data sourced from Australian government agencies and research
-                  institutions
-                </p>
+          <footer className="border-t bg-muted/30 mt-16">
+            <div className="container mx-auto px-6 py-12">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                {/* About */}
+                <div className="md:col-span-2">
+                  <h3 className="font-semibold mb-4">Build Australia</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    A movement to reignite Australian industry, excellence, and ambition. 
+                    We exist to ensure our luck persists for generations to come.
+                  </p>
+                </div>
+                
+                {/* Navigation */}
+                <div>
+                  <h4 className="font-semibold mb-4 text-sm">Navigation</h4>
+                  <div className="space-y-2 text-sm">
+                    <a href="/home" className="block text-muted-foreground hover:text-foreground transition-colors">Home</a>
+                    <a href="/manifesto" className="block text-muted-foreground hover:text-foreground transition-colors">Manifesto</a>
+                    <a href="/projects" className="block text-muted-foreground hover:text-foreground transition-colors">Projects</a>
+                    <a href="/about" className="block text-muted-foreground hover:text-foreground transition-colors">About</a>
+                    <a href="/newsletter" className="block text-muted-foreground hover:text-foreground transition-colors">Newsletter</a>
+                  </div>
+                </div>
+                
+                {/* Social */}
+                <div>
+                  <h4 className="font-semibold mb-4 text-sm">Follow Us</h4>
+                  <div className="space-y-2 text-sm">
+                    <a href="https://linkedin.com/company/build-australia" target="_blank" rel="noopener noreferrer" className="block text-muted-foreground hover:text-foreground transition-colors">LinkedIn</a>
+                    <a href="https://x.com/buildaustralia" target="_blank" rel="noopener noreferrer" className="block text-muted-foreground hover:text-foreground transition-colors">X (Twitter)</a>
+                    <a href="https://instagram.com/buildaustralia" target="_blank" rel="noopener noreferrer" className="block text-muted-foreground hover:text-foreground transition-colors">Instagram</a>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="border-t pt-6 mt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
+                <p>© 2025 Build Australia. All rights reserved.</p>
+                <div className="flex gap-6 mt-4 md:mt-0">
+                  <a href="/newsletter" className="hover:text-foreground transition-colors">Contact</a>
+                  <button className="hover:text-foreground transition-colors">Privacy</button>
+                </div>
               </div>
             </div>
           </footer>

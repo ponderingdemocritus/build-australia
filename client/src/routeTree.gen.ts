@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as EssaysRouteImport } from './routes/essays'
 import { Route as AboutRouteImport } from './routes/about'
@@ -34,6 +35,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
 const NewsletterRoute = NewsletterRouteImport.update({
   id: '/newsletter',
   path: '/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManifestoRoute = ManifestoRouteImport.update({
+  id: '/manifesto',
+  path: '/manifesto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
+  '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
+  '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/essays': typeof EssaysRoute
   '/home': typeof HomeRoute
+  '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/essays'
     | '/home'
+    | '/manifesto'
     | '/newsletter'
     | '/projects'
     | '/projects/$slug'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/essays'
     | '/home'
+    | '/manifesto'
     | '/newsletter'
     | '/projects'
     | '/projects/$slug'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/essays'
     | '/home'
+    | '/manifesto'
     | '/newsletter'
     | '/projects'
     | '/projects/$slug'
@@ -233,6 +245,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   EssaysRoute: typeof EssaysRoute
   HomeRoute: typeof HomeRoute
+  ManifestoRoute: typeof ManifestoRoute
   NewsletterRoute: typeof NewsletterRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
 }
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       path: '/newsletter'
       fullPath: '/newsletter'
       preLoaderRoute: typeof NewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manifesto': {
+      id: '/manifesto'
+      path: '/manifesto'
+      fullPath: '/manifesto'
+      preLoaderRoute: typeof ManifestoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -407,6 +427,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   EssaysRoute: EssaysRoute,
   HomeRoute: HomeRoute,
+  ManifestoRoute: ManifestoRoute,
   NewsletterRoute: NewsletterRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
 }

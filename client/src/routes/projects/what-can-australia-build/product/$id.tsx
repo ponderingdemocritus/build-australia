@@ -20,11 +20,11 @@ function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <div className="text-4xl mb-4">❌</div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Product Not Found</h2>
-          <p className="text-gray-600 mb-4">
+          <h2 className="text-xl font-bold mb-2">Product Not Found</h2>
+          <p className="text-muted-foreground mb-4">
             The product you're looking for doesn't exist in our database.
           </p>
           <Link to="/projects/what-can-australia-build">
@@ -78,9 +78,9 @@ function ProductDetailPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header with search */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-card border-b">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
             <Link to="/projects/what-can-australia-build/database">
@@ -92,7 +92,7 @@ function ProductDetailPage() {
             
             <div className="flex-1 max-w-2xl">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
                   type="text"
                   value={searchQuery}
@@ -107,7 +107,7 @@ function ProductDetailPage() {
             <Button
               onClick={handleSearch}
               disabled={!searchQuery.trim()}
-              className="bg-orange-600 hover:bg-orange-700"
+              className=""
             >
               Search
             </Button>
@@ -117,14 +117,14 @@ function ProductDetailPage() {
 
       <div className="container mx-auto px-6 py-8">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+          <div className="bg-card rounded-lg border p-8">
             {/* Product Header */}
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center gap-4">
                 <div className="text-4xl">{product.icon || '📦'}</div>
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900">{product.name}</h1>
-                  <p className="text-lg text-gray-600">{product.category}</p>
+                  <h1 className="text-3xl font-bold">{product.name}</h1>
+                  <p className="text-lg text-muted-foreground">{product.category}</p>
                 </div>
               </div>
             </div>
@@ -132,7 +132,7 @@ function ProductDetailPage() {
             {/* Build Status */}
             <div className="mb-6">
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-lg font-semibold text-gray-900">Built in Australia?</span>
+                <span className="text-lg font-semibold">Built in Australia?</span>
                 <Badge className={`${getBuildStatusColor()} text-lg px-3 py-1`}>
                   {getBuildStatusText()}
                 </Badge>
@@ -141,39 +141,39 @@ function ProductDetailPage() {
 
             {/* Context */}
             <div className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-3">Context:</h2>
-              <p className="text-gray-700 text-lg leading-relaxed">{product.context}</p>
+              <h2 className="text-xl font-semibold mb-3">Context:</h2>
+              <p className="text-foreground text-lg leading-relaxed">{product.context}</p>
             </div>
 
             {/* Manufacturers */}
             {product.manufacturers.length > 0 && (
               <div className="mb-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">
+                <h2 className="text-xl font-semibold mb-4">
                   Manufacturers ({product.manufacturers.length})
                 </h2>
                 <div className="space-y-4">
                   {product.manufacturers.map((manufacturer) => (
-                    <div key={manufacturer.id} className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div key={manufacturer.id} className="bg-muted/50 rounded-lg p-6 border">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
-                            <h3 className="text-lg font-semibold text-gray-900">
+                            <h3 className="text-lg font-semibold">
                               • {manufacturer.name}
                             </h3>
                             <a
                               href={manufacturer.website}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-orange-600 hover:text-orange-700 transition-colors"
+                              className="text-primary hover:text-primary/80 transition-colors"
                             >
                               <ExternalLink className="h-5 w-5" />
                             </a>
                           </div>
                           {manufacturer.notes && (
-                            <p className="text-gray-600 mb-2">Notes: {manufacturer.notes}</p>
+                            <p className="text-muted-foreground mb-2">Notes: {manufacturer.notes}</p>
                           )}
                           {manufacturer.location && (
-                            <p className="text-gray-500 flex items-center gap-1">
+                            <p className="text-muted-foreground flex items-center gap-1">
                               📍 {manufacturer.location}
                             </p>
                           )}
@@ -189,7 +189,7 @@ function ProductDetailPage() {
             <div className="mb-8">
               <button
                 onClick={() => setShowSources(!showSources)}
-                className="flex items-center gap-2 text-lg font-semibold text-gray-900 hover:text-orange-600 transition-colors"
+                className="flex items-center gap-2 text-lg font-semibold hover:text-primary transition-colors"
               >
                 <span>Notes / Sources</span>
                 {showSources ? (
@@ -200,10 +200,10 @@ function ProductDetailPage() {
               </button>
               
               {showSources && (
-                <div className="mt-4 bg-gray-50 rounded-lg p-4 border border-gray-200">
+                <div className="mt-4 bg-muted/50 rounded-lg p-4 border">
                   <ul className="space-y-2">
                     {mockSources.map((source, index) => (
-                      <li key={index} className="text-gray-700">
+                      <li key={index} className="text-foreground">
                         - {source}
                       </li>
                     ))}
@@ -233,15 +233,15 @@ function ProductDetailPage() {
             </div>
 
             {/* Icon/Sticker */}
-            <div className="pt-6 border-t border-gray-200">
-              <div className="flex items-center gap-2 text-gray-500">
+            <div className="pt-6 border-t">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <span className="text-lg">🏷️</span>
                 <span>Icon/Sticker: [🚌]</span>
               </div>
             </div>
 
             {/* Last Updated */}
-            <div className="mt-4 text-sm text-gray-500">
+            <div className="mt-4 text-sm text-muted-foreground">
               Last updated: {new Date(product.lastUpdated).toLocaleDateString('en-AU', {
                 year: 'numeric',
                 month: 'long',
