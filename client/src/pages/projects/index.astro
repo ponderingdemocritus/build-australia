@@ -1,0 +1,118 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { PROJECTS_BY_GROUP, PROJECT_GROUPS } from '../../data/projects-registry';
+---
+
+<Layout title="Projects & Tools - Build Australia">
+  <div>
+    <!-- Hero Section with Background Image -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/industrial-manufacturing-facility.jpg"
+          alt="Modern Australian industrial facility"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/60"></div>
+      </div>
+
+      <div class="relative z-10 container mx-auto px-4 py-32">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl font-bold mb-6 text-white">Projects & Tools</h1>
+          <p class="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+            Interactive data projects and analysis tools to explore Australia's progress,
+            innovation, and development across various sectors.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 py-12">
+      <div class="max-w-7xl mx-auto">
+        <!-- Grouped Sections -->
+        <div class="space-y-12">
+          {PROJECT_GROUPS.map((group) => {
+            const items = PROJECTS_BY_GROUP[group] || [];
+            if (items.length === 0) return null;
+            return (
+              <section>
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-2xl font-semibold">{group}</h2>
+                  <span class="text-sm text-muted-foreground">{items.length} project{items.length > 1 ? 's' : ''}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((project) => (
+                    <div class="rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow">
+                      <div class="flex flex-col space-y-1.5 p-6">
+                        <div class="flex items-start justify-between">
+                          <h3 class="font-semibold leading-none tracking-tight text-xl">{project.title}</h3>
+                          <span
+                            class={
+                              project.status === 'Live'
+                                ? 'bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full'
+                                : project.status === 'Example'
+                                ? 'bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full'
+                                : 'bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full'
+                            }
+                          >
+                            {project.status}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="p-6 pt-0 space-y-4">
+                        <p class="text-muted-foreground">{project.description}</p>
+                        <div>
+                          <h4 class="font-semibold text-sm mb-2">Features:</h4>
+                          <ul class="text-sm text-muted-foreground space-y-1">
+                            {project.features.slice(0, 3).map((feature) => (
+                              <li class="flex items-center">
+                                <span class="w-1.5 h-1.5 bg-primary rounded-full mr-2"></span>
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <a href={project.path}>
+                          <button class="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-9 px-4 py-2 rounded-md text-sm">
+                            Explore Project
+                          </button>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+
+                  <!-- Coming Soon Card -->
+                  <div class="rounded-xl border-dashed border-2 border-muted bg-card text-card-foreground">
+                    <div class="flex flex-col items-center justify-center h-full py-12 text-center p-6">
+                      <div class="text-4xl mb-4">🚧</div>
+                      <h3 class="font-semibold mb-2">More Projects Coming Soon</h3>
+                      <p class="text-sm text-muted-foreground">
+                        We're working on additional data analysis tools and interactive visualizations
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Project Idea Card -->
+                  <div class="rounded-xl border bg-muted/50 text-card-foreground">
+                    <div class="flex flex-col items-center justify-center h-full py-12 text-center p-6">
+                      <h3 class="text-xl font-semibold mb-4">Have a Project Idea?</h3>
+                      <p class="text-muted-foreground mb-6 text-sm">
+                        We're always looking for new ways to visualize and analyze data that matters to Australia.
+                        Got suggestions for our next project?
+                      </p>
+                      <a href="/newsletter">
+                        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-10 rounded-md px-8 text-sm">
+                          Get In Touch
+                        </button>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

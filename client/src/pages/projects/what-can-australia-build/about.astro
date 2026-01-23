@@ -1,0 +1,167 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="About What can Australia Build? - Build Australia">
+  <div class="min-h-screen bg-background">
+    <!-- Header -->
+    <div class="bg-card border-b">
+      <div class="container mx-auto px-6 py-4">
+        <a href="/projects/what-can-australia-build" class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          Back to Search
+        </a>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-6 py-12">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+          <div class="text-4xl mb-4">🦘</div>
+          <h1 class="text-4xl font-bold mb-4">What can Australia Build?</h1>
+          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+            A tool to help Australians discover what goods are manufactured locally,
+            supporting Australian-made products and industries.
+          </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="bg-card rounded-lg border p-8 mb-8">
+          <div class="flex items-start gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-1 flex-shrink-0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <div>
+              <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+              <p class="text-foreground text-lg leading-relaxed mb-4">
+                For users, "What can Australia Build?" is a tool that lets people learn and realize
+                what goods are built in Australia.
+              </p>
+              <p class="text-foreground text-lg leading-relaxed">
+                Over the long run, we hope this can educate and inspire more Australians to
+                build, buy, and support manufacturing in Australia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- What We Provide -->
+        <div class="bg-card rounded-lg border p-8 mb-8">
+          <div class="flex items-start gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-1 flex-shrink-0"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            <div>
+              <h2 class="text-2xl font-bold mb-4">What We Provide</h2>
+              <ul class="space-y-3 text-foreground text-lg">
+                <li class="flex items-start gap-3">
+                  <span class="text-primary font-bold">•</span>
+                  <span><strong>Searchable database</strong> to show whether products are built in Australia</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-primary font-bold">•</span>
+                  <span><strong>Context and manufacturer links</strong> for Australian-made goods</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-primary font-bold">•</span>
+                  <span><strong>Search logging</strong> for products not yet in our database</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-primary font-bold">•</span>
+                  <span><strong>Browsable database</strong> with filtering by category and build status</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="bg-card rounded-lg border p-8 mb-8">
+          <div class="flex items-start gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-1 flex-shrink-0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div>
+              <h2 class="text-2xl font-bold mb-4">How It Works</h2>
+              <div class="space-y-4">
+                <div class="border-l-4 border-primary/20 pl-4">
+                  <h3 class="font-semibold mb-1">1. Search for a Product</h3>
+                  <p class="text-muted-foreground">
+                    Enter any product you're curious about - chairs, cars, solar panels, or anything else.
+                  </p>
+                </div>
+                <div class="border-l-4 border-primary/20 pl-4">
+                  <h3 class="font-semibold mb-1">2. Discover Australian Makers</h3>
+                  <p class="text-muted-foreground">
+                    If we have it in our database, you'll see whether it's made in Australia, plus links to manufacturers.
+                  </p>
+                </div>
+                <div class="border-l-4 border-primary/20 pl-4">
+                  <h3 class="font-semibold mb-1">3. Help Us Grow</h3>
+                  <p class="text-muted-foreground">
+                    Don't see your product? We log your search and work to add it to our database.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Build Status Legend -->
+        <div class="bg-card rounded-lg border p-8 mb-8">
+          <h2 class="text-2xl font-bold mb-4">Build Status Guide</h2>
+          <div class="grid gap-4">
+            <div class="flex items-center gap-4">
+              <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-semibold">
+                YES
+              </div>
+              <span class="text-foreground">
+                Product is primarily manufactured in Australia with local materials and labor
+              </span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-semibold">
+                MIXED
+              </div>
+              <span class="text-foreground">
+                Product involves Australian manufacturing but may use imported components or materials
+              </span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full font-semibold">
+                NO
+              </div>
+              <span class="text-foreground">
+                Product is not currently manufactured in Australia in any significant way
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Future Plans -->
+        <div class="bg-card rounded-lg border p-8">
+          <div class="flex items-start gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-1 flex-shrink-0"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <div>
+              <h2 class="text-2xl font-bold mb-4">Future Features</h2>
+              <p class="text-foreground text-lg mb-4">
+                We're working on expanding the platform with additional capabilities:
+              </p>
+              <ul class="space-y-2 text-foreground">
+                <li>• Raw materials and supply chain information</li>
+                <li>• Energy usage and environmental impact data</li>
+                <li>• Historical manufacturing trends</li>
+                <li>• Interactive graphs and analytics</li>
+                <li>• Mobile app for "Build Australia" product discovery</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-12">
+          <a href="/projects/what-can-australia-build">
+            <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-10 rounded-md px-8 text-sm">
+              Start Exploring
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

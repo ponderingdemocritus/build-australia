@@ -11,7 +11,9 @@
       "WebSearch",
       "Bash(wrangler deploy:*)",
       "Bash(npx wrangler pages deploy:*)",
-      "Bash(npx wrangler pages:*)"
+      "Bash(npx wrangler pages:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl -s https://build-australia.pages.dev/)"
     ],
     "deny": []
   }

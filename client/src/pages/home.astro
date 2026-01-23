@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { GetInvolvedForm } from '../components/react/GetInvolvedForm';
+---
+
+<Layout title="Build Australia - Tracking Progress">
+  <div class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden min-h-screen flex items-center">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/rocket-landscape.jpg"
+          alt="Rocket landscape representing Australia's ambitious future"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/60"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
+          <!-- Main Heading -->
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-white">
+            Build Australia
+          </h1>
+
+          <!-- Tagline -->
+          <p class="text-white/90 text-lg sm:text-xl md:text-2xl font-light leading-relaxed max-w-4xl mx-auto px-4">
+            This is a call to all who seek a brighter future.
+          </p>
+
+          <!-- Description -->
+          <div class="space-y-4 sm:space-y-6">
+            <p class="text-white/80 text-base sm:text-lg md:text-xl font-light leading-relaxed max-w-4xl mx-auto px-4">
+              It's time to shake Australia out of stagnation, and reignite her
+              industry, excellence and ambition. We believe Australia is the
+              best country in the world, and with enough courage, we can be
+              better still.
+            </p>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center pt-6">
+            <a href="/manifesto">
+              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shadow-xs rounded-full px-8 py-6 text-base w-full sm:w-auto bg-white text-black hover:bg-white/90">
+                Read the manifesto
+              </button>
+            </a>
+            <a href="/about">
+              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 rounded-full px-8 py-6 text-base w-full sm:w-auto border-white text-white bg-transparent hover:bg-white/10 border">
+                About us
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section class="bg-gradient-to-b from-accent/5 to-background">
+      <div class="container mx-auto px-6 py-24">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center space-y-6 mb-12">
+            <h2 class="text-4xl font-semibold">Get Involved</h2>
+            <p class="text-muted-foreground text-xl leading-relaxed">
+              Our community is open and ambitious. We are entrepreneurs,
+              creators, builders. People who believe, who try. High agency,
+              with high expectations that we can build a better Australia.
+            </p>
+          </div>
+
+          <GetInvolvedForm client:load />
+        </div>
+      </div>
+    </section>
+
+    <!-- What Australia Builds Section -->
+    <section class="bg-muted/30">
+      <div class="container mx-auto px-6 py-24">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+          <h2 class="text-4xl font-semibold">What Australia Builds</h2>
+          <p class="text-muted-foreground text-xl leading-relaxed">
+            While many believe Australia's days of manufacturing prowess are
+            behind us, we believe we can write a new chapter. This Codex is an
+            interactive guide to What Australia can Build: an exploration in
+            the abundant resources, connections and capability of our supply
+            chain, innovation and contributions to the global economy.
+          </p>
+          <div class="pt-6">
+            <a href="/projects/what-can-australia-build">
+              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 rounded-full px-8 py-6 text-base">
+                Explore the Codex
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

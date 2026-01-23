@@ -1,0 +1,19 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { ProductDetail } from '../../../../components/react/ProductDetail';
+import { getProductById, PRODUCTS } from '../../../../data/australia-build-database';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { id: product.id },
+  }));
+}
+
+const { id } = Astro.params;
+const product = getProductById(id);
+const title = product ? `${product.name} - What can Australia Build?` : 'Product Not Found';
+---
+
+<Layout title={title}>
+  <ProductDetail productId={id} client:load />
+</Layout>

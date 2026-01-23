@@ -1,0 +1,66 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { ProductExplorerCanvas } from '../../../components/ProductExplorerCanvas';
+---
+
+<Layout title="What can Australia Build? - Build Australia">
+  <div class="min-h-screen bg-background">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-muted/30">
+      <div class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+          <div class="space-y-4">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+              What can Australia build?
+            </h1>
+            <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+              While many believe the days of our manufacturing prowess are in the rear view, this interactive guide helps you explore the connections between our abundant resources, inventiveness, and production capability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Canvas -->
+    <div class="container mx-auto px-6 py-8">
+      <ProductExplorerCanvas client:load />
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="container mx-auto px-6 pb-8">
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          href="/projects/what-can-australia-build/database"
+          class="inline-flex items-center gap-2 px-6 py-3 border rounded-md bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          Browse Database
+        </a>
+
+        <a
+          href="/projects/what-can-australia-build/search"
+          class="inline-flex items-center gap-2 px-6 py-3 border rounded-md bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search
+        </a>
+
+        <a
+          href="/projects/what-can-australia-build/about"
+          class="inline-flex items-center gap-2 px-6 py-3 border rounded-md bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          About
+        </a>
+
+        <a
+          href="/projects/what-can-australia-build/submit"
+          class="inline-flex items-center gap-2 px-6 py-3 border rounded-md bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Submit a manufacturer
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

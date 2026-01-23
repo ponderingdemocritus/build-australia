@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration
+name = "build-australia"
+
+[site]
+bucket = "./dist"

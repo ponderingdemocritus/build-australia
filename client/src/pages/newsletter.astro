@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NewsletterForm } from '../components/react/NewsletterForm';
+---
+
+<Layout title="Newsletter - Build Australia">
+  <div class="container mx-auto px-4 py-8 sm:py-12">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8 sm:mb-12">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Newsletter</h1>
+        <p class="text-lg sm:text-xl text-muted-foreground px-4">
+          Stay updated on Australia's progress with monthly insights, data
+          updates, and analysis on the metrics that matter.
+        </p>
+      </div>
+
+      <NewsletterForm client:load />
+    </div>
+  </div>
+</Layout>
