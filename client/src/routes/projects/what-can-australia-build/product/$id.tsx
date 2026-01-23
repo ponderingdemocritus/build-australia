@@ -2,8 +2,11 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, Search, ExternalLink, Flag, UserPlus, Copy, ChevronDown, ChevronUp } from 'lucide-react'
-import { getProductById, getPopularSearches } from '@/data/australia-build-database'
+import { ArrowLeft, Search, ExternalLink, Flag, UserPlus, Copy, ChevronDown, ChevronUp, Network } from 'lucide-react'
+import { getProductById, getPopularSearches, LINKS, getLinksByProductId } from '@/data/australia-build-database'
+import { getTaxonomyByProductId } from '@/data/taxonomy-structure'
+import { TaxonomyVisualization } from '@/components/TaxonomyVisualization'
+import { SupplyChainCanvas } from '@/components/SupplyChainCanvas'
 import { useState } from 'react'
 
 export const Route = createFileRoute('/projects/what-can-australia-build/product/$id')({
@@ -15,8 +18,10 @@ function ProductDetailPage() {
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [showSources, setShowSources] = useState(false)
+  const [activeTab, setActiveTab] = useState<'overview' | 'canvas' | 'taxonomy'>('overview')
   
   const product = getProductById(id)
+  const taxonomy = getTaxonomyByProductId(id)
 
   if (!product) {
     return (
@@ -52,17 +57,15 @@ function ProductDetailPage() {
 
   const getBuildStatusColor = () => {
     switch (product.builtInAustralia) {
-      case 'YES': return 'bg-green-100 text-green-800'
-      case 'NO': return 'bg-red-100 text-red-800'
-      case 'MIXED': return 'bg-yellow-100 text-yellow-800'
+      case 'Y': return 'bg-green-100 text-green-800'
+      case 'N': return 'bg-red-100 text-red-800'
     }
   }
 
   const getBuildStatusText = () => {
     switch (product.builtInAustralia) {
-      case 'YES': return 'YES'
-      case 'NO': return 'NO'
-      case 'MIXED': return 'MIXED'
+      case 'Y': return 'YES'
+      case 'N': return 'NO'
     }
   }
 
@@ -71,11 +74,8 @@ function ProductDetailPage() {
     // In a real app, show a toast notification here
   }
 
-  // Mock sources/notes for demonstration
-  const mockSources = [
-    'Industry reports 2023-2025',
-    'Gov grants: Vehicle modernisation program'
-  ]
+  // Get real links for this product
+  const productLinks = getLinksByProductId(id)
 
   return (
     <div className="min-h-screen bg-background">
@@ -129,7 +129,51 @@ function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Build Status */}
+            {/* Tab Navigation */}
+            <div className="border-b border-gray-200 mb-6">
+              <nav className="flex space-x-8">
+                <button
+                  onClick={() => setActiveTab('overview')}
+                  className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                    activeTab === 'overview'
+                      ? 'border-blue-500 text-blue-600'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }`}
+                >
+                  Overview
+                </button>
+                {taxonomy && (
+                  <>
+                    <button
+                      onClick={() => setActiveTab('canvas')}
+                      className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center gap-2 ${
+                        activeTab === 'canvas'
+                          ? 'border-blue-500 text-blue-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      }`}
+                    >
+                      <Network className="h-4 w-4" />
+                      Interactive Canvas
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('taxonomy')}
+                      className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center gap-2 ${
+                        activeTab === 'taxonomy'
+                          ? 'border-blue-500 text-blue-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      }`}
+                    >
+                      Supply Chain List
+                    </button>
+                  </>
+                )}
+              </nav>
+            </div>
+
+            {/* Tab Content */}
+            {activeTab === 'overview' && (
+              <div>
+                {/* Build Status */}
             <div className="mb-6">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-lg font-semibold">Built in Australia?</span>
@@ -142,7 +186,7 @@ function ProductDetailPage() {
             {/* Context */}
             <div className="mb-8">
               <h2 className="text-xl font-semibold mb-3">Context:</h2>
-              <p className="text-foreground text-lg leading-relaxed">{product.context}</p>
+              {product.whyNot && <p className="text-foreground text-lg leading-relaxed">{product.whyNot}</p>}
             </div>
 
             {/* Manufacturers */}
@@ -169,8 +213,8 @@ function ProductDetailPage() {
                               <ExternalLink className="h-5 w-5" />
                             </a>
                           </div>
-                          {manufacturer.notes && (
-                            <p className="text-muted-foreground mb-2">Notes: {manufacturer.notes}</p>
+                          {manufacturer.location && (
+                            <p className="text-muted-foreground mb-2">Location: {manufacturer.location}</p>
                           )}
                           {manufacturer.location && (
                             <p className="text-muted-foreground flex items-center gap-1">
@@ -201,13 +245,36 @@ function ProductDetailPage() {
               
               {showSources && (
                 <div className="mt-4 bg-muted/50 rounded-lg p-4 border">
-                  <ul className="space-y-2">
-                    {mockSources.map((source, index) => (
-                      <li key={index} className="text-foreground">
-                        - {source}
-                      </li>
-                    ))}
-                  </ul>
+                  {productLinks.length > 0 ? (
+                    <ul className="space-y-3">
+                      {productLinks.map((link) => (
+                        <li key={link.id} className="text-foreground">
+                          <div className="flex items-start gap-2">
+                            <span className="text-muted-foreground text-sm font-medium mt-0.5">
+                              {link.type}:
+                            </span>
+                            <div>
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary hover:text-primary/80 underline transition-colors"
+                              >
+                                {link.title}
+                              </a>
+                              {link.note && (
+                                <p className="text-sm text-muted-foreground mt-1">
+                                  {link.note}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-muted-foreground">No sources available for this product.</p>
+                  )}
                 </div>
               )}
             </div>
@@ -242,12 +309,34 @@ function ProductDetailPage() {
 
             {/* Last Updated */}
             <div className="mt-4 text-sm text-muted-foreground">
-              Last updated: {new Date(product.lastUpdated).toLocaleDateString('en-AU', {
+              Last verified: {new Date(product.lastVerified).toLocaleDateString('en-AU', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
               })}
             </div>
+              </div>
+            )}
+
+            {/* Canvas Tab Content */}
+            {activeTab === 'canvas' && taxonomy && (
+              <div>
+                <SupplyChainCanvas taxonomy={taxonomy} />
+              </div>
+            )}
+
+            {/* Taxonomy Tab Content */}
+            {activeTab === 'taxonomy' && taxonomy && (
+              <div>
+                <TaxonomyVisualization
+                  taxonomy={taxonomy}
+                  onItemClick={(item) => {
+                    // Could navigate to a specific item detail view or open a modal
+                    console.log('Clicked taxonomy item:', item.name)
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

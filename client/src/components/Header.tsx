@@ -13,34 +13,44 @@ export default function Header() {
             Build Australia
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
+          <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
             <Link
-              to="/projects"
+              to="/manifesto"
               className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block"
             >
-              Projects
+              Manifesto
             </Link>
             <Link
               to="/about"
-              className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block"
             >
               About
             </Link>
             <Link
-              to="/manifesto"
+              to="/projects/what-can-australia-build"
               className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden md:block"
             >
-              Manifesto
+              What Australia Builds
             </Link>
-            <Link to="/newsletter">
-              <Button 
-                variant="default" 
-                size="sm" 
+            <Link
+              to="/newsletter"
+              className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden lg:block"
+            >
+              Get Involved
+            </Link>
+            <a
+              href="https://store.buildaustralia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button
+                variant="default"
+                size="sm"
                 className="rounded-full px-3 sm:px-5 py-2 text-xs sm:text-sm font-medium"
               >
-                Newsletter
+                Store
               </Button>
-            </Link>
+            </a>
           </div>
         </nav>
       </div>

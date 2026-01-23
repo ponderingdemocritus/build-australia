@@ -50,7 +50,7 @@ function DatabasePage() {
       const searchTerm = filters.searchTerm.toLowerCase().trim()
       filtered = filtered.filter(p => 
         p.name.toLowerCase().includes(searchTerm) ||
-        p.context.toLowerCase().includes(searchTerm) ||
+        (p.whyNot && p.whyNot.toLowerCase().includes(searchTerm)) ||
         p.searchTerms.some(term => term.toLowerCase().includes(searchTerm)) ||
         p.manufacturers.some(m => m.name.toLowerCase().includes(searchTerm))
       )
@@ -68,17 +68,15 @@ function DatabasePage() {
 
   const getBuildStatusColor = (status: Product['builtInAustralia']) => {
     switch (status) {
-      case 'YES': return 'bg-green-100 text-green-800'
-      case 'NO': return 'bg-red-100 text-red-800'
-      case 'MIXED': return 'bg-yellow-100 text-yellow-800'
+      case 'Y': return 'bg-green-100 text-green-800'
+      case 'N': return 'bg-red-100 text-red-800'
     }
   }
 
   const getBuildStatusText = (status: Product['builtInAustralia']) => {
     switch (status) {
-      case 'YES': return 'YES'
-      case 'NO': return 'NO'
-      case 'MIXED': return 'MIXED'
+      case 'Y': return 'YES'
+      case 'N': return 'NO'
     }
   }
 

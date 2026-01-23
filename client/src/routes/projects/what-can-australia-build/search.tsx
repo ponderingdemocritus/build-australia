@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { ArrowLeft, Search, ExternalLink, Flag, UserPlus, HelpCircle } from 'lucide-react'
-import { searchProducts, logSearch, getPopularSearches, type Product } from '@/data/australia-build-database'
+import { searchProducts, logSearch, getPopularSearches, getLinksByProductId, type Product } from '@/data/australia-build-database'
 
 interface SearchParams {
   q?: string
@@ -62,17 +62,15 @@ function SearchResultsPage() {
 
   const getBuildStatusColor = (status: Product['builtInAustralia']) => {
     switch (status) {
-      case 'YES': return 'bg-green-100 text-green-800'
-      case 'NO': return 'bg-red-100 text-red-800'
-      case 'MIXED': return 'bg-yellow-100 text-yellow-800'
+      case 'Y': return 'bg-green-100 text-green-800'
+      case 'N': return 'bg-red-100 text-red-800'
     }
   }
 
   const getBuildStatusText = (status: Product['builtInAustralia']) => {
     switch (status) {
-      case 'YES': return 'YES'
-      case 'NO': return 'NO'
-      case 'MIXED': return 'MIXED'
+      case 'Y': return 'YES'
+      case 'N': return 'NO'
     }
   }
 
@@ -150,7 +148,7 @@ function SearchResultsPage() {
 
                 {/* Context */}
                 <div className="mb-4">
-                  <p className="text-foreground leading-relaxed">{product.context}</p>
+                  {product.whyNot && <p className="text-foreground leading-relaxed">{product.whyNot}</p>}
                 </div>
 
                 {/* Manufacturers */}
@@ -177,8 +175,8 @@ function SearchResultsPage() {
                                   <ExternalLink className="h-4 w-4" />
                                 </a>
                               </div>
-                              {manufacturer.notes && (
-                                <p className="text-sm text-muted-foreground mb-1">Notes: {manufacturer.notes}</p>
+                              {manufacturer.location && (
+                                <p className="text-sm text-muted-foreground mb-1">Location: {manufacturer.location}</p>
                               )}
                               {manufacturer.location && (
                                 <p className="text-sm text-muted-foreground">📍 {manufacturer.location}</p>
@@ -190,6 +188,40 @@ function SearchResultsPage() {
                     </div>
                   </div>
                 )}
+
+                {/* Links */}
+                {(() => {
+                  const productLinks = getLinksByProductId(product.id);
+                  return productLinks.length > 0 && (
+                    <div className="mb-4">
+                      <h3 className="font-semibold mb-2">Sources ({productLinks.length})</h3>
+                      <div className="space-y-2">
+                        {productLinks.slice(0, 2).map((link) => (
+                          <div key={link.id} className="text-sm">
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-primary hover:text-primary/80 underline transition-colors"
+                            >
+                              {link.title}
+                            </a>
+                            {link.note && (
+                              <p className="text-xs text-muted-foreground mt-1">
+                                {link.note}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                        {productLinks.length > 2 && (
+                          <p className="text-xs text-muted-foreground">
+                            +{productLinks.length - 2} more sources (view product page for all)
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Action Buttons */}
                 <div className="flex flex-wrap gap-3 pt-4 border-t">

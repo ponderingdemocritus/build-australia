@@ -2,20 +2,33 @@ export interface Manufacturer {
   id: string;
   name: string;
   website: string;
-  notes?: string;
   location?: string;
+  relatedProductId: string;
+  domesticVsExport?: string;
+  dateOfAccess: string;
 }
 
 export interface Product {
   id: string;
   name: string;
   category: string;
-  builtInAustralia: 'YES' | 'NO' | 'MIXED';
-  context: string;
+  builtInAustralia: 'Y' | 'N';
+  companies: string[];
+  articlesLinks: string[];
+  whyNot?: string;
+  lastVerified: string;
   manufacturers: Manufacturer[];
   icon?: string;
   searchTerms: string[];
-  lastUpdated: string;
+}
+
+export interface Link {
+  id: string;
+  type: string;
+  title: string;
+  url: string;
+  relatedProductId: string;
+  note?: string;
 }
 
 export interface SearchLog {
@@ -26,231 +39,1258 @@ export interface SearchLog {
 }
 
 export const PRODUCT_CATEGORIES = [
-  'Furniture',
-  'Vehicles',
-  'Electronics',
-  'Industrial',
-  'Food & Beverage',
-  'Textiles',
-  'Building Materials',
+  'Space',
+  'Transport',
   'Energy',
-  'Medical',
-  'Technology'
+  'Materials',
+  'Electronics',
+  'Medical & Biotech',
+  'Defense',
+  'Food & Beverage',
+  'Machinery & Robotics',
+  'Consumer Goods'
 ];
 
 export const MANUFACTURERS: Manufacturer[] = [
-  // Furniture manufacturers
   {
-    id: 'aussie-timber',
-    name: 'Aussie Timber Co.',
-    website: 'https://aussietimber.example.com.au',
-    notes: 'FSC-certified hardwood furniture',
-    location: 'Melbourne, VIC'
+    id: 'C0001',
+    name: 'Gilmour Space',
+    website: 'https://www.gspace.com/',
+    relatedProductId: 'P0001',
+    location: 'Queensland',
+    dateOfAccess: '22/09/2025'
   },
   {
-    id: 'coastline-furniture',
-    name: 'Coastline Furniture',
-    website: 'https://coastline.example.com.au',
-    notes: 'Hospitality-grade seating',
-    location: 'Brisbane, QLD'
+    id: 'C0002',
+    name: 'Black Sky Industries',
+    website: 'https://www.blackskyindustries.com.au/',
+    relatedProductId: 'P0001',
+    location: 'Queensland',
+    dateOfAccess: '24/09/2025'
   },
   {
-    id: 'urban-makers',
-    name: 'UrbanMakers',
-    website: 'https://urbanmakers.example.com.au',
-    notes: 'Custom runs, short lead times',
-    location: 'Sydney, NSW'
-  },
-  
-  // Vehicle manufacturers
-  {
-    id: 'custom-coach-au',
-    name: 'CustomCoach AU',
-    website: 'https://customcoach.example.com.au',
-    notes: 'Custom bus bodies and interiors',
-    location: 'Adelaide, SA'
+    id: 'C0003',
+    name: 'Hypersonix Launch Systems',
+    website: 'https://www.hypersonix.com/',
+    relatedProductId: 'P0001',
+    location: 'Queensland',
+    dateOfAccess: '24/09/2025'
   },
   {
-    id: 'southern-bus-works',
-    name: 'Southern BusWorks',
-    website: 'https://sbw.example.com.au',
-    notes: 'Transit and school buses',
-    location: 'Melbourne, VIC'
+    id: 'C0004',
+    name: 'BlueScope',
+    website: 'https://www.bluescope.com/',
+    relatedProductId: 'P0004',
+    location: 'Victoria',
+    dateOfAccess: '24/09/2025'
   },
   {
-    id: 'metro-body',
-    name: 'MetroBody',
-    website: 'https://metrobody.example.com.au',
-    notes: 'Public transport specialists',
-    location: 'Perth, WA'
+    id: 'C0005',
+    name: 'Whyalla Steelworks',
+    website: 'https://www.whyalla.com/steel-works',
+    relatedProductId: 'P0004',
+    location: 'South Australia',
+    dateOfAccess: '24/09/2025'
   },
   {
-    id: 'suntransit',
-    name: 'SunTransit',
-    website: 'https://suntransit.example.com.au',
-    notes: 'Electric bus conversion kits',
-    location: 'Darwin, NT'
+    id: 'C0006',
+    name: 'InfraBuild',
+    website: 'https://www.infrabuild.com/',
+    relatedProductId: 'P0004',
+    location: 'New South Wales',
+    dateOfAccess: '24/09/2025'
   },
   {
-    id: 'riverline-vehicles',
-    name: 'Riverline Vehicles',
-    website: 'https://riverline.example.com.au',
-    notes: 'Commercial vehicle modifications',
-    location: 'Hobart, TAS'
+    id: 'C0007',
+    name: 'Lithium Batteries Australia',
+    website: 'https://lithbattoz.com.au/',
+    relatedProductId: 'P0005',
+    location: 'New South Wales',
+    dateOfAccess: '24/09/2025'
   },
+  {
+    id: 'C0008',
+    name: 'Battery Energy',
+    website: 'https://www.batteryenergy.com.au/',
+    relatedProductId: 'P0005',
+    location: 'New South Wales',
+    dateOfAccess: '24/09/2025'
+  },
+  {
+    id: 'C0009',
+    name: 'CAP-XX',
+    website: 'https://www.cap-xx.com/',
+    relatedProductId: 'P0007',
+    location: 'New South Wales',
+    dateOfAccess: '24/09/2025'
+  },
+  {
+    id: 'C0010',
+    name: 'Morse Micro',
+    website: 'https://www.morsemicro.com/',
+    relatedProductId: 'P0006',
+    location: 'New South Wales',
+    dateOfAccess: '24/09/2025'
+  },
+  {
+    id: 'C0011',
+    name: 'Tindo Solar',
+    website: 'https://tindosolar.com.au/',
+    relatedProductId: 'P0003',
+    location: 'South Australia',
+    dateOfAccess: '24/09/2025'
+  },
+  {
+    id: 'C0012',
+    name: 'Cochlear',
+    website: 'https://www.cochlear.com/',
+    location: 'Brisbane, Queensland',
+    relatedProductId: 'P0008',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0013',
+    name: 'Vaxxas',
+    website: 'https://www.vaxxas.com/',
+    location: 'Brisbane, Queensland',
+    relatedProductId: 'P0009',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0014',
+    name: 'Telix Pharmaceuticals',
+    website: 'https://telixpharma.com/',
+    location: 'Melbourne, Victoria',
+    relatedProductId: 'P0010',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0015',
+    name: 'Anatomics',
+    website: 'https://anatomics.com/',
+    location: 'Melbourne, Victoria',
+    relatedProductId: 'P0011',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0016',
+    name: 'Boeing Australia',
+    website: 'https://www.boeing.com.au/',
+    location: 'Fishermans Bend, Victoria',
+    relatedProductId: 'P0013',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0017',
+    name: 'BAE Systems Australia',
+    website: 'https://www.baesystems.com/en-aus/home',
+    location: 'Edinburgh Parks, South Australia',
+    relatedProductId: 'P0014',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0018',
+    name: 'Thales Australia',
+    website: 'https://www.thalesgroup.com/en/countries/asia-pacific/australia',
+    location: 'Bendigo, Victoria',
+    relatedProductId: 'P0015',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0019',
+    name: 'Rheinmetall Defence Australia',
+    website: 'https://www.rheinmetall.com/en/company/subsidiaries/rheinmetall-defence-australia',
+    location: 'Redbank, Queensland',
+    relatedProductId: 'P0016',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0020',
+    name: 'Austal',
+    website: 'https://www.austal.com/',
+    location: 'Henderson, Western Australia',
+    relatedProductId: 'P0017',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0021',
+    name: 'v2food',
+    website: 'https://v2food.com/',
+    location: 'Wodonga, Victoria',
+    relatedProductId: 'P0018',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0022',
+    name: 'SunPork Fresh Foods',
+    website: 'https://sunporkfreshfoods.com.au/',
+    location: 'Eagle Farm, Queensland',
+    relatedProductId: 'P0019',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0023',
+    name: 'Mumamoo',
+    website: 'https://mumamoo.com.au/',
+    location: 'South Australia',
+    relatedProductId: 'P0020',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0024',
+    name: 'Bega Group',
+    website: 'https://begagroup.com.au/',
+    location: 'Bega, New South Wales',
+    relatedProductId: 'P0021',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0025',
+    name: 'Bundaberg Brewed Drinks',
+    website: 'https://www.bundaberg.com/',
+    location: 'Bundaberg, Queensland',
+    relatedProductId: 'P0022',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0026',
+    name: 'SwarmFarm Robotics',
+    website: 'https://www.swarmfarm.com/',
+    location: 'Emerald, Queensland',
+    relatedProductId: 'P0023',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0027',
+    name: 'Haulmax',
+    website: 'https://www.haulmax.com/',
+    location: 'Wynyard, Tasmania',
+    relatedProductId: 'P0024',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0028',
+    name: 'The Drake Group',
+    website: 'https://www.thedrakegroup.com.au/',
+    location: 'Wacol, Queensland',
+    relatedProductId: 'P0025',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0029',
+    name: 'R.M.Williams',
+    website: 'https://www.rmwilliams.com.au/',
+    location: 'Salisbury, South Australia',
+    relatedProductId: 'P0028',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0030',
+    name: 'Schiavello',
+    website: 'https://www.schiavello.com/',
+    location: 'Tullamarine, Victoria',
+    relatedProductId: 'P0029',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0031',
+    name: "Lucas' Papaw Remedies",
+    website: 'https://lucaspapaw.com.au/',
+    location: 'Acacia Ridge, Queensland',
+    relatedProductId: 'P0030',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0032',
+    name: 'RØDE',
+    website: 'https://rode.com/',
+    location: 'Silverwater, New South Wales',
+    relatedProductId: 'P0031',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0033',
+    name: 'Space Machines Company',
+    website: 'https://www.spacemachines.co/',
+    location: 'Botany, New South Wales',
+    relatedProductId: 'P0033',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0034',
+    name: 'Foton Mobility Distribution',
+    website: 'https://fotonmobility.com.au/',
+    location: 'Nowra, New South Wales',
+    relatedProductId: 'P0035',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0035',
+    name: 'Magellan Power',
+    website: 'https://magellanpower.com.au/',
+    location: 'Bibra Lake, Western Australia',
+    relatedProductId: 'P0039',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0036',
+    name: 'REDARC Electronics',
+    website: 'https://www.redarcelectronics.com/',
+    location: 'Lonsdale, South Australia',
+    relatedProductId: 'P0042',
+    dateOfAccess: '25/11/2025'
+  },
+  {
+    id: 'C0037',
+    name: 'Blackmagic Design',
+    website: 'https://www.blackmagicdesign.com/',
+    location: 'Port Melbourne, Victoria',
+    relatedProductId: 'P0043',
+    dateOfAccess: '25/11/2025'
+  }
+];
 
-  // Solar panel manufacturers
+export const LINKS: Link[] = [
   {
-    id: 'solar-aussie',
-    name: 'Solar Aussie',
-    website: 'https://solaraussie.example.com.au',
-    notes: 'High-efficiency residential panels',
-    location: 'Newcastle, NSW'
+    id: 'L0001',
+    type: 'Report',
+    title: 'Australian automotive industry report',
+    url: 'https://www.industry.gov.au/publications/australian-automotive-industry-report',
+    relatedProductId: 'P0002',
+    note: 'Evidence of OEMs leaving Australia'
   },
   {
-    id: 'outback-solar',
-    name: 'Outback Solar Systems',
-    website: 'https://outbacksolar.example.com.au',
-    notes: 'Industrial and mining applications',
-    location: 'Alice Springs, NT'
+    id: 'L0002',
+    type: 'Article',
+    title: "'Crying shame': Inside the demise of Australia's only battery maker",
+    url: 'https://www.afr.com/companies/energy/crying-shame-inside-the-demise-of-australia-s-only-battery-maker-20250901-p5mrl4',
+    relatedProductId: 'P0005',
+    note: 'Energy Renaissance went into administration Sep 2025'
   },
   {
-    id: 'green-energy-au',
-    name: 'Green Energy AU',
-    website: 'https://greenenergy.example.com.au',
-    notes: 'Commercial solar installations',
-    location: 'Gold Coast, QLD'
+    id: 'L0003',
+    type: 'Article',
+    title: 'Aussie chipmaker worth $500m as government, big name investors buy in',
+    url: 'https://www.afr.com/technology/aussie-chipmaker-worth-500m-as-government-big-name-investors-buy-in-20250919-p5mwgv',
+    relatedProductId: 'P0006',
+    note: 'New funding into Morse Micro'
   },
   {
-    id: 'suntech-melbourne',
-    name: 'SunTech Melbourne',
-    website: 'https://suntechmelb.example.com.au',
-    notes: 'R&D and prototype panels',
-    location: 'Melbourne, VIC'
+    id: 'L0004',
+    type: 'Article',
+    title: "Gilmour Space's Eris rocket fails initial test flight from Australia",
+    url: 'https://www.nasaspaceflight.com/2025/05/eris-testflight1/',
+    relatedProductId: 'P0001',
+    note: 'First Australian orbital rocket launch attempt in July 2025'
   },
   {
-    id: 'pacific-solar',
-    name: 'Pacific Solar Co.',
-    website: 'https://pacificsolar.example.com.au',
-    notes: 'Marine and offshore applications',
-    location: 'Fremantle, WA'
+    id: 'L0005',
+    type: 'Article',
+    title: 'Black Sky Industries launches rocket engine test and manufacturing facility in Queensland',
+    url: 'https://psnews.com.au/black-sky-industries-launches-rocket-engine-test-and-manufacturing-facility-in-queensland/142132/',
+    relatedProductId: 'P0001',
+    note: 'New headquarters in Logan, Queensland with rocket fuel production'
   },
   {
-    id: 'renewable-tasmania',
-    name: 'Renewable Tasmania',
-    website: 'https://rentasmania.example.com.au',
-    notes: 'Cold-climate optimized panels',
-    location: 'Launceston, TAS'
-  },
-
-  // Lithium battery manufacturers
-  {
-    id: 'aussie-batteries',
-    name: 'Aussie Battery Co.',
-    website: 'https://aussiebattery.example.com.au',
-    notes: 'Automotive and grid storage',
-    location: 'Adelaide, SA'
+    id: 'L0006',
+    type: 'Article',
+    title: "Navy League 2024: Australia's Hypersonix Launch Systems prepares to demonstrate DART scramjet-powered aircraft for DIU",
+    url: 'https://www.janes.com/osint-insights/defence-news/air/navy-league-2024-australias-hypersonix-launch-systems-prepares-to-demonstrate-dart-scramjet-powered-aircraft-for-diu',
+    relatedProductId: 'P0001',
+    note: 'Hypersonic test vehicle development for US Defense Innovation Unit'
   },
   {
-    id: 'redback-energy',
-    name: 'Redback Energy',
-    website: 'https://redbackenergy.example.com.au',
-    notes: 'Home energy storage systems',
-    location: 'Sydney, NSW'
+    id: 'L0007',
+    type: 'Article',
+    title: 'Tindo awarded $34.5M to scale Australian solar panel manufacturing',
+    url: 'https://www.australianmanufacturing.com.au/tindo-awarded-34-5m-to-scale-australian-solar-panel-manufacturing/',
+    relatedProductId: 'P0003',
+    note: 'ARENA Solar Sunshot Program funding to scale from 20MW to 180MW production'
+  },
+  {
+    id: 'L0008',
+    type: 'Article',
+    title: '$45.5 million to supercharge Australian solar manufacturing',
+    url: 'https://arena.gov.au/news/45-5-million-to-supercharge-australian-solar-manufacturing/',
+    relatedProductId: 'P0003',
+    note: 'ARENA funding announcement including Tindo Solar and feasibility studies'
+  },
+  {
+    id: 'L0009',
+    type: 'Media Release',
+    title: 'Albanese and Malinauskas Labor Governments saving Whyalla Steelworks and local jobs with $2.4 billion package',
+    url: 'https://www.pm.gov.au/media/albanese-malinauskas-labor-governments-saving-whyalla-steelworks-local-jobs-2-4billion-package',
+    relatedProductId: 'P0004',
+    note: 'Federal and SA government rescue package for critical steel manufacturing'
+  },
+  {
+    id: 'L0010',
+    type: 'Article',
+    title: 'BlueScope forms global consortium to explore Whyalla Steelworks acquisition',
+    url: 'https://www.australianmanufacturing.com.au/bluescope-forms-global-consortium-to-explore-whyalla-steelworks-acquisition/',
+    relatedProductId: 'P0004',
+    note: 'International consortium with Nippon Steel, JSW Steel and POSCO'
+  },
+  {
+    id: 'L0011',
+    type: 'Article',
+    title: 'Morse Micro raises $88 million for long-range Wi-Fi chips',
+    url: 'https://www.smartcompany.com.au/startupsmart/morse-micro-raises-88-million-long-range-wi-fi-chips-nrfc/',
+    relatedProductId: 'P0006',
+    note: 'Series C funding with $35M from National Reconstruction Fund'
+  },
+  {
+    id: 'L0012',
+    type: 'Article',
+    title: 'CAP-XX and Ionic Industries to develop graphene-enhanced supercapacitors',
+    url: 'https://www.graphene-info.com/cap-xx-and-ionic-industries-develop-graphene-enhanced-supercapacitors',
+    relatedProductId: 'P0007',
+    note: 'Joint venture to commercialize graphene technology in supercapacitors'
+  },
+  {
+    id: 'L0013',
+    type: 'Article',
+    title: 'Cochlear completes final phase of new Brisbane site',
+    url: 'https://biotechdispatch.com.au/news/cochlear-completes-final-phase-of-new-brisbane-site',
+    relatedProductId: 'P0008',
+    note: 'Expansion of manufacturing for Nucleus Nexa implants in 2025'
+  },
+  {
+    id: 'L0014',
+    type: 'Press Release',
+    title: 'Vaxxas Secures New U.S. Patent For its Needle-Free Vaccination Manufacturing Technology',
+    url: 'https://www.vaxxas.com/news',
+    relatedProductId: 'P0009',
+    note: 'Commercial scale manufacturing facility in Brisbane operational 2025'
+  },
+  {
+    id: 'L0015',
+    type: 'Article',
+    title: 'Ghost Bat drone successfully completes 2025 test activities',
+    url: 'https://www.defence.gov.au/news',
+    relatedProductId: 'P0013',
+    note: 'First Australian combat aircraft in 50 years, manufacturing at Fishermans Bend'
+  },
+  {
+    id: 'L0016',
+    type: 'Report',
+    title: 'Bega Group to close Strathmerton plant in efficiency drive',
+    url: 'https://insidefmcg.com.au/2025/05/07/bega-to-close-strathmerton-plant-in-efficiency-drive/',
+    relatedProductId: 'P0021',
+    note: 'Consolidating manufacturing to Bega, NSW in May 2025'
+  },
+  {
+    id: 'L0017',
+    type: 'Article',
+    title: 'R.M.Williams opens second Adelaide workshop to boost capacity',
+    url: 'https://www.manmonthly.com.au/r-m-williams-opens-second-adelaide-workshop/',
+    relatedProductId: 'P0028',
+    note: 'New facility opened late 2025 to meet export demand'
+  },
+  {
+    id: 'L0018',
+    type: 'Article',
+    title: 'Storage company Redflow goes out of business',
+    url: 'https://tamarindo.global/stories/storage-company-redflow-goes-out-of-business/',
+    relatedProductId: 'P0038',
+    note: 'Major loss of sovereign battery capability in late 2024/2025'
+  },
+  {
+    id: 'L0019',
+    type: 'Article',
+    title: 'Qenos closure leaves Australia without plastic manufacturing',
+    url: 'https://www.macrobusiness.com.au/2025/08/australian-manufacturing-is-dying/',
+    relatedProductId: 'P0040',
+    note: 'Closure of last major plastics facility in 2024/25 creates supply chain gap'
+  },
+  {
+    id: 'L0020',
+    type: 'Article',
+    title: 'The next generation of NSW Electric Buses will be built in Nowra',
+    url: 'https://www.nsw.gov.au/ministerial-releases/next-generation-of-nsw-electric-buses-will-be-built-nowra',
+    relatedProductId: 'P0035',
+    note: 'Foton Mobility facility confirmed for 2025 production start'
+  },
+  {
+    id: 'L0021',
+    type: 'Article',
+    title: 'Anatomics 3D printed ribs: The Australian tech rebuilding bodies',
+    url: 'https://anatomics.com/news',
+    relatedProductId: 'P0011',
+    note: "Addresses the '3D printed titanium hip' search log"
   }
 ];
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'chairs',
-    name: 'Chairs',
-    category: 'Furniture',
-    builtInAustralia: 'YES',
-    context: 'Solid timber chairs widely manufactured locally; metal frames often imported.',
+    id: 'P0001',
+    name: 'Rockets',
+    category: 'Space',
+    builtInAustralia: 'Y',
+    companies: ['C0001', 'C0002', 'C0003'],
+    articlesLinks: ['L0004', 'L0005', 'L0006'],
+    lastVerified: '22/09/2025',
     manufacturers: [
-      MANUFACTURERS.find(m => m.id === 'aussie-timber')!,
-      MANUFACTURERS.find(m => m.id === 'coastline-furniture')!,
-      MANUFACTURERS.find(m => m.id === 'urban-makers')!
+      MANUFACTURERS.find(m => m.id === 'C0001')!,
+      MANUFACTURERS.find(m => m.id === 'C0002')!,
+      MANUFACTURERS.find(m => m.id === 'C0003')!
     ],
-    icon: '🪑',
-    searchTerms: ['chair', 'chairs', 'dining chair', 'office chair', 'seating', 'furniture'],
-    lastUpdated: '2024-12-01'
+    icon: '🚀',
+    searchTerms: ['rockets', 'space', 'launch', 'spacecraft', 'satellites']
   },
-  
   {
-    id: 'buses',
-    name: 'Buses',
-    category: 'Vehicles',
-    builtInAustralia: 'MIXED',
-    context: 'Final assembly and bodywork domestically; drivetrains typically imported.',
-    manufacturers: [
-      MANUFACTURERS.find(m => m.id === 'custom-coach-au')!,
-      MANUFACTURERS.find(m => m.id === 'southern-bus-works')!,
-      MANUFACTURERS.find(m => m.id === 'metro-body')!,
-      MANUFACTURERS.find(m => m.id === 'suntransit')!,
-      MANUFACTURERS.find(m => m.id === 'riverline-vehicles')!
-    ],
-    icon: '🚌',
-    searchTerms: ['bus', 'buses', 'public transport', 'coach', 'transit'],
-    lastUpdated: '2024-12-01'
-  },
-
-  {
-    id: 'cars',
+    id: 'P0002',
     name: 'Cars',
-    category: 'Vehicles',
-    builtInAustralia: 'NO',
-    context: 'Domestic car manufacturing ended in 2017. Some conversion and modification work continues.',
+    category: 'Transport',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: ['L0001'],
+    whyNot: 'OEMs (e.g. Ford, Holden, Toyota) shut down local vehicle assembly and manufacturing by end of 2017',
+    lastVerified: '22/09/2025',
     manufacturers: [],
     icon: '🚗',
-    searchTerms: ['car', 'cars', 'automobile', 'vehicle', 'sedan', 'suv'],
-    lastUpdated: '2024-12-01'
+    searchTerms: ['cars', 'vehicles', 'automobiles', 'transport']
   },
-
   {
-    id: 'solar-panels',
+    id: 'P0003',
     name: 'Solar Panels',
     category: 'Energy',
-    builtInAustralia: 'MIXED',
-    context: 'Several manufacturers produce panels locally, though many components are imported. Growing sector with government support.',
+    builtInAustralia: 'Y',
+    companies: ['C0011'],
+    articlesLinks: ['L0007', 'L0008'],
+    lastVerified: '24/09/2025',
     manufacturers: [
-      MANUFACTURERS.find(m => m.id === 'solar-aussie')!,
-      MANUFACTURERS.find(m => m.id === 'outback-solar')!,
-      MANUFACTURERS.find(m => m.id === 'green-energy-au')!,
-      MANUFACTURERS.find(m => m.id === 'suntech-melbourne')!,
-      MANUFACTURERS.find(m => m.id === 'pacific-solar')!,
-      MANUFACTURERS.find(m => m.id === 'renewable-tasmania')!
+      MANUFACTURERS.find(m => m.id === 'C0011')!
     ],
     icon: '☀️',
-    searchTerms: ['solar panels', 'photovoltaic', 'pv panels', 'renewable energy', 'solar', 'panels'],
-    lastUpdated: '2024-12-01'
+    searchTerms: ['solar panels', 'photovoltaic', 'renewable energy', 'solar', 'panels']
   },
-
   {
-    id: 'lithium-batteries',
+    id: 'P0004',
+    name: 'Steel',
+    category: 'Materials',
+    builtInAustralia: 'Y',
+    companies: ['C0004', 'C0005', 'C0006'],
+    articlesLinks: ['L0009', 'L0010'],
+    lastVerified: '24/09/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0004')!,
+      MANUFACTURERS.find(m => m.id === 'C0005')!,
+      MANUFACTURERS.find(m => m.id === 'C0006')!
+    ],
+    icon: '🏗️',
+    searchTerms: ['steel', 'metal', 'materials', 'construction', 'manufacturing']
+  },
+  {
+    id: 'P0005',
     name: 'Lithium Batteries',
     category: 'Energy',
-    builtInAustralia: 'MIXED',
-    context: 'Growing local battery manufacturing, particularly for grid storage. Cell production limited but assembly and integration expanding.',
+    builtInAustralia: 'Y',
+    companies: ['C0007', 'C0008'],
+    articlesLinks: ['L0002'],
+    lastVerified: '24/09/2025',
     manufacturers: [
-      MANUFACTURERS.find(m => m.id === 'aussie-batteries')!,
-      MANUFACTURERS.find(m => m.id === 'redback-energy')!
+      MANUFACTURERS.find(m => m.id === 'C0007')!,
+      MANUFACTURERS.find(m => m.id === 'C0008')!
     ],
     icon: '🔋',
-    searchTerms: ['lithium batteries', 'battery', 'energy storage', 'grid storage', 'li-ion', 'batteries'],
-    lastUpdated: '2024-12-01'
+    searchTerms: ['lithium batteries', 'batteries', 'energy storage', 'battery']
   },
-
   {
-    id: 'microchips',
-    name: 'Microchips (Logic)',
+    id: 'P0006',
+    name: 'Chips',
     category: 'Electronics',
-    builtInAustralia: 'NO',
-    context: 'No commercial semiconductor fabrication in Australia. Some R&D and design work occurs at universities and research institutes.',
+    builtInAustralia: 'Y',
+    companies: ['C0010'],
+    articlesLinks: ['L0003', 'L0011'],
+    lastVerified: '24/09/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0010')!
+    ],
+    icon: '💻',
+    searchTerms: ['chips', 'microchips', 'semiconductors', 'electronics', 'processors']
+  },
+  {
+    id: 'P0007',
+    name: 'Supercapacitors',
+    category: 'Energy',
+    builtInAustralia: 'Y',
+    companies: ['C0009'],
+    articlesLinks: ['L0012'],
+    lastVerified: '24/09/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0009')!
+    ],
+    icon: '⚡',
+    searchTerms: ['supercapacitors', 'capacitors', 'energy storage', 'power storage']
+  },
+  {
+    id: 'P0008',
+    name: 'Bionic Ear (Implants)',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0012'],
+    articlesLinks: ['L0013'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0012')!
+    ],
+    icon: '👂',
+    searchTerms: ['hearing aid', 'cochlear', 'bionic ear', 'medical device']
+  },
+  {
+    id: 'P0009',
+    name: 'Vaccine Patches',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0013'],
+    articlesLinks: ['L0014'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0013')!
+    ],
+    icon: '🩹',
+    searchTerms: ['vaccine', 'needle free', 'vaxxas', 'biotech']
+  },
+  {
+    id: 'P0010',
+    name: 'Radiopharmaceuticals',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0014'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0014')!
+    ],
+    icon: '☢️',
+    searchTerms: ['cancer treatment', 'nuclear medicine', 'telix', 'illuccix']
+  },
+  {
+    id: 'P0011',
+    name: '3D Printed Implants',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0015'],
+    articlesLinks: ['L0021'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0015')!
+    ],
+    icon: '🦴',
+    searchTerms: ['titanium hip', '3d printed ribs', 'implants', 'anatomics']
+  },
+  {
+    id: 'P0012',
+    name: 'CPAP Machines',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
     manufacturers: [],
-    icon: '💾',
-    searchTerms: ['microchips', 'chips', 'semiconductors', 'processors', 'cpu', 'electronics'],
-    lastUpdated: '2024-12-01'
+    icon: '💤',
+    searchTerms: ['sleep apnea', 'resmed', 'cpap', 'breathing']
+  },
+  {
+    id: 'P0013',
+    name: 'Ghost Bat Drone',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: ['C0016'],
+    articlesLinks: ['L0015'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0016')!
+    ],
+    icon: '✈️',
+    searchTerms: ['drone', 'military', 'ghost bat', 'boeing', 'aircraft']
+  },
+  {
+    id: 'P0014',
+    name: 'Nulka Missile Decoy',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: ['C0017'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0017')!
+    ],
+    icon: '🎯',
+    searchTerms: ['missile decoy', 'active decoy', 'nulka', 'bae systems']
+  },
+  {
+    id: 'P0015',
+    name: 'Bushmaster PMV',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: ['C0018'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0018')!
+    ],
+    icon: '🚙',
+    searchTerms: ['bushmaster', 'armoured vehicle', 'military truck', 'thales']
+  },
+  {
+    id: 'P0016',
+    name: 'Boxer CRV',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: ['C0019'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0019')!
+    ],
+    icon: '🛡️',
+    searchTerms: ['tank', 'boxer', 'combat vehicle', 'rheinmetall', 'export']
+  },
+  {
+    id: 'P0017',
+    name: 'Patrol Boats',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: ['C0020'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0020')!
+    ],
+    icon: '🚤',
+    searchTerms: ['navy ships', 'patrol boat', 'austal', 'maritime']
+  },
+  {
+    id: 'P0018',
+    name: 'Plant-Based Meat',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: ['C0021'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0021')!
+    ],
+    icon: '🍔',
+    searchTerms: ['fake meat', 'plant protein', 'v2food', 'burger']
+  },
+  {
+    id: 'P0019',
+    name: 'Processed Pork',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: ['C0022'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0022')!
+    ],
+    icon: '🍖',
+    searchTerms: ['pork', 'bacon', 'sunpork', 'ham']
+  },
+  {
+    id: 'P0020',
+    name: 'Infant Formula',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: ['C0023'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0023')!
+    ],
+    icon: '🍼',
+    searchTerms: ['baby formula', 'milk powder', 'mumamoo', 'dairy']
+  },
+  {
+    id: 'P0021',
+    name: 'Cheese & Vegemite',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: ['C0024'],
+    articlesLinks: ['L0016'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0024')!
+    ],
+    icon: '🧀',
+    searchTerms: ['cheese', 'vegemite', 'bega', 'spread']
+  },
+  {
+    id: 'P0022',
+    name: 'Ginger Beer',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: ['C0025'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0025')!
+    ],
+    icon: '🍺',
+    searchTerms: ['ginger beer', 'soft drink', 'bundaberg', 'brewed']
+  },
+  {
+    id: 'P0023',
+    name: 'Ag-Robots',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'Y',
+    companies: ['C0026'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0026')!
+    ],
+    icon: '🚜',
+    searchTerms: ['farm robot', 'autonomous tractor', 'swarmfarm', 'agriculture']
+  },
+  {
+    id: 'P0024',
+    name: 'Mining Trucks',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'Y',
+    companies: ['C0027'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0027')!
+    ],
+    icon: '🚛',
+    searchTerms: ['mining truck', 'haulmax', 'dump truck', 'resources']
+  },
+  {
+    id: 'P0025',
+    name: 'Heavy Trailers',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'Y',
+    companies: ['C0028'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0028')!
+    ],
+    icon: '🚒',
+    searchTerms: ['trailers', 'low loader', 'drake', 'transport']
+  },
+  {
+    id: 'P0026',
+    name: 'Bomb Disposal Robots',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🤖',
+    searchTerms: ['robot', 'explosive', 'epe', 'safety']
+  },
+  {
+    id: 'P0027',
+    name: 'Underground Loaders',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '⛏️',
+    searchTerms: ['mining', 'loader', 'elphinstone', 'underground']
+  },
+  {
+    id: 'P0028',
+    name: 'Leather Boots',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: ['C0029'],
+    articlesLinks: ['L0017'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0029')!
+    ],
+    icon: '👢',
+    searchTerms: ['boots', 'rm williams', 'shoes', 'leather']
+  },
+  {
+    id: 'P0029',
+    name: 'Office Furniture',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: ['C0030'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0030')!
+    ],
+    icon: '🪑',
+    searchTerms: ['office desks', 'chairs', 'schiavello', 'furniture']
+  },
+  {
+    id: 'P0030',
+    name: 'Papaw Ointment',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: ['C0031'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0031')!
+    ],
+    icon: '🧴',
+    searchTerms: ['ointment', 'lucas papaw', 'lip balm', 'cream']
+  },
+  {
+    id: 'P0031',
+    name: 'Microphones',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: ['C0032'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0032')!
+    ],
+    icon: '🎙️',
+    searchTerms: ['microphone', 'audio', 'rode', 'recording']
+  },
+  {
+    id: 'P0032',
+    name: 'Skincare',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🧼',
+    searchTerms: ['aesop', 'skincare', 'cosmetics', 'beauty']
+  },
+  {
+    id: 'P0033',
+    name: 'Satellites',
+    category: 'Space',
+    builtInAustralia: 'Y',
+    companies: ['C0033'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0033')!
+    ],
+    icon: '🛰️',
+    searchTerms: ['satellite', 'space machines', 'optimus', 'payload']
+  },
+  {
+    id: 'P0034',
+    name: 'Scramjets',
+    category: 'Space',
+    builtInAustralia: 'Y',
+    companies: ['C0003'],
+    articlesLinks: ['L0006'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0003')!
+    ],
+    icon: '☄️',
+    searchTerms: ['scramjet', 'hypersonix', 'engine', 'hypersonic']
+  },
+  {
+    id: 'P0035',
+    name: 'Electric Buses',
+    category: 'Transport',
+    builtInAustralia: 'Y',
+    companies: ['C0034'],
+    articlesLinks: ['L0020'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0034')!
+    ],
+    icon: '🚌',
+    searchTerms: ['bus', 'electric vehicle', 'foton', 'public transport']
+  },
+  {
+    id: 'P0036',
+    name: 'Ferries',
+    category: 'Transport',
+    builtInAustralia: 'Y',
+    companies: ['C0020'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0020')!
+    ],
+    icon: '🛳️',
+    searchTerms: ['ferry', 'catamaran', 'austal', 'boat']
+  },
+  {
+    id: 'P0037',
+    name: 'Passenger Trains',
+    category: 'Transport',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🚆',
+    searchTerms: ['train', 'rail', 'alstom', 'metronet']
+  },
+  {
+    id: 'P0038',
+    name: 'Flow Batteries',
+    category: 'Energy',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: ['L0018'],
+    whyNot: 'Redflow, the primary Australian manufacturer of zinc-bromine flow batteries, entered administration and ceased trading in late 2024.',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '❌',
+    searchTerms: ['flow battery', 'redflow', 'energy storage', 'zinc bromine']
+  },
+  {
+    id: 'P0039',
+    name: 'Stand-alone Power Systems',
+    category: 'Energy',
+    builtInAustralia: 'Y',
+    companies: ['C0035'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0035')!
+    ],
+    icon: '🔋',
+    searchTerms: ['saps', 'magellan power', 'remote power', 'battery']
+  },
+  {
+    id: 'P0040',
+    name: 'Plastics (Polymers)',
+    category: 'Materials',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: ['L0019'],
+    whyNot: "Qenos, Australia's sole manufacturer of polyethylene and polypropylene, closed its botany and Altona plants in 2024/2025.",
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🥤',
+    searchTerms: ['plastic', 'polymer', 'qenos', 'polyethylene']
+  },
+  {
+    id: 'P0041',
+    name: 'Architectural Glass',
+    category: 'Materials',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: ['L0019'],
+    whyNot: "Oceania Glass, the country's only manufacturer of flat glass, closed in early 2025 due to energy costs.",
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🪟',
+    searchTerms: ['glass', 'windows', 'oceania glass', 'building materials']
+  },
+  {
+    id: 'P0042',
+    name: 'Defense Electronics',
+    category: 'Electronics',
+    builtInAustralia: 'Y',
+    companies: ['C0036'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0036')!
+    ],
+    icon: '📟',
+    searchTerms: ['redarc', 'circuit board', 'defense', 'electronics']
+  },
+  {
+    id: 'P0043',
+    name: 'Video Editing Hardware',
+    category: 'Electronics',
+    builtInAustralia: 'Y',
+    companies: ['C0037'],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0037')!
+    ],
+    icon: '📹',
+    searchTerms: ['blackmagic', 'camera', 'editing', 'video']
+  },
+  {
+    id: 'P0044',
+    name: 'Wi-Fi Chips',
+    category: 'Electronics',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Companies like Morse Micro design world-leading chips in Sydney, but physical fabrication (wafer manufacturing) occurs in Taiwan.',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '💻',
+    searchTerms: ['morse micro', 'chip', 'semiconductor', 'wifi']
+  },
+  {
+    id: 'P0045',
+    name: 'EV Chargers',
+    category: 'Energy',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Tritium closed its Brisbane manufacturing plant in late 2023 to consolidate in the USA, marking a significant loss of capability.',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🔌',
+    searchTerms: ['tritium', 'charger', 'ev', 'car charger']
+  },
+  {
+    id: 'P0046',
+    name: 'Smartphones',
+    category: 'Electronics',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'No mass-market consumer smartphones are manufactured in Australia.',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '📱',
+    searchTerms: ['phone', 'mobile', 'apple', 'samsung']
+  },
+  {
+    id: 'P0047',
+    name: 'Reef-Safe Sunscreen',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '☀️',
+    searchTerms: ['sunscreen', 'zinc', 'reef safe', 'sunseeker']
+  },
+  {
+    id: 'P0048',
+    name: 'Mattresses',
+    category: 'Consumer Goods',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🛏️',
+    searchTerms: ['mattress', 'bed', 'sleepmaker', 'foam']
+  },
+  {
+    id: 'P0049',
+    name: 'Green Steel',
+    category: 'Materials',
+    builtInAustralia: 'Y',
+    companies: ['C0005'],
+    articlesLinks: ['L0009'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0005')!
+    ],
+    icon: '🏗️',
+    searchTerms: ['green steel', 'hydrogen', 'whyalla', 'metal']
+  },
+  {
+    id: 'P0050',
+    name: 'Quantum Hardware',
+    category: 'Electronics',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '⚛️',
+    searchTerms: ['quantum', 'sqc', 'computing', 'silicon']
+  },
+  {
+    id: 'P0051',
+    name: 'Vanadium Electrolyte',
+    category: 'Energy',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🔋',
+    searchTerms: ['vanadium', 'electrolyte', 'mining', 'battery']
+  },
+  {
+    id: 'P0052',
+    name: 'Textiles',
+    category: 'Consumer Goods',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Mass-market textile production (t-shirts, denim) has almost entirely ceased; only niche high-value items (e.g. merino wool gear) remain.',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '👕',
+    searchTerms: ['clothing', 'fabric', 'textiles', 'fashion']
+  },
+  {
+    id: 'P0053',
+    name: 'Frozen Vegetables',
+    category: 'Food & Beverage',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🥦',
+    searchTerms: ['vegetables', 'simplot', 'farming', 'food processing']
+  },
+  {
+    id: 'P0054',
+    name: 'Radioisotopes',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '☢️',
+    searchTerms: ['ansto', 'nuclear', 'medicine', 'isotope']
+  },
+  {
+    id: 'P0055',
+    name: 'Autonomous Subs',
+    category: 'Defense',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🦈',
+    searchTerms: ['ghost shark', 'submarine', 'drone', 'anduril']
+  },
+  {
+    id: 'P0056',
+    name: 'Rocket Fuel',
+    category: 'Space',
+    builtInAustralia: 'Y',
+    companies: ['C0002'],
+    articlesLinks: ['L0005'],
+    lastVerified: '25/11/2025',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0002')!
+    ],
+    icon: '⛽',
+    searchTerms: ['fuel', 'propellant', 'black sky', 'oxidizer']
+  },
+  {
+    id: 'P0057',
+    name: 'Rare Earth Magnets',
+    category: 'Materials',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'While Australia mines rare earths (Lynas), the manufacturing of the final permanent magnets largely happens offshore (Japan/China).',
+    lastVerified: '25/11/2025',
+    manufacturers: [],
+    icon: '🧲',
+    searchTerms: ['magnets', 'rare earth', 'lynas', 'mining']
   }
 ];
 
@@ -285,7 +1325,7 @@ export function searchProducts(query: string): Product[] {
   return PRODUCTS.filter(product => 
     product.searchTerms.some(term => term.toLowerCase().includes(searchTerm)) ||
     product.name.toLowerCase().includes(searchTerm) ||
-    product.context.toLowerCase().includes(searchTerm) ||
+    product.whyNot?.toLowerCase().includes(searchTerm) ||
     product.manufacturers.some(m => m.name.toLowerCase().includes(searchTerm))
   );
 }
@@ -320,5 +1360,13 @@ export function logSearch(query: string, found: boolean): void {
 }
 
 export function getPopularSearches(): string[] {
-  return ['cars', 'chairs', 'solar panels', 'buses'];
+  return ['rockets', 'cars', 'solar panels', 'steel', 'batteries', 'chips'];
+}
+
+export function getLinksByProductId(productId: string): Link[] {
+  return LINKS.filter(link => link.relatedProductId === productId);
+}
+
+export function getManufacturersByProductId(productId: string): Manufacturer[] {
+  return MANUFACTURERS.filter(m => m.relatedProductId === productId);
 }

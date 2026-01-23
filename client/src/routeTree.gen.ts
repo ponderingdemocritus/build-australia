@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as HomeRouteImport } from './routes/home'
@@ -30,6 +31,11 @@ import { Route as ProjectsWhatCanAustraliaBuildProductIdRouteImport } from './ro
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsletterRoute = NewsletterRouteImport.update({
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/home': typeof HomeRoute
   '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
+  '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/home': typeof HomeRoute
   '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
+  '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/home': typeof HomeRoute
   '/manifesto': typeof ManifestoRoute
   '/newsletter': typeof NewsletterRoute
+  '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/australian-inventions': typeof ProjectsAustralianInventionsRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/manifesto'
     | '/newsletter'
+    | '/privacy'
     | '/projects'
     | '/projects/$slug'
     | '/projects/australian-inventions'
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/manifesto'
     | '/newsletter'
+    | '/privacy'
     | '/projects'
     | '/projects/$slug'
     | '/projects/australian-inventions'
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/manifesto'
     | '/newsletter'
+    | '/privacy'
     | '/projects'
     | '/projects/$slug'
     | '/projects/australian-inventions'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
   ManifestoRoute: typeof ManifestoRoute
   NewsletterRoute: typeof NewsletterRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
 }
 
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/newsletter': {
@@ -429,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   ManifestoRoute: ManifestoRoute,
   NewsletterRoute: NewsletterRoute,
+  PrivacyRoute: PrivacyRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
