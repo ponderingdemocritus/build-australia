@@ -1,4 +1,15 @@
 ---
-// Redirect to /home
-return Astro.redirect('/home');
+// Redirect handled by public/_redirects for Cloudflare Pages
+// This is a fallback for local development
 ---
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="refresh" content="0;url=/home">
+  <link rel="canonical" href="/home">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <a href="/home">Redirecting to home...</a>
+</body>
+</html>
