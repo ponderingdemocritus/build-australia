@@ -1,0 +1,8 @@
+Product ID,Product Name,Category,Produced in Aus,Companies,Articles/Links,Why not (if NO),Last Verified
+P0001,Rockets,Space,Y,"C0001, C0002, C0003",NA,NA,22/09/2025
+P0002,Cars,Transport,N,NA,L0001,"OEMs (e.g. Ford, Holden, Toyota) shut down local vehicle assembly and manufacturing by end of 2017",22/09/2025
+P0003,Solar Panels,Energy,Y,C0011,NA,NA,24/09/2025
+P0004,Steel,Materials,Y,"C0004, C0005, C0006",NA,NA,24/09/2025
+P0005,Lithium Batteries,Energy,Y,"C0007, C0008",L0002,NA,24/09/2025
+P0006,Chips,Electronics,Y,C0010,L0003,NA,24/09/2025
+P0007,Supercapacitors,Energy,Y,C0009,NA,NA,24/09/2025

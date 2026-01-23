@@ -1,0 +1,58 @@
+Product ID,Product Name,Category,Built in Australia,Icon,Last Verified,Why Not Built,Search Terms,Company IDs,Article Link IDs
+P0001,Rockets,Space,Y,🚀,22/09/2025,,"rockets, space, launch, spacecraft, satellites","C0001, C0002, C0003","L0004, L0005, L0006"
+P0002,Cars,Transport,N,🚗,22/09/2025,"OEMs (e.g. Ford, Holden, Toyota) shut down local vehicle assembly and manufacturing by end of 2017","cars, vehicles, automobiles, transport",,L0001
+P0003,Solar Panels,Energy,Y,☀️,24/09/2025,,"solar panels, photovoltaic, renewable energy, solar, panels",C0011,"L0007, L0008"
+P0004,Steel,Materials,Y,🏗️,24/09/2025,,"steel, metal, materials, construction, manufacturing","C0004, C0005, C0006","L0009, L0010"
+P0005,Lithium Batteries,Energy,Y,🔋,24/09/2025,,"lithium batteries, batteries, energy storage, battery","C0007, C0008",L0002
+P0006,Chips,Electronics,Y,💻,24/09/2025,,"chips, microchips, semiconductors, electronics, processors",C0010,"L0003, L0011"
+P0007,Supercapacitors,Energy,Y,⚡,24/09/2025,,"supercapacitors, capacitors, energy storage, power storage",C0009,L0012
+P0008,Bionic Ear (Implants),Medical & Biotech,Y,👂,25/11/2025,,"hearing aid, cochlear, bionic ear, medical device",C0012,L0013
+P0009,Vaccine Patches,Medical & Biotech,Y,🩹,25/11/2025,,"vaccine, needle free, vaxxas, biotech",C0013,L0014
+P0010,Radiopharmaceuticals,Medical & Biotech,Y,☢️,25/11/2025,,"cancer treatment, nuclear medicine, telix, illuccix",C0014,
+P0011,3D Printed Implants,Medical & Biotech,Y,🦴,25/11/2025,,"titanium hip, 3d printed ribs, implants, anatomics",C0015,L0021
+P0012,CPAP Machines,Medical & Biotech,Y,💤,25/11/2025,,"sleep apnea, resmed, cpap, breathing",,
+P0013,Ghost Bat Drone,Defense,Y,✈️,25/11/2025,,"drone, military, ghost bat, boeing, aircraft",C0016,L0015
+P0014,Nulka Missile Decoy,Defense,Y,🎯,25/11/2025,,"missile decoy, active decoy, nulka, bae systems",C0017,
+P0015,Bushmaster PMV,Defense,Y,🚙,25/11/2025,,"bushmaster, armoured vehicle, military truck, thales",C0018,
+P0016,Boxer CRV,Defense,Y,🛡️,25/11/2025,,"tank, boxer, combat vehicle, rheinmetall, export",C0019,
+P0017,Patrol Boats,Defense,Y,🚤,25/11/2025,,"navy ships, patrol boat, austal, maritime",C0020,
+P0018,Plant-Based Meat,Food & Beverage,Y,🍔,25/11/2025,,"fake meat, plant protein, v2food, burger",C0021,
+P0019,Processed Pork,Food & Beverage,Y,🍖,25/11/2025,,"pork, bacon, sunpork, ham",C0022,
+P0020,Infant Formula,Food & Beverage,Y,🍼,25/11/2025,,"baby formula, milk powder, mumamoo, dairy",C0023,
+P0021,Cheese & Vegemite,Food & Beverage,Y,🧀,25/11/2025,,"cheese, vegemite, bega, spread",C0024,L0016
+P0022,Ginger Beer,Food & Beverage,Y,🍺,25/11/2025,,"ginger beer, soft drink, bundaberg, brewed",C0025,
+P0023,Ag-Robots,Machinery & Robotics,Y,🚜,25/11/2025,,"farm robot, autonomous tractor, swarmfarm, agriculture",C0026,
+P0024,Mining Trucks,Machinery & Robotics,Y,🚛,25/11/2025,,"mining truck, haulmax, dump truck, resources",C0027,
+P0025,Heavy Trailers,Machinery & Robotics,Y,🚒,25/11/2025,,"trailers, low loader, drake, transport",C0028,
+P0026,Bomb Disposal Robots,Machinery & Robotics,Y,🤖,25/11/2025,,"robot, explosive, epe, safety",,
+P0027,Underground Loaders,Machinery & Robotics,Y,⛏️,25/11/2025,,"mining, loader, elphinstone, underground",,
+P0028,Leather Boots,Consumer Goods,Y,👢,25/11/2025,,"boots, rm williams, shoes, leather",C0029,L0017
+P0029,Office Furniture,Consumer Goods,Y,🪑,25/11/2025,,"office desks, chairs, schiavello, furniture",C0030,
+P0030,Papaw Ointment,Consumer Goods,Y,🧴,25/11/2025,,"ointment, lucas papaw, lip balm, cream",C0031,
+P0031,Microphones,Consumer Goods,Y,🎙️,25/11/2025,,"microphone, audio, rode, recording",C0032,
+P0032,Skincare,Consumer Goods,Y,🧼,25/11/2025,,"aesop, skincare, cosmetics, beauty",,
+P0033,Satellites,Space,Y,🛰️,25/11/2025,,"satellite, space machines, optimus, payload",C0033,
+P0034,Scramjets,Space,Y,☄️,25/11/2025,,"scramjet, hypersonix, engine, hypersonic",C0003,L0006
+P0035,Electric Buses,Transport,Y,🚌,25/11/2025,,"bus, electric vehicle, foton, public transport",C0034,L0020
+P0036,Ferries,Transport,Y,🛳️,25/11/2025,,"ferry, catamaran, austal, boat",C0020,
+P0037,Passenger Trains,Transport,Y,🚆,25/11/2025,,"train, rail, alstom, metronet",,
+P0038,Flow Batteries,Energy,N,❌,25/11/2025,"Redflow, the primary Australian manufacturer of zinc-bromine flow batteries, entered administration and ceased trading in late 2024.","flow battery, redflow, energy storage, zinc bromine",,L0018
+P0039,Stand-alone Power Systems,Energy,Y,🔋,25/11/2025,,"saps, magellan power, remote power, battery",C0035,
+P0040,Plastics (Polymers),Materials,N,🥤,25/11/2025,"Qenos, Australia's sole manufacturer of polyethylene and polypropylene, closed its botany and Altona plants in 2024/2025.","plastic, polymer, qenos, polyethylene",,L0019
+P0041,Architectural Glass,Materials,N,🪟,25/11/2025,"Oceania Glass, the country's only manufacturer of flat glass, closed in early 2025 due to energy costs.","glass, windows, oceania glass, building materials",,L0019
+P0042,Defense Electronics,Electronics,Y,📟,25/11/2025,,"redarc, circuit board, defense, electronics",C0036,
+P0043,Video Editing Hardware,Electronics,Y,📹,25/11/2025,,"blackmagic, camera, editing, video",C0037,
+P0044,Wi-Fi Chips,Electronics,N,💻,25/11/2025,"Companies like Morse Micro design world-leading chips in Sydney, but physical fabrication (wafer manufacturing) occurs in Taiwan.","morse micro, chip, semiconductor, wifi",,
+P0045,EV Chargers,Energy,N,🔌,25/11/2025,"Tritium closed its Brisbane manufacturing plant in late 2023 to consolidate in the USA, marking a significant loss of capability.","tritium, charger, ev, car charger",,
+P0046,Smartphones,Electronics,N,📱,25/11/2025,No mass-market consumer smartphones are manufactured in Australia.,"phone, mobile, apple, samsung",,
+P0047,Reef-Safe Sunscreen,Consumer Goods,Y,☀️,25/11/2025,,"sunscreen, zinc, reef safe, sunseeker",,
+P0048,Mattresses,Consumer Goods,Y,🛏️,25/11/2025,,"mattress, bed, sleepmaker, foam",,
+P0049,Green Steel,Materials,Y,🏗️,25/11/2025,,"green steel, hydrogen, whyalla, metal",C0005,L0009
+P0050,Quantum Hardware,Electronics,Y,⚛️,25/11/2025,,"quantum, sqc, computing, silicon",,
+P0051,Vanadium Electrolyte,Energy,Y,🔋,25/11/2025,,"vanadium, electrolyte, mining, battery",,
+P0052,Textiles,Consumer Goods,N,👕,25/11/2025,"Mass-market textile production (t-shirts, denim) has almost entirely ceased; only niche high-value items (e.g. merino wool gear) remain.","clothing, fabric, textiles, fashion",,
+P0053,Frozen Vegetables,Food & Beverage,Y,🥦,25/11/2025,,"vegetables, simplot, farming, food processing",,
+P0054,Radioisotopes,Medical & Biotech,Y,☢️,25/11/2025,,"ansto, nuclear, medicine, isotope",,
+P0055,Autonomous Subs,Defense,Y,🦈,25/11/2025,,"ghost shark, submarine, drone, anduril",,
+P0056,Rocket Fuel,Space,Y,⛽,25/11/2025,,"fuel, propellant, black sky, oxidizer",C0002,L0005
+P0057,Rare Earth Magnets,Materials,N,🧲,25/11/2025,"While Australia mines rare earths (Lynas), the manufacturing of the final permanent magnets largely happens offshore (Japan/China).","magnets, rare earth, lynas, mining",,

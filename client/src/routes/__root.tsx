@@ -85,17 +85,44 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col overflow-x-hidden">
           <Header />
           <main className="flex-1">{children}</main>
-          <footer className="border-t bg-background mt-16">
-            <div className="container mx-auto px-4 py-8">
-              <div className="text-center text-sm text-muted-foreground">
-                <p>Building a better Australia through data-driven insights</p>
-                <p className="mt-2">
-                  Data sourced from Australian government agencies and research
-                  institutions
-                </p>
+          <footer className="border-t bg-muted/30 mt-16">
+            <div className="container mx-auto px-6 py-12">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Logo and Organization */}
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Build Australia</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Society for the Enhancement<br />
+                    of Australian Prosperity Inc.
+                  </p>
+                </div>
+
+                {/* Social Links */}
+                <div>
+                  <h4 className="font-semibold mb-4 text-sm">Follow Us</h4>
+                  <div className="flex gap-4 text-sm">
+                    <a href="https://x.com/buildaustralia" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">X</a>
+                    <a href="https://instagram.com/buildaustralia" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">Instagram</a>
+                    <a href="https://linkedin.com/company/build-australia" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">LinkedIn</a>
+                  </div>
+                </div>
+
+                {/* Subscribe */}
+                <div>
+                  <h4 className="font-semibold mb-4 text-sm">Stay Updated</h4>
+                  <a href="/newsletter" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Subscribe to our newsletter</a>
+                </div>
+              </div>
+
+              <div className="border-t pt-6 mt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
+                <p>© 2025 Build Australia. All rights reserved.</p>
+                <div className="flex gap-6 mt-4 md:mt-0">
+                  <a href="/privacy" className="hover:text-foreground transition-colors">Privacy policy</a>
+                  <a href="mailto:hello@buildaustralia.com" className="hover:text-foreground transition-colors">Contact us</a>
+                </div>
               </div>
             </div>
           </footer>

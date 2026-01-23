@@ -7,7 +7,11 @@
       "WebFetch(domain:www.aemc.gov.au)",
       "WebFetch(domain:energyse.com.au)",
       "WebFetch(domain:en.wikipedia.org)",
-      "WebFetch(domain:www.australiangeographic.com.au)"
+      "WebFetch(domain:www.australiangeographic.com.au)",
+      "WebSearch",
+      "Bash(wrangler deploy:*)",
+      "Bash(npx wrangler pages deploy:*)",
+      "Bash(npx wrangler pages:*)"
     ],
     "deny": []
   }

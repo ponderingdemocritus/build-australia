@@ -13,12 +13,13 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart({
       customViteReactPlugin: true,
-      target: "cloudflare-module",
+      target: "cloudflare-pages",
     }),
     viteReact(),
   ],
   server: {
     port: 3000,
+    allowedHosts: true,
   },
   ssr: {
     // Exclude devtools from SSR build to prevent solid-js/web errors
