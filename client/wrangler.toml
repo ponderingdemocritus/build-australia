@@ -1,5 +1,3 @@
 # Cloudflare Pages configuration
 name = "build-australia"
-
-[site]
-bucket = "./dist"
+pages_build_output_dir = "./dist"
