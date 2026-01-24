@@ -726,6 +726,563 @@ export const STEEL_TAXONOMY: ProductTaxonomy = {
   ]
 };
 
+// Shipbuilding Taxonomy (Aluminium Ferries - Austal/Incat)
+export const SHIPBUILDING_TAXONOMY: ProductTaxonomy = {
+  productId: 'P0076',
+  productName: 'Aluminium Ferries',
+  items: [
+    // Raw Materials
+    {
+      id: 'SH_ALUMINUM',
+      name: 'Marine-Grade Aluminium',
+      level: 'raw_material',
+      description: 'High-strength aluminium alloy (5000/6000 series) for hull construction',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Major aluminium producer - 1.6M tonnes annually, smelting in VIC, QLD, NSW',
+      globalContext: 'Australia is 6th largest global aluminium producer',
+      dependencies: [],
+      enables: ['SH_HULL_PLATE', 'SH_EXTRUSION'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔘',
+      searchTerms: ['aluminium', 'aluminum', 'marine grade', '5083', '6061'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_STEEL',
+      name: 'Marine Steel',
+      level: 'raw_material',
+      description: 'High-tensile steel for structural components and fittings',
+      builtInAustralia: 'Y',
+      australianCapacity: 'BlueScope, InfraBuild produce marine-grade steel',
+      globalContext: 'Specialized marine steel grades widely available',
+      dependencies: [],
+      enables: ['SH_STRUCTURE'],
+      companies: ['C0004', 'C0005'],
+      articlesLinks: [],
+      icon: '🔩',
+      searchTerms: ['steel', 'marine steel', 'structural steel'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_COMPOSITES',
+      name: 'Marine Composites',
+      level: 'raw_material',
+      description: 'Fiberglass, carbon fiber and resins for lightweight structures',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Some composite production, advanced materials often imported',
+      globalContext: 'Increasing use in high-performance vessels',
+      dependencies: [],
+      enables: ['SH_INTERIOR'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🧪',
+      searchTerms: ['composite', 'fiberglass', 'carbon fiber', 'GRP'],
+      lastVerified: '24/01/2026'
+    },
+    // Components
+    {
+      id: 'SH_HULL_PLATE',
+      name: 'Hull Plating',
+      level: 'component',
+      description: 'Cut and formed aluminium plates for hull shell',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Austal and Incat fabricate hulls in-house',
+      globalContext: 'Large-scale aluminium fabrication capability',
+      dependencies: ['SH_ALUMINUM'],
+      enables: ['SH_HULL'],
+      companies: ['C0016', 'C0038'],
+      articlesLinks: [],
+      icon: '🛡️',
+      searchTerms: ['hull plate', 'aluminium plate', 'hull fabrication'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_EXTRUSION',
+      name: 'Aluminium Extrusions',
+      level: 'component',
+      description: 'Extruded aluminium profiles for structural framing',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Domestic extrusion capability for marine profiles',
+      globalContext: 'Critical for lightweight catamaran construction',
+      dependencies: ['SH_ALUMINUM'],
+      enables: ['SH_STRUCTURE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '📏',
+      searchTerms: ['extrusion', 'aluminium profile', 'T-section'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_STRUCTURE',
+      name: 'Structural Framework',
+      level: 'component',
+      description: 'Welded structural skeleton of the vessel',
+      builtInAustralia: 'Y',
+      australianCapacity: 'World-class welding and fabrication at Austal/Incat',
+      globalContext: 'Critical skill for high-speed vessel construction',
+      dependencies: ['SH_EXTRUSION', 'SH_STEEL'],
+      enables: ['SH_HULL'],
+      companies: ['C0016', 'C0038'],
+      articlesLinks: [],
+      icon: '🏗️',
+      searchTerms: ['structure', 'framework', 'welding'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_HULL',
+      name: 'Complete Hull',
+      level: 'component',
+      description: 'Assembled hull with watertight compartments',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Austal Henderson, Incat Hobart - world-leading facilities',
+      globalContext: 'Australia leads in high-speed aluminium vessel hulls',
+      dependencies: ['SH_HULL_PLATE', 'SH_STRUCTURE'],
+      enables: ['FP_FERRY'],
+      companies: ['C0016', 'C0038'],
+      articlesLinks: [],
+      icon: '🚢',
+      searchTerms: ['hull', 'catamaran hull', 'vessel hull'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_ENGINE',
+      name: 'Marine Engines',
+      level: 'component',
+      description: 'Diesel engines or gas turbines for propulsion',
+      builtInAustralia: 'N',
+      australianCapacity: 'No domestic marine engine manufacturing',
+      globalContext: 'MTU, Caterpillar, Rolls-Royce dominate marine engines',
+      dependencies: [],
+      enables: ['SH_PROPULSION'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚙️',
+      searchTerms: ['engine', 'diesel', 'gas turbine', 'MTU'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_PROPULSION',
+      name: 'Propulsion System',
+      level: 'component',
+      description: 'Waterjets, propellers, shafting and gearboxes',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'System integration local, components mostly imported',
+      globalContext: 'Waterjets common for high-speed ferries',
+      dependencies: ['SH_ENGINE'],
+      enables: ['FP_FERRY'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔄',
+      searchTerms: ['propulsion', 'waterjet', 'propeller'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_ELECTRONICS',
+      name: 'Marine Electronics & Navigation',
+      level: 'component',
+      description: 'Radar, GPS, communications, and bridge systems',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Some local integration, most hardware imported',
+      globalContext: 'Specialized marine electronics market',
+      dependencies: [],
+      enables: ['FP_FERRY'],
+      companies: [],
+      articlesLinks: [],
+      icon: '📡',
+      searchTerms: ['electronics', 'navigation', 'radar', 'bridge'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'SH_INTERIOR',
+      name: 'Interior Fit-out',
+      level: 'component',
+      description: 'Seating, fixtures, HVAC, and passenger amenities',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Local fit-out and upholstery capability',
+      globalContext: 'Often customized to operator requirements',
+      dependencies: ['SH_COMPOSITES'],
+      enables: ['FP_FERRY'],
+      companies: [],
+      articlesLinks: [],
+      icon: '💺',
+      searchTerms: ['interior', 'fit-out', 'seating', 'HVAC'],
+      lastVerified: '24/01/2026'
+    },
+    // Finished Products
+    {
+      id: 'FP_FERRY',
+      name: 'High-Speed Aluminium Ferry',
+      level: 'finished_product',
+      description: 'Complete passenger/vehicle ferry ready for operation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'World leaders - Austal and Incat export globally, 100+ vessels delivered',
+      globalContext: 'Australia dominates high-speed aluminium ferry market globally',
+      dependencies: ['SH_HULL', 'SH_PROPULSION', 'SH_ELECTRONICS', 'SH_INTERIOR'],
+      enables: [],
+      companies: ['C0016', 'C0038'],
+      articlesLinks: [],
+      icon: '⛴️',
+      searchTerms: ['ferry', 'catamaran', 'high-speed vessel', 'passenger ferry'],
+      lastVerified: '24/01/2026'
+    }
+  ],
+  supplyChains: [
+    {
+      id: 'SHIP_HULL_CHAIN',
+      name: 'Hull Fabrication Chain',
+      description: 'Aluminium to assembled hull',
+      flow: ['SH_ALUMINUM', 'SH_HULL_PLATE', 'SH_HULL', 'FP_FERRY']
+    },
+    {
+      id: 'SHIP_STRUCTURE_CHAIN',
+      name: 'Structural Framework Chain',
+      description: 'Extrusions and steel to vessel structure',
+      flow: ['SH_ALUMINUM', 'SH_EXTRUSION', 'SH_STRUCTURE', 'SH_HULL', 'FP_FERRY']
+    },
+    {
+      id: 'SHIP_PROPULSION_CHAIN',
+      name: 'Propulsion System Chain',
+      description: 'Engines to propulsion system',
+      flow: ['SH_ENGINE', 'SH_PROPULSION', 'FP_FERRY']
+    }
+  ]
+};
+
+// Blood Plasma Products Taxonomy (CSL)
+export const BLOOD_PRODUCTS_TAXONOMY: ProductTaxonomy = {
+  productId: 'P0068',
+  productName: 'Blood Plasma Products',
+  items: [
+    // Raw Materials
+    {
+      id: 'BP_PLASMA',
+      name: 'Human Blood Plasma',
+      level: 'raw_material',
+      description: 'Plasma collected from voluntary blood donors',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Australian Red Cross Lifeblood collects ~700,000 donations annually',
+      globalContext: 'Australia has strong voluntary donor system',
+      dependencies: [],
+      enables: ['BP_CRYO'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🩸',
+      searchTerms: ['plasma', 'blood plasma', 'donor plasma', 'source plasma'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'BP_CHEMICALS',
+      name: 'Fractionation Chemicals',
+      level: 'raw_material',
+      description: 'Ethanol, glycine, and other reagents for plasma separation',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Some chemicals domestic, pharmaceutical-grade may be imported',
+      globalContext: 'Specialized pharmaceutical reagents',
+      dependencies: [],
+      enables: ['BP_FRACTION'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚗️',
+      searchTerms: ['ethanol', 'reagent', 'fractionation chemical'],
+      lastVerified: '24/01/2026'
+    },
+    // Components
+    {
+      id: 'BP_CRYO',
+      name: 'Cryoprecipitate',
+      level: 'component',
+      description: 'Cold-precipitated plasma proteins (clotting factors)',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Produced at CSL Broadmeadows facility',
+      globalContext: 'First step in plasma fractionation process',
+      dependencies: ['BP_PLASMA'],
+      enables: ['BP_FRACTION'],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '❄️',
+      searchTerms: ['cryoprecipitate', 'cryo', 'clotting factors'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'BP_FRACTION',
+      name: 'Plasma Fractionation',
+      level: 'component',
+      description: 'Cohn ethanol fractionation process to separate protein fractions',
+      builtInAustralia: 'Y',
+      australianCapacity: 'CSL Broadmeadows - largest plasma fractionation facility in Southern Hemisphere',
+      globalContext: 'Complex manufacturing process requiring specialized facilities',
+      dependencies: ['BP_CRYO', 'BP_CHEMICALS'],
+      enables: ['BP_IGG', 'BP_ALBUMIN', 'BP_FACTOR8'],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '🏭',
+      searchTerms: ['fractionation', 'Cohn process', 'plasma processing'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'BP_IGG',
+      name: 'Immunoglobulin (IgG)',
+      level: 'component',
+      description: 'Concentrated antibodies for immune deficiency treatment',
+      builtInAustralia: 'Y',
+      australianCapacity: 'CSL produces Intragam, Privigen locally',
+      globalContext: 'High-value product, global demand exceeds supply',
+      dependencies: ['BP_FRACTION'],
+      enables: ['FP_PLASMA'],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '🛡️',
+      searchTerms: ['immunoglobulin', 'IgG', 'IVIG', 'antibodies'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'BP_ALBUMIN',
+      name: 'Human Albumin',
+      level: 'component',
+      description: 'Purified albumin for fluid resuscitation and liver disease',
+      builtInAustralia: 'Y',
+      australianCapacity: 'CSL Behring produces Albumex',
+      globalContext: 'Essential critical care medicine',
+      dependencies: ['BP_FRACTION'],
+      enables: ['FP_PLASMA'],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '💧',
+      searchTerms: ['albumin', 'human albumin', 'Albumex'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'BP_FACTOR8',
+      name: 'Clotting Factors (Factor VIII/IX)',
+      level: 'component',
+      description: 'Concentrated clotting factors for haemophilia treatment',
+      builtInAustralia: 'Y',
+      australianCapacity: 'CSL produces plasma-derived factors, also recombinant',
+      globalContext: 'Critical for haemophilia patients',
+      dependencies: ['BP_FRACTION'],
+      enables: ['FP_PLASMA'],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '🩹',
+      searchTerms: ['factor VIII', 'factor IX', 'clotting factor', 'haemophilia'],
+      lastVerified: '24/01/2026'
+    },
+    // Finished Products
+    {
+      id: 'FP_PLASMA',
+      name: 'Finished Plasma Products',
+      level: 'finished_product',
+      description: 'Sterile, packaged plasma-derived therapies ready for clinical use',
+      builtInAustralia: 'Y',
+      australianCapacity: 'CSL Behring Broadmeadows supplies Australian healthcare and exports globally',
+      globalContext: 'CSL is one of world\'s largest plasma product manufacturers',
+      dependencies: ['BP_IGG', 'BP_ALBUMIN', 'BP_FACTOR8'],
+      enables: [],
+      companies: ['C0046'],
+      articlesLinks: [],
+      icon: '💉',
+      searchTerms: ['plasma products', 'blood products', 'biologics'],
+      lastVerified: '24/01/2026'
+    }
+  ],
+  supplyChains: [
+    {
+      id: 'BLOOD_MAIN_CHAIN',
+      name: 'Plasma Fractionation Chain',
+      description: 'Donor plasma to finished plasma products',
+      flow: ['BP_PLASMA', 'BP_CRYO', 'BP_FRACTION', 'BP_IGG', 'FP_PLASMA']
+    },
+    {
+      id: 'BLOOD_ALBUMIN_CHAIN',
+      name: 'Albumin Production Chain',
+      description: 'Plasma to albumin products',
+      flow: ['BP_PLASMA', 'BP_CRYO', 'BP_FRACTION', 'BP_ALBUMIN', 'FP_PLASMA']
+    },
+    {
+      id: 'BLOOD_FACTOR_CHAIN',
+      name: 'Clotting Factor Chain',
+      description: 'Plasma to clotting factors',
+      flow: ['BP_PLASMA', 'BP_CRYO', 'BP_FRACTION', 'BP_FACTOR8', 'FP_PLASMA']
+    }
+  ]
+};
+
+// Mining Explosives Taxonomy (Orica)
+export const EXPLOSIVES_TAXONOMY: ProductTaxonomy = {
+  productId: 'P0062',
+  productName: 'Mining Explosives',
+  items: [
+    // Raw Materials
+    {
+      id: 'EX_AMMONIA',
+      name: 'Ammonia',
+      level: 'raw_material',
+      description: 'Anhydrous ammonia produced from natural gas',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Incitec Pivot and others produce ammonia domestically',
+      globalContext: 'Base chemical for ammonium nitrate production',
+      dependencies: [],
+      enables: ['EX_AN'],
+      companies: ['C0042'],
+      articlesLinks: [],
+      icon: '💨',
+      searchTerms: ['ammonia', 'anhydrous ammonia', 'NH3'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_NITRIC',
+      name: 'Nitric Acid',
+      level: 'raw_material',
+      description: 'Strong acid produced from ammonia oxidation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Produced at Orica and Incitec Pivot facilities',
+      globalContext: 'Essential intermediate for explosives manufacturing',
+      dependencies: [],
+      enables: ['EX_AN'],
+      companies: ['C0041', 'C0042'],
+      articlesLinks: [],
+      icon: '⚗️',
+      searchTerms: ['nitric acid', 'HNO3', 'acid'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_FUEL_OIL',
+      name: 'Fuel Oil (Diesel)',
+      level: 'raw_material',
+      description: 'Diesel fuel as sensitizer in bulk explosives',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Domestic refining capacity available',
+      globalContext: 'Standard industrial fuel',
+      dependencies: [],
+      enables: ['EX_ANFO', 'EX_EMULSION'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⛽',
+      searchTerms: ['fuel oil', 'diesel', 'sensitizer'],
+      lastVerified: '24/01/2026'
+    },
+    // Components
+    {
+      id: 'EX_AN',
+      name: 'Ammonium Nitrate (AN)',
+      level: 'component',
+      description: 'Oxidizer for explosive mixtures - prill and solution forms',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Orica Kooragang Island (Newcastle) produces 750,000 tonnes annually',
+      globalContext: 'Primary explosive oxidizer globally',
+      dependencies: ['EX_AMMONIA', 'EX_NITRIC'],
+      enables: ['EX_ANFO', 'EX_EMULSION'],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '⚪',
+      searchTerms: ['ammonium nitrate', 'AN', 'AN prill', 'oxidizer'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_ANFO',
+      name: 'ANFO (Ammonium Nitrate Fuel Oil)',
+      level: 'component',
+      description: 'Simple bulk explosive mixture for dry conditions',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Mixed at mine sites using Orica mobile manufacturing units',
+      globalContext: 'Most widely used bulk explosive in mining',
+      dependencies: ['EX_AN', 'EX_FUEL_OIL'],
+      enables: ['FP_EXPLOSIVE'],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '💥',
+      searchTerms: ['ANFO', 'bulk explosive', 'blasting agent'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_EMULSION',
+      name: 'Emulsion Explosives',
+      level: 'component',
+      description: 'Water-resistant explosive emulsion for wet conditions',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Orica manufactures at multiple Australian sites',
+      globalContext: 'Premium product for underground and wet mining',
+      dependencies: ['EX_AN', 'EX_FUEL_OIL'],
+      enables: ['FP_EXPLOSIVE'],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '🧴',
+      searchTerms: ['emulsion', 'water gel', 'slurry explosive'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_DETONATOR',
+      name: 'Electronic Detonators',
+      level: 'component',
+      description: 'Precision timing detonators for blast initiation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Orica manufactures i-kon and WebGen wireless detonators',
+      globalContext: 'Orica leads in electronic detonator technology globally',
+      dependencies: [],
+      enables: ['FP_EXPLOSIVE'],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '⏱️',
+      searchTerms: ['detonator', 'electronic detonator', 'i-kon', 'WebGen'],
+      lastVerified: '24/01/2026'
+    },
+    {
+      id: 'EX_BOOSTER',
+      name: 'Boosters/Primers',
+      level: 'component',
+      description: 'High-energy initiating explosives to detonate bulk product',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Orica produces boosters at Australian facilities',
+      globalContext: 'Essential component of blasting system',
+      dependencies: [],
+      enables: ['FP_EXPLOSIVE'],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '🔴',
+      searchTerms: ['booster', 'primer', 'cast booster', 'pentolite'],
+      lastVerified: '24/01/2026'
+    },
+    // Finished Products
+    {
+      id: 'FP_EXPLOSIVE',
+      name: 'Complete Blasting System',
+      level: 'finished_product',
+      description: 'Integrated mining explosive system with digital blast management',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Orica is world\'s largest commercial explosives company, HQ in Melbourne',
+      globalContext: 'Australia-based Orica supplies mining operations in 100+ countries',
+      dependencies: ['EX_ANFO', 'EX_EMULSION', 'EX_DETONATOR', 'EX_BOOSTER'],
+      enables: [],
+      companies: ['C0041'],
+      articlesLinks: [],
+      icon: '⛏️',
+      searchTerms: ['blasting', 'mining explosives', 'commercial explosives'],
+      lastVerified: '24/01/2026'
+    }
+  ],
+  supplyChains: [
+    {
+      id: 'EXPLOSIVE_ANFO_CHAIN',
+      name: 'ANFO Production Chain',
+      description: 'Ammonia to bulk ANFO explosive',
+      flow: ['EX_AMMONIA', 'EX_AN', 'EX_ANFO', 'FP_EXPLOSIVE']
+    },
+    {
+      id: 'EXPLOSIVE_EMULSION_CHAIN',
+      name: 'Emulsion Production Chain',
+      description: 'Raw materials to emulsion explosive',
+      flow: ['EX_NITRIC', 'EX_AN', 'EX_EMULSION', 'FP_EXPLOSIVE']
+    },
+    {
+      id: 'EXPLOSIVE_INITIATION_CHAIN',
+      name: 'Initiation System Chain',
+      description: 'Detonators and boosters for blast initiation',
+      flow: ['EX_DETONATOR', 'EX_BOOSTER', 'FP_EXPLOSIVE']
+    }
+  ]
+};
+
 // Helper function to get taxonomy by product ID
 export function getTaxonomyByProductId(productId: string): ProductTaxonomy | undefined {
   switch (productId) {
@@ -739,6 +1296,12 @@ export function getTaxonomyByProductId(productId: string): ProductTaxonomy | und
       return BATTERIES_TAXONOMY;
     case 'P0006':
       return CHIPS_TAXONOMY;
+    case 'P0062':
+      return EXPLOSIVES_TAXONOMY;
+    case 'P0068':
+      return BLOOD_PRODUCTS_TAXONOMY;
+    case 'P0076':
+      return SHIPBUILDING_TAXONOMY;
     default:
       return undefined;
   }

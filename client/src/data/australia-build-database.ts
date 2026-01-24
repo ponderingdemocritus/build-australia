@@ -48,7 +48,12 @@ export const PRODUCT_CATEGORIES = [
   'Defense',
   'Food & Beverage',
   'Machinery & Robotics',
-  'Consumer Goods'
+  'Consumer Goods',
+  'Shipbuilding & Marine',
+  'Aerospace & Aviation',
+  'Chemicals',
+  'Textiles & Apparel',
+  'Agriculture'
 ];
 
 export const MANUFACTURERS: Manufacturer[] = [
@@ -347,6 +352,167 @@ export const MANUFACTURERS: Manufacturer[] = [
     location: 'Port Melbourne, Victoria',
     relatedProductId: 'P0043',
     dateOfAccess: '25/11/2025'
+  },
+  // New manufacturers added January 2026
+  {
+    id: 'C0038',
+    name: 'Incat',
+    website: 'https://www.incat.com.au/',
+    location: 'Hobart, Tasmania',
+    relatedProductId: 'P0058',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0039',
+    name: 'ASC Shipbuilding',
+    website: 'https://www.asc.com.au/',
+    location: 'Osborne, South Australia',
+    relatedProductId: 'P0059',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0040',
+    name: 'Orica',
+    website: 'https://www.orica.com/',
+    location: 'Melbourne, Victoria',
+    relatedProductId: 'P0062',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0041',
+    name: 'Incitec Pivot',
+    website: 'https://www.incitecpivot.com.au/',
+    location: 'Brisbane, Queensland',
+    relatedProductId: 'P0063',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0042',
+    name: 'Alpha HPA',
+    website: 'https://www.alphahpa.com.au/',
+    location: 'Gladstone, Queensland',
+    relatedProductId: 'P0064',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0043',
+    name: 'Coogee Chemicals',
+    website: 'https://www.coogee.com.au/',
+    location: 'Kwinana, Western Australia',
+    relatedProductId: 'P0065',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0044',
+    name: 'Jabiru Aircraft',
+    website: 'https://www.jabiru.net.au/',
+    location: 'Bundaberg, Queensland',
+    relatedProductId: 'P0066',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0045',
+    name: 'Boeing Aerostructures Australia',
+    website: 'https://www.boeing.com.au/',
+    location: 'Fishermans Bend, Victoria',
+    relatedProductId: 'P0067',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0046',
+    name: 'CSL Behring',
+    website: 'https://www.cslbehring.com/',
+    location: 'Broadmeadows, Victoria',
+    relatedProductId: 'P0068',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0047',
+    name: 'CSL Seqirus',
+    website: 'https://www.seqirus.com/',
+    location: 'Parkville, Victoria',
+    relatedProductId: 'P0069',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0048',
+    name: 'Nanosonics',
+    website: 'https://www.nanosonics.com.au/',
+    location: 'Sydney, New South Wales',
+    relatedProductId: 'P0070',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0049',
+    name: 'Alstom Transport Australia',
+    website: 'https://www.alstom.com/',
+    location: 'Ballarat, Victoria',
+    relatedProductId: 'P0037',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0050',
+    name: 'TTQ Agricultural Equipment',
+    website: 'https://www.ttq.net.au/',
+    location: 'Queensland',
+    relatedProductId: 'P0071',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0051',
+    name: 'K-Line Ag',
+    website: 'https://k-line.net.au/',
+    location: 'Victoria',
+    relatedProductId: 'P0072',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0052',
+    name: 'ANSTO',
+    website: 'https://www.ansto.gov.au/',
+    location: 'Lucas Heights, New South Wales',
+    relatedProductId: 'P0054',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0053',
+    name: 'Anduril Australia',
+    website: 'https://www.anduril.com/',
+    location: 'Sydney, New South Wales',
+    relatedProductId: 'P0055',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0054',
+    name: 'Silicon Quantum Computing',
+    website: 'https://sqc.com.au/',
+    location: 'Sydney, New South Wales',
+    relatedProductId: 'P0050',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0055',
+    name: 'Tasmanian Alkaloids',
+    website: 'https://www.jnj.com/',
+    location: 'Latrobe, Tasmania',
+    relatedProductId: 'P0073',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0056',
+    name: 'Australian Wool Innovation',
+    website: 'https://www.wool.com/',
+    location: 'Sydney, New South Wales',
+    relatedProductId: 'P0074',
+    dateOfAccess: '24/01/2026'
+  },
+  {
+    id: 'C0057',
+    name: 'Bionic Vision Technologies',
+    website: 'https://bionicvision.com/',
+    location: 'Melbourne, Victoria',
+    relatedProductId: 'P0075',
+    dateOfAccess: '24/01/2026'
   }
 ];
 
@@ -1027,12 +1193,14 @@ export const PRODUCTS: Product[] = [
     name: 'Passenger Trains',
     category: 'Transport',
     builtInAustralia: 'Y',
-    companies: [],
+    companies: ['C0049'],
     articlesLinks: [],
-    lastVerified: '25/11/2025',
-    manufacturers: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0049')!
+    ],
     icon: '🚆',
-    searchTerms: ['train', 'rail', 'alstom', 'metronet']
+    searchTerms: ['train', 'rail', 'alstom', 'metronet', 'ballarat', 'queensland']
   },
   {
     id: 'P0038',
@@ -1197,12 +1365,14 @@ export const PRODUCTS: Product[] = [
     name: 'Quantum Hardware',
     category: 'Electronics',
     builtInAustralia: 'Y',
-    companies: [],
+    companies: ['C0054'],
     articlesLinks: [],
-    lastVerified: '25/11/2025',
-    manufacturers: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0054')!
+    ],
     icon: '⚛️',
-    searchTerms: ['quantum', 'sqc', 'computing', 'silicon']
+    searchTerms: ['quantum', 'sqc', 'computing', 'silicon', 'quantum computing']
   },
   {
     id: 'P0051',
@@ -1246,24 +1416,28 @@ export const PRODUCTS: Product[] = [
     name: 'Radioisotopes',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
-    companies: [],
+    companies: ['C0052'],
     articlesLinks: [],
-    lastVerified: '25/11/2025',
-    manufacturers: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0052')!
+    ],
     icon: '☢️',
-    searchTerms: ['ansto', 'nuclear', 'medicine', 'isotope']
+    searchTerms: ['ansto', 'nuclear', 'medicine', 'isotope', 'lucas heights']
   },
   {
     id: 'P0055',
     name: 'Autonomous Subs',
     category: 'Defense',
     builtInAustralia: 'Y',
-    companies: [],
+    companies: ['C0053'],
     articlesLinks: [],
-    lastVerified: '25/11/2025',
-    manufacturers: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0053')!
+    ],
     icon: '🦈',
-    searchTerms: ['ghost shark', 'submarine', 'drone', 'anduril']
+    searchTerms: ['ghost shark', 'submarine', 'drone', 'anduril', 'underwater', 'uuv']
   },
   {
     id: 'P0056',
@@ -1291,6 +1465,382 @@ export const PRODUCTS: Product[] = [
     manufacturers: [],
     icon: '🧲',
     searchTerms: ['magnets', 'rare earth', 'lynas', 'mining']
+  },
+  // ========== SHIPBUILDING & MARINE ==========
+  {
+    id: 'P0058',
+    name: 'High-Speed Catamarans',
+    category: 'Shipbuilding & Marine',
+    builtInAustralia: 'Y',
+    companies: ['C0038'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0038')!
+    ],
+    icon: '⛴️',
+    searchTerms: ['catamaran', 'ferry', 'incat', 'fast ferry', 'wave piercing']
+  },
+  {
+    id: 'P0059',
+    name: 'Submarines',
+    category: 'Shipbuilding & Marine',
+    builtInAustralia: 'Y',
+    companies: ['C0039'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0039')!
+    ],
+    icon: '🚢',
+    searchTerms: ['submarine', 'collins class', 'asc', 'aukus', 'naval']
+  },
+  {
+    id: 'P0060',
+    name: 'Frigates (Hunter-class)',
+    category: 'Shipbuilding & Marine',
+    builtInAustralia: 'Y',
+    companies: ['C0039'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0039')!
+    ],
+    icon: '🛥️',
+    searchTerms: ['frigate', 'hunter class', 'warship', 'bae systems', 'osborne']
+  },
+  {
+    id: 'P0061',
+    name: 'Battery-Electric Ships',
+    category: 'Shipbuilding & Marine',
+    builtInAustralia: 'Y',
+    companies: ['C0038'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0038')!
+    ],
+    icon: '🔋',
+    searchTerms: ['electric ship', 'battery ferry', 'incat', 'zero emission', 'green shipping']
+  },
+  {
+    id: 'P0076',
+    name: 'Aluminium Ferries',
+    category: 'Shipbuilding & Marine',
+    builtInAustralia: 'Y',
+    companies: ['C0020'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0020')!
+    ],
+    icon: '🚢',
+    searchTerms: ['ferry', 'aluminium', 'austal', 'passenger vessel', 'henderson']
+  },
+  // ========== CHEMICALS ==========
+  {
+    id: 'P0062',
+    name: 'Mining Explosives',
+    category: 'Chemicals',
+    builtInAustralia: 'Y',
+    companies: ['C0040'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0040')!
+    ],
+    icon: '💥',
+    searchTerms: ['explosives', 'orica', 'ammonium nitrate', 'blasting', 'mining chemicals']
+  },
+  {
+    id: 'P0063',
+    name: 'Fertilizers',
+    category: 'Chemicals',
+    builtInAustralia: 'Y',
+    companies: ['C0041'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0041')!
+    ],
+    icon: '🌱',
+    searchTerms: ['fertilizer', 'incitec pivot', 'ammonia', 'agriculture', 'urea']
+  },
+  {
+    id: 'P0064',
+    name: 'High-Purity Alumina',
+    category: 'Chemicals',
+    builtInAustralia: 'Y',
+    companies: ['C0042'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0042')!
+    ],
+    icon: '💎',
+    searchTerms: ['alumina', 'hpa', 'alpha hpa', 'semiconductor', 'led', 'battery materials']
+  },
+  {
+    id: 'P0065',
+    name: 'Chlor-Alkali Chemicals',
+    category: 'Chemicals',
+    builtInAustralia: 'Y',
+    companies: ['C0043'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0043')!
+    ],
+    icon: '🧪',
+    searchTerms: ['chlorine', 'caustic soda', 'coogee', 'industrial chemicals', 'sodium hydroxide']
+  },
+  {
+    id: 'P0077',
+    name: 'Basic Organic Chemicals',
+    category: 'Chemicals',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Qenos, the sole Australian manufacturer of polyethylene and polypropylene feedstocks, closed its Altona and Botany plants in 2024/25 due to uncompetitive energy costs.',
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '⚗️',
+    searchTerms: ['organic chemicals', 'petrochemicals', 'qenos', 'ethylene', 'propylene']
+  },
+  // ========== AEROSPACE & AVIATION ==========
+  {
+    id: 'P0066',
+    name: 'Light Aircraft',
+    category: 'Aerospace & Aviation',
+    builtInAustralia: 'Y',
+    companies: ['C0044'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0044')!
+    ],
+    icon: '🛩️',
+    searchTerms: ['light aircraft', 'jabiru', 'small plane', 'general aviation', 'kit aircraft']
+  },
+  {
+    id: 'P0067',
+    name: '787 Aircraft Components',
+    category: 'Aerospace & Aviation',
+    builtInAustralia: 'Y',
+    companies: ['C0045'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0045')!
+    ],
+    icon: '✈️',
+    searchTerms: ['boeing', 'dreamliner', 'aircraft parts', 'carbon fibre', 'trailing edge']
+  },
+  {
+    id: 'P0078',
+    name: 'Aerospace Composites',
+    category: 'Aerospace & Aviation',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '🔩',
+    searchTerms: ['composites', 'carbon fibre', 'aerospace materials', 'acs australia']
+  },
+  // ========== MEDICAL & BIOTECH (expanded) ==========
+  {
+    id: 'P0068',
+    name: 'Blood Plasma Products',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0046'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0046')!
+    ],
+    icon: '🩸',
+    searchTerms: ['plasma', 'csl behring', 'immunoglobulin', 'albumin', 'blood products']
+  },
+  {
+    id: 'P0069',
+    name: 'Antivenoms',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0047'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0047')!
+    ],
+    icon: '🐍',
+    searchTerms: ['antivenom', 'snake bite', 'csl seqirus', 'spider bite', 'venom']
+  },
+  {
+    id: 'P0070',
+    name: 'Hospital Sterilization Equipment',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0048'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0048')!
+    ],
+    icon: '🏥',
+    searchTerms: ['sterilization', 'nanosonics', 'trophon', 'hospital', 'disinfection']
+  },
+  {
+    id: 'P0073',
+    name: 'Pharmaceutical Opiates',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0055'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0055')!
+    ],
+    icon: '💊',
+    searchTerms: ['codeine', 'morphine', 'tasmanian alkaloids', 'poppy', 'opiates']
+  },
+  {
+    id: 'P0075',
+    name: 'Bionic Eye (Retinal Implants)',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0057'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0057')!
+    ],
+    icon: '👁️',
+    searchTerms: ['bionic eye', 'retinal implant', 'vision', 'blindness', 'bionic vision']
+  },
+  // ========== AGRICULTURE ==========
+  {
+    id: 'P0071',
+    name: 'Farm Machinery (Tillage)',
+    category: 'Agriculture',
+    builtInAustralia: 'Y',
+    companies: ['C0050'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0050')!
+    ],
+    icon: '🚜',
+    searchTerms: ['farm machinery', 'ttq', 'ripper', 'mulcher', 'root cutter', 'tillage']
+  },
+  {
+    id: 'P0072',
+    name: 'Farm Implements',
+    category: 'Agriculture',
+    builtInAustralia: 'Y',
+    companies: ['C0051'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0051')!
+    ],
+    icon: '🌾',
+    searchTerms: ['farm implements', 'k-line', 'speedtiller', 'cultivator', 'agriculture']
+  },
+  {
+    id: 'P0079',
+    name: 'Tractors',
+    category: 'Agriculture',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'No tractors are mass-manufactured in Australia. The market is dominated by John Deere, AGCO (Fendt/Massey Ferguson), CNH (Case/New Holland), and Kubota who import from overseas plants.',
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '🚜',
+    searchTerms: ['tractor', 'john deere', 'kubota', 'case', 'new holland', 'fendt']
+  },
+  {
+    id: 'P0080',
+    name: 'Harvesters',
+    category: 'Agriculture',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Large agricultural harvesters and combine headers are not manufactured in Australia. Major brands (John Deere, CLAAS, Case IH) import from USA, Germany, and Brazil.',
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '🌾',
+    searchTerms: ['harvester', 'combine', 'header', 'grain', 'claas', 'john deere']
+  },
+  // ========== TEXTILES & APPAREL ==========
+  {
+    id: 'P0074',
+    name: 'Merino Wool Products',
+    category: 'Textiles & Apparel',
+    builtInAustralia: 'Y',
+    companies: ['C0056'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0056')!
+    ],
+    icon: '🧶',
+    searchTerms: ['merino', 'wool', 'yarn', 'textile', 'knitwear']
+  },
+  {
+    id: 'P0081',
+    name: 'Safety/Technical Workwear',
+    category: 'Textiles & Apparel',
+    builtInAustralia: 'Y',
+    companies: [],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '🦺',
+    searchTerms: ['workwear', 'hi-vis', 'safety clothing', 'industrial', 'protective']
+  },
+  {
+    id: 'P0082',
+    name: 'Fast Fashion Clothing',
+    category: 'Textiles & Apparel',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Mass-market clothing manufacturing has almost entirely moved offshore. Imports cover 66.8% of Australian textile demand. Only niche high-value items remain locally made.',
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '👕',
+    searchTerms: ['clothing', 'fashion', 'apparel', 'garments', 't-shirts', 'jeans']
+  },
+  // ========== UPDATES TO EXISTING ==========
+  {
+    id: 'P0083',
+    name: 'Q Fever Vaccine',
+    category: 'Medical & Biotech',
+    builtInAustralia: 'Y',
+    companies: ['C0047'],
+    articlesLinks: [],
+    lastVerified: '24/01/2026',
+    manufacturers: [
+      MANUFACTURERS.find(m => m.id === 'C0047')!
+    ],
+    icon: '💉',
+    searchTerms: ['vaccine', 'q fever', 'csl seqirus', 'immunization', 'livestock']
+  },
+  {
+    id: 'P0084',
+    name: 'Electric Haul Trucks',
+    category: 'Machinery & Robotics',
+    builtInAustralia: 'N',
+    companies: [],
+    articlesLinks: [],
+    whyNot: 'Electric/battery haul trucks are manufactured by Caterpillar (USA) and Komatsu (Japan). BHP and Rio Tinto are trialing these trucks in Australian mines from 2024-2026, but manufacturing occurs overseas.',
+    lastVerified: '24/01/2026',
+    manufacturers: [],
+    icon: '🔋',
+    searchTerms: ['electric truck', 'haul truck', 'mining', 'caterpillar', 'komatsu', 'battery']
   }
 ];
 

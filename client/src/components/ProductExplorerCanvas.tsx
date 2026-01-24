@@ -36,6 +36,11 @@ const CATEGORY_ICONS: Record<string, string> = {
   'Food & Beverage': '🍎',
   'Machinery & Robotics': '🤖',
   'Consumer Goods': '🛒',
+  'Shipbuilding & Marine': '🚢',
+  'Aerospace & Aviation': '✈️',
+  'Chemicals': '🧪',
+  'Textiles & Apparel': '👕',
+  'Agriculture': '🌾',
 }
 
 export function ProductExplorerCanvas() {

@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Essays data - add new essays here
+const essays = [
+  {
+    slug: 'we-can-build-more',
+    title: 'We Can Build More Than We Think',
+    description: 'What the database reveals about Australian manufacturing capability—and why we should use it.',
+    date: '2026-01-24',
+    readingTime: '5 min read'
+  }
+];
+---
+
+<Layout title="Essays - Build Australia">
+  <div class="min-h-screen bg-background">
+    <div class="container mx-auto px-6 py-12">
+      <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12">
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            Essays
+          </h1>
+          <p class="text-xl text-muted-foreground">
+            Forward-looking optimism on industry, innovation, and what it takes to build.
+          </p>
+        </header>
+
+        <!-- Essays List -->
+        <div class="space-y-8">
+          {essays.map((essay) => (
+            <article class="group">
+              <a href={`/essays/${essay.slug}`} class="block p-6 -mx-6 rounded-lg hover:bg-muted/50 transition-colors">
+                <div class="flex items-center gap-3 text-sm text-muted-foreground mb-2">
+                  <time datetime={essay.date}>
+                    {new Date(essay.date).toLocaleDateString('en-AU', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </time>
+                  <span>·</span>
+                  <span>{essay.readingTime}</span>
+                </div>
+                <h2 class="text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
+                  {essay.title}
+                </h2>
+                <p class="text-muted-foreground">
+                  {essay.description}
+                </p>
+                <span class="inline-flex items-center gap-1 mt-4 text-sm font-medium text-primary">
+                  Read essay
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        {essays.length === 0 && (
+          <div class="text-center py-12">
+            <div class="text-6xl mb-4">📝</div>
+            <p class="text-lg text-muted-foreground">
+              Essays coming soon.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</Layout>
