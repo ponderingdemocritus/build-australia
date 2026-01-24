@@ -684,6 +684,114 @@ export const LINKS: Link[] = [
     url: 'https://anatomics.com/news',
     relatedProductId: 'P0011',
     note: "Addresses the '3D printed titanium hip' search log"
+  },
+  // ========== SHIPBUILDING & MARINE ==========
+  {
+    id: 'L0022',
+    type: 'Article',
+    title: "World's largest battery-electric ship launched in Tasmania",
+    url: 'https://www.pv-magazine-australia.com/2024/11/26/worlds-largest-battery-electric-ferry-launched-in-tasmania/',
+    relatedProductId: 'P0061',
+    note: 'Incat Hull 096, 130m battery-electric ferry launched November 2024'
+  },
+  {
+    id: 'L0023',
+    type: 'Article',
+    title: "Tasmania's Incat launches the world's largest battery-electric ferry",
+    url: 'https://thedriven.io/2024/11/26/tasmanias-incat-launches-the-worlds-largest-battery-electric-ferry/',
+    relatedProductId: 'P0058',
+    note: 'Detailed coverage of Incat catamaran technology'
+  },
+  {
+    id: 'L0024',
+    type: 'Article',
+    title: 'Austal delivers 10th Guardian-class patrol boat to Australia',
+    url: 'https://www.navalnews.com/naval-news/2024/09/austal-delivers-10th-guardian-class-patrol-boat/',
+    relatedProductId: 'P0076',
+    note: 'Ongoing patrol boat production at Henderson, WA'
+  },
+  {
+    id: 'L0025',
+    type: 'Article',
+    title: 'Australia advances nuclear submarine program under AUKUS',
+    url: 'https://www.submarineagency.gov.au/our-program',
+    relatedProductId: 'P0059',
+    note: 'Australian Submarine Agency official program page'
+  },
+  {
+    id: 'L0026',
+    type: 'Article',
+    title: 'Hunter class frigate program reaches construction milestone',
+    url: 'https://www.baesystems.com/en-aus/product/hunter-class-frigate-program',
+    relatedProductId: 'P0060',
+    note: 'BAE Systems Hunter class program page with construction updates'
+  },
+  // ========== CHEMICALS ==========
+  {
+    id: 'L0027',
+    type: 'Article',
+    title: 'Orica reports record mining services growth',
+    url: 'https://www.mining.com.au/orica-reports-record-mining-services-growth/',
+    relatedProductId: 'P0062',
+    note: 'Orica mining explosives market leadership and expansion'
+  },
+  {
+    id: 'L0028',
+    type: 'Article',
+    title: 'Alpha HPA receives $400 million government loan for Gladstone facility',
+    url: 'https://www.mining-technology.com/news/alpha-hpa-government-loan/',
+    relatedProductId: 'P0064',
+    note: 'April 2024 government investment in high-purity alumina production'
+  },
+  // ========== AEROSPACE & AVIATION ==========
+  {
+    id: 'L0029',
+    type: 'Article',
+    title: "Boeing Australia's 787 Dreamliner work marks 20 years",
+    url: 'https://australianaviation.com.au/2024/10/boeings-787-dreamliner-australia-manufacturing/',
+    relatedProductId: 'P0067',
+    note: "Australia's largest aerospace contract - $5B over 20 years"
+  },
+  // ========== MEDICAL & BIOTECH ==========
+  {
+    id: 'L0030',
+    type: 'Article',
+    title: 'CSL Behring Broadmeadows facility wins ISPE Facility of the Year',
+    url: 'https://ispe.org/facility-year-awards/winners/2025',
+    relatedProductId: 'P0068',
+    note: 'Southern Hemisphere largest plasma fractionation facility recognized 2025'
+  },
+  {
+    id: 'L0031',
+    type: 'Article',
+    title: 'Nanosonics Trophon device achieves global hospital adoption',
+    url: 'https://www.nanosonics.com.au/news/',
+    relatedProductId: 'P0070',
+    note: 'Australian-made ultrasound probe disinfection technology'
+  },
+  {
+    id: 'L0032',
+    type: 'Article',
+    title: "Tasmania produces half the world's legal opiate supply",
+    url: 'https://en.wikipedia.org/wiki/Tasmanian_Alkaloids',
+    relatedProductId: 'P0073',
+    note: 'Tasmanian Alkaloids supplies ~50% of global pharmaceutical opiates'
+  },
+  {
+    id: 'L0033',
+    type: 'Article',
+    title: 'Cochlear launches Nucleus Nexa cochlear implant system',
+    url: 'https://www.cochlear.com/au/en/about-us/media-centre/news',
+    relatedProductId: 'P0008',
+    note: 'Latest cochlear implant technology manufactured in Brisbane, 2025'
+  },
+  {
+    id: 'L0034',
+    type: 'Article',
+    title: "Q-VAX: World's only commercially available Q fever vaccine",
+    url: 'https://www.csl.com/our-businesses/csl-seqirus',
+    relatedProductId: 'P0083',
+    note: 'CSL Seqirus manufactures the only Q fever vaccine globally'
   }
 ];
 
@@ -796,7 +904,7 @@ export const PRODUCTS: Product[] = [
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
     companies: ['C0012'],
-    articlesLinks: ['L0013'],
+    articlesLinks: ['L0013', 'L0033'],
     lastVerified: '25/11/2025',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0012')!
@@ -1473,7 +1581,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
     companies: ['C0038'],
-    articlesLinks: [],
+    articlesLinks: ['L0023'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0038')!
@@ -1487,7 +1595,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
     companies: ['C0039'],
-    articlesLinks: [],
+    articlesLinks: ['L0025'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0039')!
@@ -1501,7 +1609,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
     companies: ['C0039'],
-    articlesLinks: [],
+    articlesLinks: ['L0026'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0039')!
@@ -1515,7 +1623,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
     companies: ['C0038'],
-    articlesLinks: [],
+    articlesLinks: ['L0022'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0038')!
@@ -1529,7 +1637,7 @@ export const PRODUCTS: Product[] = [
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
     companies: ['C0020'],
-    articlesLinks: [],
+    articlesLinks: ['L0024'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0020')!
@@ -1544,7 +1652,7 @@ export const PRODUCTS: Product[] = [
     category: 'Chemicals',
     builtInAustralia: 'Y',
     companies: ['C0040'],
-    articlesLinks: [],
+    articlesLinks: ['L0027'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0040')!
@@ -1572,7 +1680,7 @@ export const PRODUCTS: Product[] = [
     category: 'Chemicals',
     builtInAustralia: 'Y',
     companies: ['C0042'],
-    articlesLinks: [],
+    articlesLinks: ['L0028'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0042')!
@@ -1628,7 +1736,7 @@ export const PRODUCTS: Product[] = [
     category: 'Aerospace & Aviation',
     builtInAustralia: 'Y',
     companies: ['C0045'],
-    articlesLinks: [],
+    articlesLinks: ['L0029'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0045')!
@@ -1655,7 +1763,7 @@ export const PRODUCTS: Product[] = [
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
     companies: ['C0046'],
-    articlesLinks: [],
+    articlesLinks: ['L0030'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0046')!
@@ -1683,7 +1791,7 @@ export const PRODUCTS: Product[] = [
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
     companies: ['C0048'],
-    articlesLinks: [],
+    articlesLinks: ['L0031'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0048')!
@@ -1697,7 +1805,7 @@ export const PRODUCTS: Product[] = [
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
     companies: ['C0055'],
-    articlesLinks: [],
+    articlesLinks: ['L0032'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0055')!
@@ -1821,7 +1929,7 @@ export const PRODUCTS: Product[] = [
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
     companies: ['C0047'],
-    articlesLinks: [],
+    articlesLinks: ['L0034'],
     lastVerified: '24/01/2026',
     manufacturers: [
       MANUFACTURERS.find(m => m.id === 'C0047')!
