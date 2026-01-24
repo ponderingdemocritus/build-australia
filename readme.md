@@ -19,12 +19,12 @@ Build Australia provides data-driven insights on the metrics that matter most fo
 
 ### Client (Frontend)
 
-- **React 18** + **TypeScript**
-- **Vite** for build tooling
-- **TanStack Router** for navigation
-- **TanStack Query** for data fetching
-- **Tailwind CSS** + **shadcn/ui** for styling
-- **CSS Grid** for responsive layouts
+- **Astro 5.0** - Modern static site generator with partial hydration
+- **React 19** + **TypeScript** - UI components with latest React features
+- **Tailwind CSS 4.0** - Utility-first CSS framework with Vite plugin
+- **shadcn/ui** - Accessible component library built on Radix UI
+- **Recharts** - Data visualization for metric charts
+- **TanStack React Table** - Powerful table components
 
 ### Server (Backend)
 
@@ -39,16 +39,19 @@ Build Australia provides data-driven insights on the metrics that matter most fo
 cd client
 
 # Install dependencies
-pnpm install
+npm install
 
-# Start development server
-pnpm run dev
+# Start development server (runs on port 3000)
+npm run dev
 
 # Build for production
-pnpm run build
+npm run build
 
 # Preview production build
-pnpm run preview
+npm run preview
+
+# Deploy to Cloudflare Pages
+npm run deploy
 ```
 
 ### Server Setup
@@ -68,26 +71,28 @@ bun run index.ts
 
 ```
 build-australia/
-├── client/                    # Frontend React application
+├── client/                    # Frontend Astro application
 │   ├── src/
 │   │   ├── components/       # Reusable components
-│   │   │   ├── Header.tsx    # Site header
+│   │   │   ├── Header.astro  # Site header
+│   │   │   ├── Footer.astro  # Site footer
 │   │   │   ├── MetricCard.tsx # KPI display cards
+│   │   │   ├── react/       # Interactive React components
 │   │   │   └── ui/          # shadcn/ui components
-│   │   ├── routes/          # TanStack Router pages
-│   │   │   ├── home.tsx     # Main dashboard
-│   │   │   ├── about.tsx    # About page
-│   │   │   ├── projects.tsx # Coming soon page
-│   │   │   ├── essays.tsx   # Coming soon page
-│   │   │   └── newsletter.tsx # Newsletter signup
-│   │   ├── data/
-│   │   │   └── metrics.ts   # KPI definitions
-│   │   ├── integrations/    # Third-party integrations
-│   │   │   └── tanstack-query/
-│   │   ├── router.tsx       # Route configuration
-│   │   └── styles.css       # Global styles with Tailwind
-│   ├── package.json
-│   └── vite.config.ts
+│   │   ├── pages/           # Astro file-based routing
+│   │   │   ├── index.astro  # Main dashboard
+│   │   │   ├── about.astro  # About page
+│   │   │   ├── manifesto.astro # Manifesto page
+│   │   │   ├── projects/    # Projects section
+│   │   │   ├── essays/      # Essays section
+│   │   │   └── newsletter.astro # Newsletter signup
+│   │   ├── data/            # Data definitions
+│   │   │   ├── metrics.ts   # KPI definitions
+│   │   │   ├── australian-inventions.ts
+│   │   │   └── projects-registry.ts
+│   │   └── styles/          # Global styles with Tailwind
+│   ├── astro.config.mjs     # Astro configuration
+│   └── package.json
 └── server/                   # Backend Bun application
     └── readme.md            # Server documentation
 ```
@@ -119,10 +124,17 @@ All metrics currently show "Coming Soon" status. To go live:
 The site is deployed via **Cloudflare Pages** with automatic deployments from the main branch:
 
 - **Live URL**: https://build-australia.pages.dev/
-- **Auto-deploy**: Pushes to `master` trigger automatic builds
-- **Build command**: `cd client && pnpm install && pnpm run build`
+- **Auto-deploy**: Pushes to `main` trigger automatic builds
+- **Build command**: `cd client && npm install && npm run build`
 - **Output directory**: `client/dist`
+- **Framework preset**: Astro
+- **Node version**: 18+ recommended
 - **Custom domain**: Coming soon
+
+To deploy manually from the client directory:
+```bash
+npm run deploy
+```
 
 ## Contributing
 
