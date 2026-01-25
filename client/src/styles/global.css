@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wght@100..800&display=swap');
 
 @import 'tailwindcss';
 
@@ -16,41 +16,61 @@ code {
     source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 :root {
-  --background: oklch(0.9547 0.0095 93.5702);
-  --foreground: oklch(0.3728 0.0140 63.0072);
-  --card: oklch(0.9885 0.0057 84.5659);
-  --card-foreground: oklch(0.3728 0.0140 63.0072);
-  --popover: oklch(0.9885 0.0057 84.5659);
-  --popover-foreground: oklch(0.3728 0.0140 63.0072);
-  --primary: oklch(0.6032 0.0476 66.7183);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.8773 0.0188 86.1522);
-  --secondary-foreground: oklch(0.4266 0.0177 63.9855);
-  --muted: oklch(0.9198 0.0116 84.5797);
-  --muted-foreground: oklch(0.5310 0.0230 69.7304);
-  --accent: oklch(0.8219 0.0262 86.8812);
-  --accent-foreground: oklch(0.3728 0.0140 63.0072);
-  --destructive: oklch(0.5410 0.0869 31.4454);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.8526 0.0189 86.1539);
-  --input: oklch(0.8526 0.0189 86.1539);
-  --ring: oklch(0.6032 0.0476 66.7183);
-  --chart-1: oklch(0.6032 0.0476 66.7183);
-  --chart-2: oklch(0.5473 0.0383 68.3316);
-  --chart-3: oklch(0.4731 0.0363 74.6928);
-  --chart-4: oklch(0.6670 0.0371 64.2739);
-  --chart-5: oklch(0.7171 0.0349 67.2218);
-  --sidebar: oklch(0.9198 0.0116 84.5797);
-  --sidebar-foreground: oklch(0.3728 0.0140 63.0072);
-  --sidebar-primary: oklch(0.6032 0.0476 66.7183);
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.8219 0.0262 86.8812);
-  --sidebar-accent-foreground: oklch(0.3728 0.0140 63.0072);
-  --sidebar-border: oklch(0.8526 0.0189 86.1539);
-  --sidebar-ring: oklch(0.6032 0.0476 66.7183);
+  /* Build Australia Brand Palette */
+  --bark: #463C2E;
+  --coast: #417CE5;
+  --bush: #ADA446;
+  --gumleaf: #68D34D;
+  --khaki: #C3BE92;
+  --wattle: #DFCB5A;
+  --sand: #E4DECC;
+  --clay: #F45141;
+  --mist: #F8F6E8;
+
+  /* Semantic Color Mapping */
+  --background: var(--mist);
+  --foreground: var(--bark);
+  --card: var(--mist);
+  --card-foreground: var(--bark);
+  --popover: var(--mist);
+  --popover-foreground: var(--bark);
+  --primary: var(--bark);
+  --primary-foreground: var(--mist);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--bark);
+  --muted: var(--sand);
+  --muted-foreground: #6B5F4F;
+  --accent: var(--coast);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--clay);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--khaki);
+  --input: var(--khaki);
+  --ring: var(--coast);
+
+  /* Chart Colors */
+  --chart-1: var(--coast);
+  --chart-2: var(--gumleaf);
+  --chart-3: var(--wattle);
+  --chart-4: var(--bush);
+  --chart-5: var(--clay);
+
+  /* Sidebar */
+  --sidebar: var(--sand);
+  --sidebar-foreground: var(--bark);
+  --sidebar-primary: var(--bark);
+  --sidebar-primary-foreground: var(--mist);
+  --sidebar-accent: var(--khaki);
+  --sidebar-accent-foreground: var(--bark);
+  --sidebar-border: var(--khaki);
+  --sidebar-ring: var(--coast);
+
+  /* Typography */
   --font-sans: Libre Baskerville, serif;
   --font-serif: Lora, serif;
-  --font-mono: IBM Plex Mono, monospace;
+  --font-mono: 'Martian Mono', monospace;
+
+  /* Layout */
   --radius: 0rem;
   --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.03);
   --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.04);
@@ -65,41 +85,50 @@ code {
 }
 
 .dark {
-  --background: oklch(0.2730 0.0093 53.0916);
-  --foreground: oklch(0.9198 0.0116 84.5797);
-  --card: oklch(0.3213 0.0089 53.1727);
-  --card-foreground: oklch(0.9198 0.0116 84.5797);
-  --popover: oklch(0.3213 0.0089 53.1727);
-  --popover-foreground: oklch(0.9198 0.0116 84.5797);
-  --primary: oklch(0.7171 0.0349 67.2218);
-  --primary-foreground: oklch(0.2730 0.0093 53.0916);
-  --secondary: oklch(0.3797 0.0117 62.2972);
-  --secondary-foreground: oklch(0.9198 0.0116 84.5797);
-  --muted: oklch(0.3213 0.0089 53.1727);
-  --muted-foreground: oklch(0.7933 0.0150 84.5883);
-  --accent: oklch(0.4169 0.0177 57.2039);
-  --accent-foreground: oklch(0.9198 0.0116 84.5797);
-  --destructive: oklch(0.5410 0.0869 31.4454);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.3797 0.0117 62.2972);
-  --input: oklch(0.3797 0.0117 62.2972);
-  --ring: oklch(0.7171 0.0349 67.2218);
-  --chart-1: oklch(0.7171 0.0349 67.2218);
-  --chart-2: oklch(0.6670 0.0371 64.2739);
-  --chart-3: oklch(0.6032 0.0476 66.7183);
-  --chart-4: oklch(0.5473 0.0383 68.3316);
-  --chart-5: oklch(0.4731 0.0363 74.6928);
-  --sidebar: oklch(0.2730 0.0093 53.0916);
-  --sidebar-foreground: oklch(0.9198 0.0116 84.5797);
-  --sidebar-primary: oklch(0.7171 0.0349 67.2218);
-  --sidebar-primary-foreground: oklch(0.2730 0.0093 53.0916);
-  --sidebar-accent: oklch(0.4169 0.0177 57.2039);
-  --sidebar-accent-foreground: oklch(0.9198 0.0116 84.5797);
-  --sidebar-border: oklch(0.3797 0.0117 62.2972);
-  --sidebar-ring: oklch(0.7171 0.0349 67.2218);
+  /* Dark mode uses bark as background, lighter tones for text */
+  --background: var(--bark);
+  --foreground: var(--sand);
+  --card: #584B3A;
+  --card-foreground: var(--sand);
+  --popover: #584B3A;
+  --popover-foreground: var(--sand);
+  --primary: var(--sand);
+  --primary-foreground: var(--bark);
+  --secondary: #584B3A;
+  --secondary-foreground: var(--sand);
+  --muted: #584B3A;
+  --muted-foreground: var(--khaki);
+  --accent: var(--coast);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--clay);
+  --destructive-foreground: #FFFFFF;
+  --border: #6B5F4F;
+  --input: #6B5F4F;
+  --ring: var(--coast);
+
+  /* Chart Colors - slightly brighter for dark mode */
+  --chart-1: var(--coast);
+  --chart-2: var(--gumleaf);
+  --chart-3: var(--wattle);
+  --chart-4: var(--bush);
+  --chart-5: var(--clay);
+
+  /* Sidebar */
+  --sidebar: var(--bark);
+  --sidebar-foreground: var(--sand);
+  --sidebar-primary: var(--sand);
+  --sidebar-primary-foreground: var(--bark);
+  --sidebar-accent: #584B3A;
+  --sidebar-accent-foreground: var(--sand);
+  --sidebar-border: #6B5F4F;
+  --sidebar-ring: var(--coast);
+
+  /* Typography */
   --font-sans: Libre Baskerville, serif;
   --font-serif: Lora, serif;
-  --font-mono: IBM Plex Mono, monospace;
+  --font-mono: 'Martian Mono', monospace;
+
+  /* Layout */
   --radius: 0rem;
   --shadow-2xs: 2px 3px 5px 0px hsl(30 7.8431% 10% / 0.15);
   --shadow-xs: 2px 3px 5px 0px hsl(30 7.8431% 10% / 0.20);
@@ -112,6 +141,18 @@ code {
 }
 
 @theme inline {
+  /* Build Australia Brand Palette */
+  --color-bark: var(--bark);
+  --color-coast: var(--coast);
+  --color-bush: var(--bush);
+  --color-gumleaf: var(--gumleaf);
+  --color-khaki: var(--khaki);
+  --color-wattle: var(--wattle);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-mist: var(--mist);
+
+  /* Semantic Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -145,15 +186,18 @@ code {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Typography */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 
+  /* Border Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  /* Shadows */
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);

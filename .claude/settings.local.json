@@ -13,7 +13,12 @@
       "Bash(npx wrangler pages deploy:*)",
       "Bash(npx wrangler pages:*)",
       "Bash(npm run build:*)",
-      "Bash(curl -s https://build-australia.pages.dev/)"
+      "Bash(curl -s https://build-australia.pages.dev/)",
+      "Bash(ls:*)",
+      "Bash(pdftotext:*)",
+      "Bash(for i in {01..37})",
+      "Bash(do echo \"===== PAGE $i =====\")",
+      "Bash(done)"
     ],
     "deny": []
   }

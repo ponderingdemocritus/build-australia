@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Build Australia Design Language",
+  "version": "1.0.0",
+
+  "brand": {
+    "name": "Build Australia",
+    "taglines": [
+      "Building Australia's Future",
+      "From the Ground Up"
+    ],
+    "philosophy": "Build Australia champions sovereign capability and industrial renewal through contemporary Australian design language rooted in landscape, craft, and forward-looking optimism.",
+    "marks": {
+      "cosmicRoo": {
+        "minWidth": "60px",
+        "clearspace": "1/4 width"
+      },
+      "wordmark": {
+        "minWidth": "100px",
+        "clearspace": "x-height"
+      },
+      "combined": {
+        "alignments": ["left", "centre"]
+      }
+    }
+  },
+
+  "colors": {
+    "palette": {
+      "bark": {
+        "hex": "#463C2E",
+        "usage": "Deep earth tone"
+      },
+      "coast": {
+        "hex": "#417CE5",
+        "usage": "Blue accent"
+      },
+      "bush": {
+        "hex": "#ADA446",
+        "usage": "Muted green-gold"
+      },
+      "gumleaf": {
+        "hex": "#68D34D",
+        "usage": "Vibrant green"
+      },
+      "khaki": {
+        "hex": "#C3BE92",
+        "usage": "Warm neutral"
+      },
+      "wattle": {
+        "hex": "#DFCB5A",
+        "usage": "Golden yellow"
+      },
+      "sand": {
+        "hex": "#E4DECC",
+        "usage": "Light neutral"
+      },
+      "clay": {
+        "hex": "#F45141",
+        "usage": "Bold red-orange"
+      },
+      "mist": {
+        "hex": "#F8F6E8",
+        "usage": "Off-white background"
+      }
+    },
+    "semantic": {
+      "primary": "bark",
+      "accent": "coast",
+      "background": "mist",
+      "text": "bark"
+    }
+  },
+
+  "typography": {
+    "families": {
+      "headline": {
+        "name": "RJ Afilador",
+        "fallback": "sans-serif"
+      },
+      "body": {
+        "name": "RJ Schema",
+        "fallback": "sans-serif"
+      },
+      "mono": {
+        "name": "Martian Mono",
+        "fallback": "monospace"
+      }
+    },
+    "scale": {
+      "headline": {
+        "family": "headline",
+        "weight": 700,
+        "size": "160pt",
+        "lineHeight": "80%",
+        "letterSpacing": "-5%"
+      },
+      "subheading": {
+        "family": "body",
+        "weight": 700,
+        "size": "64pt",
+        "lineHeight": "90%",
+        "letterSpacing": "-4%"
+      },
+      "body": {
+        "family": "body",
+        "weight": 400,
+        "size": "24pt",
+        "lineHeight": "100%",
+        "letterSpacing": "-2%"
+      },
+      "accent": {
+        "family": "mono",
+        "weight": 400,
+        "size": "14pt",
+        "lineHeight": "130%",
+        "letterSpacing": "-6%"
+      }
+    },
+    "weights": {
+      "book": 400,
+      "medium": 500,
+      "bold": 700
+    }
+  },
+
+  "spacing": {
+    "baseUnit": "8px",
+    "scale": [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
+    "logoMinSizes": {
+      "cosmicRoo": "60px",
+      "wordmark": "100px"
+    }
+  },
+
+  "imagery": {
+    "style": "Ozpressionism",
+    "description": "Contemporary Australian Impressionism with future-forward storytelling",
+    "references": ["Heidelberg School", "Tom Roberts"],
+    "promptTemplate": "[Future element] in an Australian [landscape/setting]. Oil painting in the style of Tom Roberts / Heidelberg School. --ar 16:9",
+    "keywords": ["warm", "expressive", "local", "forward-looking", "painterly"]
+  },
+
+  "components": {
+    "buttons": {
+      "typography": "accent",
+      "borderRadius": "0"
+    },
+    "cards": {
+      "borderRadius": "0",
+      "shadow": "none"
+    },
+    "inputs": {
+      "typography": "accent",
+      "borderRadius": "0"
+    }
+  }
+}
