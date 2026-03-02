@@ -7,6 +7,8 @@ import type { TaxonomyItem } from '@/data/taxonomy-structure'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { ProductGridBrowser } from './ProductGridBrowser'
+import { ProductDetailView } from './ProductDetailView'
 import {
   ExternalLink, X, ZoomIn, ZoomOut, Maximize2, ChevronLeft, Network, Map,
   ChevronDown, ChevronRight, Search, Filter, HelpCircle, RotateCcw, Grid3X3, Layers
@@ -23,6 +25,8 @@ interface NodePosition {
 
 type StatusFilter = 'all' | 'Y' | 'N' | 'MIXED'
 type LevelFilter = 'all' | 'raw_material' | 'component' | 'finished_product'
+
+type ViewMode = 'browser' | 'detail' | 'graph'
 
 // Category icons mapping
 const CATEGORY_ICONS: Record<string, string> = {
@@ -44,6 +48,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 }
 
 export function ProductExplorerCanvas() {
+  const [viewMode, setViewMode] = useState<ViewMode>('browser')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [highlightedPath, setHighlightedPath] = useState<Set<string>>(new Set())
@@ -308,8 +313,34 @@ export function ProductExplorerCanvas() {
 
   const handleProductClick = (product: Product) => {
     setSelectedProduct(product)
+    setViewMode('detail')
     setSelectedItem(null)
     clearHighlightedPath()
+  }
+
+  const handleBack = () => {
+    if (viewMode === 'graph') {
+      setViewMode('detail')
+    } else if (viewMode === 'detail') {
+      setViewMode('browser')
+      setSelectedProduct(null)
+    }
+    setSelectedItem(null)
+    clearHighlightedPath()
+    setSearchQuery('')
+    setStatusFilter('all')
+    setLevelFilter('all')
+  }
+
+  const handleShowSupplyChainGraph = () => {
+    setViewMode('graph')
+    setIsAnimating(true)
+    if (animationTimeoutRef.current) {
+      clearTimeout(animationTimeoutRef.current)
+    }
+    animationTimeoutRef.current = setTimeout(() => {
+      setIsAnimating(false)
+    }, 800)
   }
 
   const handleNodeClick = (node: NodePosition, e: React.MouseEvent) => {
@@ -328,15 +359,6 @@ export function ProductExplorerCanvas() {
         calculateHighlightedPath(node.id)
       }
     }
-  }
-
-  const handleBack = () => {
-    setSelectedProduct(null)
-    setSelectedItem(null)
-    clearHighlightedPath()
-    setSearchQuery('')
-    setStatusFilter('all')
-    setLevelFilter('all')
   }
 
   const getBuildStatusColor = (status: 'Y' | 'N' | 'MIXED') => {
@@ -427,77 +449,67 @@ export function ProductExplorerCanvas() {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
 
       switch (e.key) {
-        case '+':
-        case '=':
+        case 'Escape':
           e.preventDefault()
-          zoomIn()
-          break
-        case '-':
-        case '_':
-          e.preventDefault()
-          zoomOut()
-          break
-        case '0':
-          e.preventDefault()
-          resetView()
-          break
-        case 'f':
-          e.preventDefault()
-          fitToView()
-          break
-        case 'ArrowUp':
-          if (selectedProduct) {
-            e.preventDefault()
-            setPan(p => ({ ...p, y: p.y + 50 }))
-          }
-          break
-        case 'ArrowDown':
-          if (selectedProduct) {
-            e.preventDefault()
-            setPan(p => ({ ...p, y: p.y - 50 }))
-          }
-          break
-        case 'ArrowLeft':
-          if (selectedProduct) {
-            e.preventDefault()
-            setPan(p => ({ ...p, x: p.x + 50 }))
-          }
-          break
-        case 'ArrowRight':
-          if (selectedProduct) {
-            e.preventDefault()
-            setPan(p => ({ ...p, x: p.x - 50 }))
-          }
-          break
-        case 'm':
-          e.preventDefault()
-          setShowMinimap(m => !m)
+          setShowShortcutsModal(false)
+          clearHighlightedPath()
+          handleBack()
           break
         case '?':
           e.preventDefault()
           setShowShortcutsModal(s => !s)
           break
-        case 'Escape':
-          e.preventDefault()
-          setShowShortcutsModal(false)
-          clearHighlightedPath()
-          if (selectedProduct) handleBack()
-          break
-        case '/':
-          if (!showShortcutsModal) {
+      }
+
+      // Graph-specific shortcuts only when in graph mode
+      if (viewMode === 'graph') {
+        switch (e.key) {
+          case '+':
+          case '=':
             e.preventDefault()
-            const searchInput = document.getElementById('supply-chain-search')
-            searchInput?.focus()
-          }
-          break
+            zoomIn()
+            break
+          case '-':
+          case '_':
+            e.preventDefault()
+            zoomOut()
+            break
+          case '0':
+            e.preventDefault()
+            resetView()
+            break
+          case 'f':
+            e.preventDefault()
+            fitToView()
+            break
+          case 'ArrowUp':
+            e.preventDefault()
+            setPan(p => ({ ...p, y: p.y + 50 }))
+            break
+          case 'ArrowDown':
+            e.preventDefault()
+            setPan(p => ({ ...p, y: p.y - 50 }))
+            break
+          case 'ArrowLeft':
+            e.preventDefault()
+            setPan(p => ({ ...p, x: p.x + 50 }))
+            break
+          case 'ArrowRight':
+            e.preventDefault()
+            setPan(p => ({ ...p, x: p.x - 50 }))
+            break
+          case 'm':
+            e.preventDefault()
+            setShowMinimap(m => !m)
+            break
+        }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [zoom, pan, showShortcutsModal, selectedProduct])
+  }, [zoom, pan, showShortcutsModal, selectedProduct, viewMode])
 
-  // Sidebar data
   const sidebarData = useMemo(() => {
     const item = selectedItem || (selectedProduct && !taxonomy ? selectedProduct : null)
     if (!item) return null
@@ -521,167 +533,6 @@ export function ProductExplorerCanvas() {
   const isEdgeHighlighted = (sourceId: string, targetId: string) => {
     return highlightedEdges.has(`${sourceId}-${targetId}`)
   }
-
-  // Render the grid view (initial view)
-  const renderGridView = () => (
-    <div className="h-full overflow-y-auto">
-      {/* Filter Bar */}
-      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b px-6 py-3">
-        <div className="flex flex-wrap items-center gap-4">
-          {/* Search */}
-          <div className="relative flex-1 min-w-[200px] max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              id="supply-chain-search"
-              type="text"
-              placeholder="Search products... (/)"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-8 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-            />
-            {searchQuery && (
-              <button onClick={() => setSearchQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2">
-                <X className="h-4 w-4 text-muted-foreground hover:text-foreground" />
-              </button>
-            )}
-          </div>
-
-          {/* Status Filter */}
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Status:</span>
-            <div className="flex gap-1">
-              {(['all', 'Y', 'N'] as const).map((status) => (
-                <button
-                  key={status}
-                  onClick={() => setStatusFilter(status)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
-                    statusFilter === status
-                      ? status === 'Y' ? 'bg-green-500 text-white shadow-sm'
-                        : status === 'N' ? 'bg-red-500 text-white shadow-sm'
-                        : 'bg-gray-800 text-white shadow-sm'
-                      : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  {status === 'all' ? 'All' : status === 'Y' ? 'Built' : 'Not Built'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Category Filter */}
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Category:</span>
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-1.5 text-sm border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              <option value="all">All Categories</option>
-              {PRODUCT_CATEGORIES.map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Product Grid by Category */}
-      <div className="p-6 space-y-8">
-        {PRODUCT_CATEGORIES.map(category => {
-          const products = filteredProductsByCategory[category]
-          if (products.length === 0) return null
-
-          const stats = categoryStats[category]
-
-          return (
-            <div key={category} className="space-y-4">
-              {/* Category Header */}
-              <div className="flex items-center justify-between border-b pb-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">{CATEGORY_ICONS[category] || '📦'}</span>
-                  <div>
-                    <h2 className="text-lg font-semibold text-gray-900">{category}</h2>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-green-500"></span>
-                        {stats.yes} built
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                        {stats.no} not built
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <Badge variant="secondary" className="text-xs">
-                  {products.length} product{products.length !== 1 ? 's' : ''}
-                </Badge>
-              </div>
-
-              {/* Products Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-3">
-                {products.map((product, index) => {
-                  const colors = getBuildStatusColor(product.builtInAustralia)
-                  const hasTaxonomy = !!getTaxonomyByProductId(product.id)
-
-                  return (
-                    <button
-                      key={product.id}
-                      onClick={() => handleProductClick(product)}
-                      className="group relative p-4 rounded-xl border-2 text-left transition-all duration-200 hover:shadow-lg hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary"
-                      style={{
-                        backgroundColor: colors.bg,
-                        borderColor: colors.border,
-                        animation: isAnimating
-                          ? `fadeSlideIn 0.4s ease-out ${index * 30}ms forwards`
-                          : 'none',
-                        opacity: isAnimating ? 0 : 1,
-                      }}
-                    >
-                      {/* Taxonomy indicator */}
-                      {hasTaxonomy && (
-                        <div className="absolute top-2 right-2">
-                          <Layers className="w-3.5 h-3.5 text-blue-500" />
-                        </div>
-                      )}
-
-                      {/* Icon */}
-                      <div className="text-2xl mb-2">{product.icon || '📦'}</div>
-
-                      {/* Name */}
-                      <div className="font-medium text-sm text-gray-900 leading-tight mb-1">
-                        {product.name}
-                      </div>
-
-                      {/* Status */}
-                      <div
-                        className="text-[10px] font-semibold uppercase tracking-wide"
-                        style={{ color: product.builtInAustralia === 'Y' ? '#16a34a' : '#dc2626' }}
-                      >
-                        {product.builtInAustralia === 'Y' ? 'Built in Australia' : 'Not Built'}
-                      </div>
-
-                      {/* Hover overlay */}
-                      <div className="absolute inset-0 rounded-xl bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )
-        })}
-
-        {/* Empty state */}
-        {filteredProducts.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
-            <Search className="w-12 h-12 mb-4 opacity-30" />
-            <p className="text-lg font-medium">No products found</p>
-            <p className="text-sm">Try adjusting your filters or search query</p>
-          </div>
-        )}
-      </div>
-    </div>
-  )
 
   // Render the supply chain view
   const renderSupplyChainView = () => (
@@ -842,17 +693,34 @@ export function ProductExplorerCanvas() {
 
   return (
     <div className="relative w-full h-[calc(100vh-200px)] min-h-[600px] border rounded-lg overflow-hidden bg-gray-50">
-      {/* Metrics Bar */}
-      <div className="absolute top-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-sm border-b px-4 py-2.5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            {selectedProduct && (
+      {/* Main Content */}
+      {viewMode === 'browser' && (
+        <ProductGridBrowser onProductSelect={handleProductClick} />
+      )}
+      
+      {viewMode === 'detail' && selectedProduct && (
+        <ProductDetailView 
+          product={selectedProduct} 
+          onBack={handleBack}
+          onShowSupplyChainGraph={handleShowSupplyChainGraph}
+        />
+      )}
+
+      {viewMode === 'graph' && selectedProduct && (
+        <div className="h-full flex flex-col">
+          {/* Graph Header */}
+          <div className="bg-white border-b px-4 py-3 flex items-center justify-between">
+            <div className="flex items-center gap-4">
               <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1.5">
                 <ChevronLeft className="h-4 w-4" />
-                Back
+                Back to product
               </Button>
-            )}
-            <div className="flex items-center gap-6 text-sm">
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">{selectedProduct.icon}</span>
+                <span className="font-medium">{selectedProduct.name} - Supply Chain</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
                 <span className="font-semibold text-green-700">{metrics.yes}</span>
@@ -870,31 +738,280 @@ export function ProductExplorerCanvas() {
                   <span className="text-muted-foreground">Mixed</span>
                 </div>
               )}
-              <div className="text-muted-foreground border-l pl-4">
-                <span className="font-semibold text-foreground">{metrics.total}</span> total
-              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            {selectedProduct && (
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">{selectedProduct.icon}</span>
-                <span className="font-medium">{selectedProduct.name}</span>
+
+          {/* Graph Canvas */}
+          <div className="flex-1 relative">
+            {renderSupplyChainView()}
+
+            {/* Graph Controls */}
+            <div className="absolute top-4 left-4 bg-white rounded-lg shadow-lg p-3 space-y-2 z-10">
+              <div className="text-xs font-semibold text-muted-foreground mb-2">View</div>
+              <div className="flex gap-1">
+                <Button variant="outline" size="sm" onClick={zoomIn} title="Zoom In (+)">
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" size="sm" onClick={zoomOut} title="Zoom Out (-)">
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" size="sm" onClick={fitToView} title="Fit (F)">
+                  <Maximize2 className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" size="sm" onClick={resetView} title="Reset (0)">
+                  <RotateCcw className="h-4 w-4" />
+                </Button>
+              </div>
+
+              <div className="pt-2 border-t">
+                <div className="text-xs font-semibold text-muted-foreground mb-2">Filter</div>
+                <div className="flex flex-wrap gap-1">
+                  {(['all', 'Y', 'N', 'MIXED'] as StatusFilter[]).map((status) => (
+                    <button
+                      key={status}
+                      onClick={() => setStatusFilter(status)}
+                      className={`px-2 py-1 text-xs rounded-full transition-colors ${
+                        statusFilter === status
+                          ? status === 'Y' ? 'bg-green-500 text-white'
+                            : status === 'N' ? 'bg-red-500 text-white'
+                            : status === 'MIXED' ? 'bg-yellow-500 text-white'
+                            : 'bg-primary text-primary-foreground'
+                          : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                      }`}
+                    >
+                      {status === 'all' ? 'All' : status === 'Y' ? 'Yes' : status === 'N' ? 'No' : 'Mix'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Graph Legend */}
+            {taxonomy && (
+              <div className="absolute top-4 right-4 bg-white p-3 rounded-lg shadow-md z-10">
+                <div className="text-xs font-semibold mb-2">Supply Chain</div>
+                <div className="space-y-1 text-xs">
+                  <div className="flex items-center gap-2">
+                    <div className="w-12 h-1 bg-gradient-to-r from-gray-300 to-gray-500 rounded"></div>
+                    <span>Raw → Components → Final</span>
+                  </div>
+                </div>
+                <div className="mt-2 pt-2 border-t text-xs text-muted-foreground">
+                  Click node to trace path
+                </div>
               </div>
             )}
-            {selectedProduct && (
-              <span className="font-mono text-sm text-muted-foreground bg-gray-100 px-2 py-0.5 rounded">
-                {Math.round(zoom * 100)}%
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="pt-12 h-full">
-        {selectedProduct ? renderSupplyChainView() : renderGridView()}
-      </div>
+            {/* Keyboard Shortcut Hint */}
+            <div className="absolute bottom-4 right-4 z-10">
+              <button
+                onClick={() => setShowShortcutsModal(true)}
+                className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+                <kbd className="px-1 py-0.5 bg-gray-100 rounded text-[10px] font-mono">?</kbd>
+              </button>
+            </div>
+          </div>
+
+          {/* Graph Sidebar */}
+          {sidebarData && (
+            <div className="absolute top-14 right-0 w-96 h-[calc(100%-3.5rem)] bg-white border-l shadow-xl overflow-y-auto z-20">
+              <div className="sticky top-0 bg-white border-b p-4 flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).icon : (sidebarData.item as Product).icon}</span>
+                  <div>
+                    <h2 className="text-xl font-bold">
+                      {sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).name : (sidebarData.item as Product).name}
+                    </h2>
+                    <p className="text-sm text-muted-foreground capitalize">
+                      {sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).level.replace('_', ' ') : (sidebarData.item as Product).category}
+                    </p>
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => { setSelectedItem(null); clearHighlightedPath(); }}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+
+              <div className="p-4 space-y-6">
+                {/* Build Status */}
+                <div>
+                  <h3 className="font-semibold mb-2">Built in Australia?</h3>
+                  <Badge className={
+                    (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'Y'
+                      ? 'bg-green-100 text-green-800'
+                      : (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'N'
+                      ? 'bg-red-100 text-red-800'
+                      : 'bg-yellow-100 text-yellow-800'
+                  }>
+                    {(sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'Y' ? 'YES' :
+                     (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'N' ? 'NO' : 'MIXED'}
+                  </Badge>
+                </div>
+
+                {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).description && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Description</h3>
+                    <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).description}</p>
+                  </div>
+                )}
+
+                {sidebarData.type === 'product' && (sidebarData.item as Product).whyNot && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Context</h3>
+                    <p className="text-sm text-gray-700">{(sidebarData.item as Product).whyNot}</p>
+                  </div>
+                )}
+
+                {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).australianCapacity && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Australian Capacity</h3>
+                    <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).australianCapacity}</p>
+                  </div>
+                )}
+
+                {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).globalContext && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Global Context</h3>
+                    <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).globalContext}</p>
+                  </div>
+                )}
+
+                {sidebarData.type === 'taxonomy' && selectedProduct && (() => {
+                  const crossProducts = getCrossProductUsage((sidebarData.item as TaxonomyItem).id, selectedProduct.id)
+                  return crossProducts.length > 0 && (
+                    <div>
+                      <h3 className="font-semibold mb-2 flex items-center gap-2">
+                        <Network className="h-4 w-4" />
+                        Also Used In
+                      </h3>
+                      <div className="space-y-2">
+                        {crossProducts.map((cp) => (
+                          <div key={`${cp.productId}-${cp.itemId}`} className="p-2 bg-blue-50 border border-blue-200 rounded text-sm">
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <div className="font-medium text-blue-900">{cp.productName}</div>
+                                <div className="text-xs text-blue-700">{cp.itemName}</div>
+                              </div>
+                              <Badge className={
+                                cp.builtInAustralia === 'Y'
+                                  ? 'bg-green-100 text-green-800 text-xs'
+                                  : cp.builtInAustralia === 'N'
+                                  ? 'bg-red-100 text-red-800 text-xs'
+                                  : 'bg-yellow-100 text-yellow-800 text-xs'
+                              }>
+                                {cp.builtInAustralia === 'Y' ? 'YES' : cp.builtInAustralia === 'N' ? 'NO' : 'MIXED'}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })()}
+
+                {sidebarData.companies.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold mb-3">Companies ({sidebarData.companies.length})</h3>
+                    <div className="space-y-3">
+                      {sidebarData.companies.map((company) => (
+                        <Card key={company.id} className="bg-gray-50">
+                          <CardHeader className="p-3">
+                            <div className="flex items-start justify-between">
+                              <div>
+                                <CardTitle className="text-sm">{company.name}</CardTitle>
+                                {company.location && (
+                                  <CardDescription className="text-xs">📍 {company.location}</CardDescription>
+                                )}
+                              </div>
+                              <a
+                                href={company.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary hover:text-primary/80"
+                              >
+                                <ExternalLink className="h-4 w-4" />
+                              </a>
+                            </div>
+                          </CardHeader>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {sidebarData.links.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold mb-3">Related Links ({sidebarData.links.length})</h3>
+                    <div className="space-y-3">
+                      {sidebarData.links.map((link) => (
+                        <Card key={link.id} className="bg-gray-50">
+                          <CardHeader className="p-3">
+                            <div className="text-xs text-muted-foreground mb-1">{link.type}</div>
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm text-primary hover:text-primary/80 underline font-medium"
+                            >
+                              {link.title}
+                            </a>
+                            {link.note && <p className="text-xs text-muted-foreground mt-1">{link.note}</p>}
+                          </CardHeader>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Minimap */}
+          {showMinimap && (
+            <div className="absolute bottom-4 left-4 bg-white p-2 rounded-lg shadow-md border z-10">
+              <svg
+                width="180"
+                height="120"
+                viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}
+                className="border border-gray-200 rounded"
+              >
+                <g opacity="0.6">
+                  {nodePositions.map((node) => {
+                    const colors = getBuildStatusColor((node.data as TaxonomyItem).builtInAustralia)
+                    return (
+                      <rect
+                        key={node.id}
+                        x={node.x}
+                        y={node.y}
+                        width={config.nodeWidth}
+                        height={config.nodeHeight}
+                        rx="4"
+                        fill={colors.bg}
+                        stroke={colors.border}
+                        strokeWidth="1"
+                      />
+                    )
+                  })}
+                </g>
+                {containerRef.current && (
+                  <rect
+                    x={-pan.x / zoom}
+                    y={-pan.y / zoom}
+                    width={containerRef.current.clientWidth / zoom}
+                    height={containerRef.current.clientHeight / zoom}
+                    fill="none"
+                    stroke="#3b82f6"
+                    strokeWidth="3"
+                    rx="4"
+                  />
+                )}
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* CSS for animations */}
       <style>{`
@@ -917,273 +1034,6 @@ export function ProductExplorerCanvas() {
           filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
         }
       `}</style>
-
-      {/* Supply Chain View Controls */}
-      {selectedProduct && (
-        <div className="absolute top-16 left-4 bg-white rounded-lg shadow-lg p-3 space-y-2 z-10">
-          <div className="text-xs font-semibold text-muted-foreground mb-2">View</div>
-          <div className="flex gap-1">
-            <Button variant="outline" size="sm" onClick={zoomIn} title="Zoom In (+)">
-              <ZoomIn className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="sm" onClick={zoomOut} title="Zoom Out (-)">
-              <ZoomOut className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="sm" onClick={fitToView} title="Fit (F)">
-              <Maximize2 className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="sm" onClick={resetView} title="Reset (0)">
-              <RotateCcw className="h-4 w-4" />
-            </Button>
-          </div>
-
-          <div className="pt-2 border-t">
-            <div className="text-xs font-semibold text-muted-foreground mb-2">Filter</div>
-            <div className="flex flex-wrap gap-1">
-              {(['all', 'Y', 'N', 'MIXED'] as StatusFilter[]).map((status) => (
-                <button
-                  key={status}
-                  onClick={() => setStatusFilter(status)}
-                  className={`px-2 py-1 text-xs rounded-full transition-colors ${
-                    statusFilter === status
-                      ? status === 'Y' ? 'bg-green-500 text-white'
-                        : status === 'N' ? 'bg-red-500 text-white'
-                        : status === 'MIXED' ? 'bg-yellow-500 text-white'
-                        : 'bg-primary text-primary-foreground'
-                      : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  {status === 'all' ? 'All' : status === 'Y' ? 'Yes' : status === 'N' ? 'No' : 'Mix'}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Supply Chain Legend */}
-      {selectedProduct && taxonomy && (
-        <div className="absolute top-16 right-4 bg-white p-3 rounded-lg shadow-md z-10">
-          <div className="text-xs font-semibold mb-2">Supply Chain</div>
-          <div className="space-y-1 text-xs">
-            <div className="flex items-center gap-2">
-              <div className="w-12 h-1 bg-gradient-to-r from-gray-300 to-gray-500 rounded"></div>
-              <span>Raw → Components → Final</span>
-            </div>
-          </div>
-          <div className="mt-2 pt-2 border-t text-xs text-muted-foreground">
-            Click node to trace path
-          </div>
-        </div>
-      )}
-
-      {/* Right Sidebar */}
-      {sidebarData && (
-        <div className="absolute top-0 right-0 w-96 h-full bg-white border-l shadow-xl overflow-y-auto z-20">
-          <div className="sticky top-0 bg-white border-b p-4 flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <span className="text-3xl">{sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).icon : (sidebarData.item as Product).icon}</span>
-              <div>
-                <h2 className="text-xl font-bold">
-                  {sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).name : (sidebarData.item as Product).name}
-                </h2>
-                <p className="text-sm text-muted-foreground capitalize">
-                  {sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).level.replace('_', ' ') : (sidebarData.item as Product).category}
-                </p>
-              </div>
-            </div>
-            <Button variant="ghost" size="sm" onClick={() => { setSelectedItem(null); clearHighlightedPath(); }}>
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-
-          <div className="p-4 space-y-6">
-            {/* Build Status */}
-            <div>
-              <h3 className="font-semibold mb-2">Built in Australia?</h3>
-              <Badge className={
-                (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'Y'
-                  ? 'bg-green-100 text-green-800'
-                  : (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'N'
-                  ? 'bg-red-100 text-red-800'
-                  : 'bg-yellow-100 text-yellow-800'
-              }>
-                {(sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'Y' ? 'YES' :
-                 (sidebarData.type === 'taxonomy' ? (sidebarData.item as TaxonomyItem).builtInAustralia : (sidebarData.item as Product).builtInAustralia) === 'N' ? 'NO' : 'MIXED'}
-              </Badge>
-            </div>
-
-            {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).description && (
-              <div>
-                <h3 className="font-semibold mb-2">Description</h3>
-                <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).description}</p>
-              </div>
-            )}
-
-            {sidebarData.type === 'product' && (sidebarData.item as Product).whyNot && (
-              <div>
-                <h3 className="font-semibold mb-2">Context</h3>
-                <p className="text-sm text-gray-700">{(sidebarData.item as Product).whyNot}</p>
-              </div>
-            )}
-
-            {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).australianCapacity && (
-              <div>
-                <h3 className="font-semibold mb-2">Australian Capacity</h3>
-                <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).australianCapacity}</p>
-              </div>
-            )}
-
-            {sidebarData.type === 'taxonomy' && (sidebarData.item as TaxonomyItem).globalContext && (
-              <div>
-                <h3 className="font-semibold mb-2">Global Context</h3>
-                <p className="text-sm text-gray-700">{(sidebarData.item as TaxonomyItem).globalContext}</p>
-              </div>
-            )}
-
-            {sidebarData.type === 'taxonomy' && selectedProduct && (() => {
-              const crossProducts = getCrossProductUsage((sidebarData.item as TaxonomyItem).id, selectedProduct.id)
-              return crossProducts.length > 0 && (
-                <div>
-                  <h3 className="font-semibold mb-2 flex items-center gap-2">
-                    <Network className="h-4 w-4" />
-                    Also Used In
-                  </h3>
-                  <div className="space-y-2">
-                    {crossProducts.map((cp) => (
-                      <div key={`${cp.productId}-${cp.itemId}`} className="p-2 bg-blue-50 border border-blue-200 rounded text-sm">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="font-medium text-blue-900">{cp.productName}</div>
-                            <div className="text-xs text-blue-700">{cp.itemName}</div>
-                          </div>
-                          <Badge className={
-                            cp.builtInAustralia === 'Y'
-                              ? 'bg-green-100 text-green-800 text-xs'
-                              : cp.builtInAustralia === 'N'
-                              ? 'bg-red-100 text-red-800 text-xs'
-                              : 'bg-yellow-100 text-yellow-800 text-xs'
-                          }>
-                            {cp.builtInAustralia === 'Y' ? 'YES' : cp.builtInAustralia === 'N' ? 'NO' : 'MIXED'}
-                          </Badge>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )
-            })()}
-
-            {sidebarData.companies.length > 0 && (
-              <div>
-                <h3 className="font-semibold mb-3">Companies ({sidebarData.companies.length})</h3>
-                <div className="space-y-3">
-                  {sidebarData.companies.map((company) => (
-                    <Card key={company.id} className="bg-gray-50">
-                      <CardHeader className="p-3">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <CardTitle className="text-sm">{company.name}</CardTitle>
-                            {company.location && (
-                              <CardDescription className="text-xs">📍 {company.location}</CardDescription>
-                            )}
-                          </div>
-                          <a
-                            href={company.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-primary hover:text-primary/80"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        </div>
-                      </CardHeader>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {sidebarData.links.length > 0 && (
-              <div>
-                <h3 className="font-semibold mb-3">Related Links ({sidebarData.links.length})</h3>
-                <div className="space-y-3">
-                  {sidebarData.links.map((link) => (
-                    <Card key={link.id} className="bg-gray-50">
-                      <CardHeader className="p-3">
-                        <div className="text-xs text-muted-foreground mb-1">{link.type}</div>
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-primary hover:text-primary/80 underline font-medium"
-                        >
-                          {link.title}
-                        </a>
-                        {link.note && <p className="text-xs text-muted-foreground mt-1">{link.note}</p>}
-                      </CardHeader>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Minimap */}
-      {showMinimap && selectedProduct && (
-        <div className="absolute bottom-4 left-4 bg-white p-2 rounded-lg shadow-md border z-10">
-          <svg
-            width="180"
-            height="120"
-            viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}
-            className="border border-gray-200 rounded"
-          >
-            <g opacity="0.6">
-              {nodePositions.map((node) => {
-                const colors = getBuildStatusColor((node.data as TaxonomyItem).builtInAustralia)
-                return (
-                  <rect
-                    key={node.id}
-                    x={node.x}
-                    y={node.y}
-                    width={config.nodeWidth}
-                    height={config.nodeHeight}
-                    rx="4"
-                    fill={colors.bg}
-                    stroke={colors.border}
-                    strokeWidth="1"
-                  />
-                )
-              })}
-            </g>
-            {containerRef.current && (
-              <rect
-                x={-pan.x / zoom}
-                y={-pan.y / zoom}
-                width={containerRef.current.clientWidth / zoom}
-                height={containerRef.current.clientHeight / zoom}
-                fill="none"
-                stroke="#3b82f6"
-                strokeWidth="3"
-                rx="4"
-              />
-            )}
-          </svg>
-        </div>
-      )}
-
-      {/* Keyboard Shortcut Hint */}
-      <div className="absolute bottom-4 right-4 z-10">
-        <button
-          onClick={() => setShowShortcutsModal(true)}
-          className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors"
-        >
-          <HelpCircle className="h-3.5 w-3.5" />
-          <kbd className="px-1 py-0.5 bg-gray-100 rounded text-[10px] font-mono">?</kbd>
-        </button>
-      </div>
 
       {/* Keyboard Shortcuts Modal */}
       {showShortcutsModal && (
