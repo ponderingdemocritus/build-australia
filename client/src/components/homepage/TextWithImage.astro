@@ -1,0 +1,61 @@
+---
+interface Props {
+  text: string | string[];
+  image?: string;
+  bgColor?: string;
+  textColor?: string;
+  textPosition?: "center" | "bottom" | "top";
+  italic?: boolean;
+  gridLineColor?: string;
+}
+
+const {
+  text,
+  image,
+  bgColor = "bg-mist",
+  textColor = "text-coast",
+  textPosition = "center",
+  gridLineColor = "#463c2e4d",
+} = Astro.props;
+
+const positionClasses: Record<string, string> = {
+  center: "items-center justify-center text-center",
+  bottom: "items-center justify-end text-center",
+  top: "items-center justify-start text-center",
+};
+---
+
+<section
+  class:list={[
+    "grid-lines relative z-10 min-h-screen flex flex-col px-5 lg:px-10 py-20 ",
+    !image && bgColor,
+  ]}
+  style={`--grid-line-color: ${gridLineColor};`}
+>
+  {
+    image && (
+      <img
+        src={image}
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+    )
+  }
+
+  <div
+    class:list={[
+      "relative z-2 flex flex-col flex-1 w-full ",
+      positionClasses[textPosition],
+      textPosition === "center" && "mx-auto",
+    ]}
+  >
+    <h2
+      class:list={[
+        "text-h3-mobile lg:text-h2 font-heading flex flex-col",
+        textColor,
+      ]}
+    >
+      {Array.isArray(text) ? text.map((line) => <span>{line}</span>) : text}
+    </h2>
+  </div>
+</section>

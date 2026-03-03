@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wght@100..800&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&display=swap');
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
@@ -12,8 +12,7 @@ body {
 }
 
 code {
-  font-family:
-    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-family: 'RJ Schema';
 }
 :root {
   /* Build Australia Brand Palette */
@@ -66,9 +65,10 @@ code {
   --sidebar-ring: var(--coast);
 
   /* Typography */
-  --font-sans: Libre Baskerville, serif;
+  --font-sans: 'RJ Schema', serif;
   --font-serif: Lora, serif;
   --font-mono: 'Martian Mono', monospace;
+  --font-heading: 'RJ Afilador', sans-serif;
 
   /* Layout */
   --radius: 0rem;
@@ -81,7 +81,7 @@ code {
   --shadow-xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.15), 2px 8px 10px -1px hsl(30 7.8431% 20% / 0.12);
   --shadow-2xl: 2px 3px 5px 0px hsl(30 7.8431% 20% / 0.20);
   --tracking-normal: 0em;
-  --spacing: 0.27rem;
+  --spacing: 0.25rem;
 }
 
 .dark {
@@ -190,6 +190,7 @@ code {
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
+  --font-heading: var(--font-heading);
 
   /* Border Radius */
   --radius-sm: calc(var(--radius) - 4px);
@@ -207,11 +208,122 @@ code {
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
 }
+
+
+@layer utilities{
+
+  .grid-lines {
+    --grid-line-color: #463c2e4d;
+  }
+
+  .grid-lines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    --edge-mobile: 10px;
+    --edge: 20px;
+    --inner: 33.333%;
+
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--inner) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--inner)) 0 / 0.5px 100% no-repeat;
+  }
+
+  @media (max-width: 900px) {
+    .grid-lines::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat;
+    }
+  }
+
+}
+
+@utility text-h1 {
+  font-size: 160px;
+  line-height: 80%;
+  letter-spacing: -0.05em;
+}
+
+@utility text-h2 {
+  font-size: 100px;
+  line-height: 80%;
+  letter-spacing: -0.05em;
+}
+
+@utility text-h3 {
+  font-size: 64px;
+  line-height: 90%;
+  letter-spacing: -0.04em;
+}
+
+@utility text-paragraphs {
+  font-size: 24px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+}
+
+@utility text-accents {
+  font-size: 14px;
+  line-height: 130%;
+  letter-spacing: -0.06em;
+}
+
+@utility text-h1-mobile {
+  font-size: 88px;
+  line-height: 80%;
+  letter-spacing: -0.05em;
+}
+
+@utility text-h2-mobile {
+  font-size: 50px;
+  line-height: 80%;
+  letter-spacing: -0.05em;
+}
+
+@utility text-h3-mobile {
+  font-size: 48px;
+  line-height: 120%;
+  letter-spacing: -0.04em;
+}
+
+@utility text-paragraphs-mobile {
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+}
+
+@utility text-accents-mobile {
+  font-size: 14px;
+  line-height: 130%;
+  letter-spacing: -0.06em;
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  @font-face{
+    font-family: 'RJ Afilador';
+    src: url('/fonts/RJAfiladorBold.otf') format('OpenType');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'RJ Schema';
+    src: url('/fonts/RJSchemaVariable.ttf') format('truetype');
+    font-weight: 450;
+    font-style: normal;
+    font-display: swap;
   }
 }

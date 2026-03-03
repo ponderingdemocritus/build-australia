@@ -1,0 +1,93 @@
+---
+interface Props {
+  title: string;
+  images: string[];
+}
+
+const { title, images } = Astro.props;
+const isSingle = images.length === 1;
+---
+
+<section
+  class="bg-mist grid-lines-overview relative min-h-screen flex flex-col lg:flex-row"
+  style="--grid-line-color: #463c2e4d;"
+>
+  <div class="w-full lg:w-1/3 px-2.5 lg:pl-5 lg:pr-0">
+    <div class="relative w-full h-full">
+      <img
+        src="/pattern-bg.png"
+        alt=""
+        class="absolute inset-0 w-full h-full z-1"
+      />
+      <div class="py-20 z-10 relative">
+        <div
+          class="py-[9px] font-mono text-bark text-accents border-l border-l-bark pl-5"
+        >
+          {title}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="w-full lg:w-2/3 flex-1 flex flex-col gap-10 justify-between">
+    <div
+      class="text-bark text-paragraphs-mobile lg:text-paragraphs px-5 lg:pl-5 lg:pr-0 pt-16 lg:pt-20 max-w-[800px]"
+    >
+      <slot />
+    </div>
+    <div class="flex pb-10">
+      {
+        isSingle ? (
+          <img
+            src={images[0]}
+            alt=""
+            class="w-full lg:max-w-[80%] h-fit object-cover mix-blend-darken "
+          />
+        ) : (
+          images.map((src) => (
+            <img
+              src={src}
+              alt=""
+              class="w-1/2 lg:max-w-[45%] h-fit object-cover mix-blend-darken"
+            />
+          ))
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-lines-overview {
+    --grid-line-color: #463c2e4d;
+  }
+
+  .grid-lines-overview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+
+    --edge-mobile: 10px;
+    --edge: 20px;
+    --inner: 33.333%;
+
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        var(--inner) 0 / 0.5px 100% no-repeat;
+  }
+
+  @media (max-width: 900px) {
+    .grid-lines-overview::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat;
+    }
+  }
+</style>

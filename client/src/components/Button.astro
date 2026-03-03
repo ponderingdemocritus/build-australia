@@ -1,0 +1,52 @@
+---
+interface Props {
+  text: string;
+  textSize?: string;
+  textColor?: string;
+  bgColor?: string;
+  arrow?: boolean;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const {
+  text,
+  textSize = "text-accents",
+  textColor = "text-mist",
+  bgColor = "bg-bark",
+  arrow = true,
+  type = "button",
+  class: className = "",
+} = Astro.props;
+
+const arrowFill = textColor === "text-mist" ? "#F8F6E8" : textColor === "text-bark" ? "#463C2E": "currentColor";
+---
+
+<button
+  type={type}
+  class:list={[
+    "uppercase font-mono leading-none flex gap-2 px-4 py-3.5 items-center cursor-pointer transition-all duration-300 hover:opacity-80",
+    textSize,
+    textColor,
+    bgColor,
+    className,
+  ]}
+>
+  <span>{text}</span>
+  {
+    arrow && (
+      <svg
+        width="12"
+        height="10"
+        viewBox="0 0 12 10"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6.295 0.705L10.085 4.5L-2.40413e-07 4.5L-1.96701e-07 5.5L10.085 5.5L6.295 9.295L7 10L12 5L7 -3.0598e-07L6.295 0.705Z"
+          fill={arrowFill}
+        />
+      </svg>
+    )
+  }
+</button>

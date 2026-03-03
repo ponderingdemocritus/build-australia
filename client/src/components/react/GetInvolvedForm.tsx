@@ -1,14 +1,10 @@
 import { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../ui/select';
+
+const inputClasses =
+  'text-accents text-bark font-mono uppercase outline-none py-5 border-b border-dashed border-bark w-full bg-transparent placeholder:text-bark/60';
+
+const selectClasses =
+  'text-accents text-bark font-mono uppercase outline-none py-5 border-b border-dashed border-bark w-full bg-transparent appearance-none cursor-pointer';
 
 export function GetInvolvedForm() {
   const [formData, setFormData] = useState({
@@ -32,113 +28,99 @@ export function GetInvolvedForm() {
 
   if (isSubmitted) {
     return (
-      <div className="text-center py-12">
-        <div className="text-6xl mb-6">✅</div>
-        <h3 className="text-2xl font-bold mb-4">
+      <div className="bg-mist p-10 rounded-[6px] border border-bark text-center py-12 z-10 relative">
+        <h3 className="text-h4 font-bold text-bark mb-4 font-heading">
           Thanks for joining the movement!
         </h3>
-        <p className="text-muted-foreground">
-          We'll be in touch with updates and opportunities to get
-          involved.
+        <p className="text-paragraphs text-bark/70 font-mono">
+          We'll be in touch with updates and opportunities to get involved.
         </p>
       </div>
     );
   }
 
+  const isDisabled =
+    !formData.firstName ||
+    !formData.surname ||
+    !formData.email ||
+    !formData.state ||
+    !formData.vocation;
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-md mx-auto space-y-4"
+      className="bg-mist p-10 rounded-[6px] border border-bark relative z-10"
     >
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label htmlFor="firstName">First Name</Label>
-          <Input
-            id="firstName"
-            value={formData.firstName}
-            onChange={(e) =>
-              handleInputChange('firstName', e.target.value)
-            }
-            placeholder="First name"
-            required
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="surname">Surname</Label>
-          <Input
-            id="surname"
-            value={formData.surname}
-            onChange={(e) =>
-              handleInputChange('surname', e.target.value)
-            }
-            placeholder="Surname"
-            required
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input
+      <div className="text-paragraphs text-bark">Get involved</div>
+      <div className="pt-5">
+        <input
+          type="text"
+          className={inputClasses}
+          placeholder="First name"
+          value={formData.firstName}
+          onChange={(e) => handleInputChange('firstName', e.target.value)}
+          required
+        />
+        <input
+          type="text"
+          className={inputClasses}
+          placeholder="Surname"
+          value={formData.surname}
+          onChange={(e) => handleInputChange('surname', e.target.value)}
+          required
+        />
+        <input
           type="email"
-          id="email"
+          className={inputClasses}
+          placeholder="Email"
           value={formData.email}
           onChange={(e) => handleInputChange('email', e.target.value)}
-          placeholder="your@email.com"
           required
         />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="state">State</Label>
-        <Select
+        <select
+          className={selectClasses}
           value={formData.state}
-          onValueChange={(value) => handleInputChange('state', value)}
+          onChange={(e) => handleInputChange('state', e.target.value)}
+          required
         >
-          <SelectTrigger>
-            <SelectValue placeholder="Select your state" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="nsw">New South Wales</SelectItem>
-            <SelectItem value="vic">Victoria</SelectItem>
-            <SelectItem value="qld">Queensland</SelectItem>
-            <SelectItem value="wa">Western Australia</SelectItem>
-            <SelectItem value="sa">South Australia</SelectItem>
-            <SelectItem value="tas">Tasmania</SelectItem>
-            <SelectItem value="act">
-              Australian Capital Territory
-            </SelectItem>
-            <SelectItem value="nt">Northern Territory</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="vocation">Vocation</Label>
-        <Input
-          id="vocation"
+          <option value="" disabled>State</option>
+          <option value="nsw">New South Wales</option>
+          <option value="vic">Victoria</option>
+          <option value="qld">Queensland</option>
+          <option value="wa">Western Australia</option>
+          <option value="sa">South Australia</option>
+          <option value="tas">Tasmania</option>
+          <option value="act">Australian Capital Territory</option>
+          <option value="nt">Northern Territory</option>
+        </select>
+        <input
+          type="text"
+          className={inputClasses}
+          placeholder="Vocation"
           value={formData.vocation}
-          onChange={(e) =>
-            handleInputChange('vocation', e.target.value)
-          }
-          placeholder="Your profession or role"
+          onChange={(e) => handleInputChange('vocation', e.target.value)}
           required
         />
       </div>
-
-      <Button
+      <button
         type="submit"
-        className="w-full rounded-full py-6 text-base font-medium"
-        disabled={
-          !formData.firstName ||
-          !formData.surname ||
-          !formData.email ||
-          !formData.state ||
-          !formData.vocation
-        }
+        disabled={isDisabled}
+        className="uppercase font-mono leading-none flex gap-2 px-4 py-3.5 items-center cursor-pointer transition-all duration-300 hover:opacity-80 bg-bark text-mist w-full justify-between mt-10 disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        Join the movement
-      </Button>
+        <span>Join the movement</span>
+        <svg
+          width="12"
+          height="10"
+          viewBox="0 0 12 10"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M6.295 0.705L10.085 4.5L-2.40413e-07 4.5L-1.96701e-07 5.5L10.085 5.5L6.295 9.295L7 10L12 5L7 -3.0598e-07L6.295 0.705Z"
+            fill="#F8F6E8"
+          />
+        </svg>
+      </button>
     </form>
   );
 }

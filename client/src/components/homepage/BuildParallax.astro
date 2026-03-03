@@ -1,0 +1,72 @@
+<section
+  id="build-parallax"
+  class="grid-lines bg-mist flex flex-col items-center justify-center gap-20 lg:gap-[140px] relative border-t-[0.5px] border-t-[#463C2E4D]"
+  style="--grid-line-color:#463C2E4D;"
+>
+  <div
+    class="flex flex-col justify-center items-center max-w-[310px] lg:max-w-[400px]"
+  >
+    <img src="/big-logo.svg" alt="" class="h-full object-cover" />
+  </div>
+
+  <div
+    id="build-parallax-text"
+    class="flex flex-col items-center justify-center gap-8 px-5 lg:px-10 pb-25 lg:pb-0"
+    style="will-change: transform;"
+  >
+    <div
+      class="text-h1-mobile lg:text-h1 font-heading text-coast flex flex-col text-center"
+    >
+      <span>It's time</span>
+      <span>to Build.</span>
+    </div>
+    <div
+      class="text-bark text-paragraphs-mobile lg:text-paragraphs max-w-[800px] text-center"
+    >
+      Build Australia is a movement to shake this country out of stagnation. We
+      are here to reignite Australian industry, excellence, and ambition.
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const section = document.getElementById("build-parallax");
+    const text = document.getElementById("build-parallax-text");
+    if (!section || !text) return;
+
+    let raf = null;
+    let maxTranslate = 180;
+
+    function update() {
+      raf = null;
+      if (window.innerWidth < 1024) {
+        text.style.transform = "";
+        return;
+      }
+      let rect = section.getBoundingClientRect();
+      let progress = (window.innerHeight - rect.top) / window.innerHeight;
+      progress = Math.max(0, Math.min(1, progress));
+      text.style.transform =
+        "translate3d(0," + -progress * maxTranslate + "px,0)";
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!raf) raf = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+
+    window.addEventListener(
+      "resize",
+      function () {
+        if (!raf) raf = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+
+    update();
+  })();
+</script>
