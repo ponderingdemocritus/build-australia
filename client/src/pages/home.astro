@@ -1,12 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { GetInvolvedForm } from '../components/react/GetInvolvedForm';
+import Layout from "../layouts/Layout.astro";
+import Contact from "@/components/homepage/Contact.astro";
+import TextWithImage from "@/components/homepage/TextWithImage.astro";
+import OverviewWithImage from "@/components/homepage/OverviewWithImage.astro";
+import TextWithTextures from "@/components/homepage/TextWithTextures.astro";
+import BuildParallax from "@/components/homepage/BuildParallax.astro";
 ---
 
 <Layout title="Build Australia - Tracking Progress">
-  <div class="min-h-screen">
+  <div class="min-h-screen relative">
     <!-- Hero Section -->
-    <section class="relative overflow-hidden min-h-screen flex items-center">
+    <section
+      class="relative h-screen w-full overflow-hidden grid-lines"
+      style="--grid-line-color: #F8F6E880;"
+    >
       <!-- Background Image -->
       <div class="absolute inset-0 z-0">
         <img
@@ -14,87 +21,107 @@ import { GetInvolvedForm } from '../components/react/GetInvolvedForm';
           alt="Rocket landscape representing Australia's ambitious future"
           class="w-full h-full object-cover"
         />
-        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="absolute inset-0 bg-black/20"></div>
       </div>
 
-      <!-- Content -->
-      <div class="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
-          <!-- Main Heading -->
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-white">
-            Build Australia
-          </h1>
-
-          <!-- Tagline -->
-          <p class="text-white/90 text-lg sm:text-xl md:text-2xl font-light leading-relaxed max-w-4xl mx-auto px-4">
-            This is a call to all who seek a brighter future.
-          </p>
-
-          <!-- Description -->
-          <div class="space-y-4 sm:space-y-6">
-            <p class="text-white/80 text-base sm:text-lg md:text-xl font-light leading-relaxed max-w-4xl mx-auto px-4">
-              It's time to shake Australia out of stagnation, and reignite her
-              industry, excellence and ambition. We believe Australia is the
-              best country in the world, and with enough courage, we can be
-              better still.
-            </p>
-          </div>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-            <a href="/manifesto">
-              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shadow-xs rounded-full px-8 py-6 text-base w-full sm:w-auto bg-white text-black hover:bg-white/90">
-                Read the manifesto
-              </button>
-            </a>
-            <a href="/about">
-              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 rounded-full px-8 py-6 text-base w-full sm:w-auto border-white text-white bg-transparent hover:bg-white/10 border">
-                About us
-              </button>
-            </a>
-          </div>
-        </div>
+      <div
+        class="absolute bottom-0 inset-x-0 z-10 w-full mb-8 px-2.5 lg:px-10 flex justify-center"
+      >
+        <!-- Main Heading Wordmark -->
+        <img
+          src="/wordmark.svg"
+          alt="Build Australia"
+          class="hidden lg:block w-full h-auto object-contain"
+        />
+        <img
+          src="/header-wordmark-mobile.svg"
+          alt="Build Australia"
+          class="block lg:hidden w-full h-auto object-contain"
+        />
       </div>
     </section>
 
-    <!-- Get Involved Section -->
-    <section class="bg-gradient-to-b from-accent/5 to-background">
-      <div class="container mx-auto px-6 py-24">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center space-y-6 mb-12">
-            <h2 class="text-4xl font-semibold">Get Involved</h2>
-            <p class="text-muted-foreground text-xl leading-relaxed">
-              Our community is open and ambitious. We are entrepreneurs,
-              creators, builders. People who believe, who try. High agency,
-              with high expectations that we can build a better Australia.
-            </p>
-          </div>
+    <TextWithTextures
+      heading={["The Old Australian", "Dream is dead."]}
+      body="For too long, Australia has relied on digging up rocks, selling houses to each other, and banking on being lucky."
+    />
 
-          <GetInvolvedForm client:load />
-        </div>
-      </div>
-    </section>
+    <TextWithImage
+      image="/production-plant.jpg"
+      textColor="text-mist"
+      textPosition="bottom"
+      gridLineColor="#F8F6E880"
+      text={["But being lucky", "isn't a strategy."]}
+    />
 
-    <!-- What Australia Builds Section -->
-    <section class="bg-muted/30">
-      <div class="container mx-auto px-6 py-24">
-        <div class="max-w-4xl mx-auto text-center space-y-8">
-          <h2 class="text-4xl font-semibold">What Australia Builds</h2>
-          <p class="text-muted-foreground text-xl leading-relaxed">
-            While many believe Australia's days of manufacturing prowess are
-            behind us, we believe we can write a new chapter. This database is an
-            interactive guide to what Australia can build: an exploration of
-            our abundant resources, supply chain connections, and manufacturing capability.
-          </p>
-          <div class="pt-6">
-            <a href="/projects/what-can-australia-build">
-              <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 rounded-full px-8 py-6 text-base">
-                Explore the Database
-              </button>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <OverviewWithImage title="THE PROBLEM" images={["/rocks.png"]}>
+      <span>
+        We have traded the hard yakka of building for the easy comfort of
+        rent-seeking. It has left us with an economy that is fragile and a
+        culture that feels stuck, and a living standard starting to dip.
+      </span>
+    </OverviewWithImage>
+
+    <BuildParallax />
+
+    <TextWithImage
+      image="/boremachine.jpg"
+      textColor="text-mist"
+      textPosition="bottom"
+      gridLineColor="#F8F6E880"
+      text={["We aren’t here to tinker.", "We’re here to terraform."]}
+    />
+
+    <OverviewWithImage title="THE SOLUTION" images={["/machine.png"]}>
+      <span>
+        We believe the best way to raise living standards is to build. A shift
+        from rent-seeking to risk-taking.
+      </span>
+      <br /><br />
+      <span>
+        We need capital flowing into productive industry - companies, factories,
+        infrastructure, and abundant energy - not just investment properties.
+      </span>
+    </OverviewWithImage>
+
+    <TextWithImage
+      image="/satdish.jpg"
+      textColor="text-mist"
+      textPosition="bottom"
+      gridLineColor="#F8F6E880"
+      text={["This is how we  ", "restore the ‘Fair Go’"]}
+    />
+
+    <OverviewWithImage
+      title="THE SOLUTION"
+      images={["/satcom.png", "/rocket.png"]}
+    >
+      <span>
+        Industry at scale creates the high-wage jobs and lower costs that allow
+        Australian families to thrive, rather than just survive. It ensures our
+        children inherit a nation of opportunity, not just a housing market they
+        can't afford.
+      </span>
+      <br />
+      <br />
+      <span>
+        We have the land, the potential energy, and the talent. Now we need the
+        courage.
+      </span>
+    </OverviewWithImage>
+
+    <TextWithImage
+      image="/steel-foundry-manufacturing.jpg"
+      textColor="text-mist"
+      textPosition="center"
+      gridLineColor="#F8F6E880"
+      text={["Let’s make Australia a nation ", "that makes stuff again."]}
+    />
+
+    <TextWithImage
+      text={["What are you doing to ", "manifest Hyperaustralia?"]}
+    />
+
+    <Contact />
   </div>
 </Layout>
