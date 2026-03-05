@@ -2,16 +2,51 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import {
+  createOrganizationSchema,
+  createWebPageSchema,
+  createWebsiteSchema,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE_URL,
+  toAbsoluteUrl,
+  type JsonLdNode,
+} from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalUrl?: string;
+  robots?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterCard?: string;
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
 const {
   title = 'Build Australia - Tracking Progress',
-  description = 'Build Australia is a movement to shake us out of stagnation and reignite Australian industry, excellence, and ambition.'
+  description = DEFAULT_DESCRIPTION,
+  canonicalUrl,
+  robots = 'index,follow',
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = DEFAULT_OG_IMAGE_URL,
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  jsonLd,
 } = Astro.props;
+
+const canonicalHref = toAbsoluteUrl(canonicalUrl ?? Astro.url.pathname);
+const ogImageUrl = toAbsoluteUrl(ogImage);
+const pageSchema = createWebPageSchema(title, description, canonicalHref);
+const schemaList = [
+  createOrganizationSchema(),
+  createWebsiteSchema(),
+  pageSchema,
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
 ---
 
 <!doctype html>
@@ -20,7 +55,24 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalHref} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content="Build Australia" />
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    {
+      schemaList.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
     <title>{title}</title>
   </head>
   <body>

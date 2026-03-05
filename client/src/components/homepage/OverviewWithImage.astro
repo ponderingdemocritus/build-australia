@@ -2,10 +2,12 @@
 interface Props {
   title: string;
   images: string[];
+  imageAlts?: string[];
 }
 
-const { title, images } = Astro.props;
+const { title, images, imageAlts = [] } = Astro.props;
 const isSingle = images.length === 1;
+const getImageAlt = (index: number) => imageAlts[index] ?? `${title.toLowerCase()} visual ${index + 1}`;
 ---
 
 <section
@@ -39,14 +41,15 @@ const isSingle = images.length === 1;
         isSingle ? (
           <img
             src={images[0]}
-            alt=""
+            alt={getImageAlt(0)}
             class="w-full lg:max-w-[80%] h-fit object-cover mix-blend-darken "
           />
         ) : (
-          images.map((src) => (
+          images.map((src, index) => (
             <img
+              key={src}
               src={src}
-              alt=""
+              alt={getImageAlt(index)}
               class="w-1/2 lg:max-w-[45%] h-fit object-cover mix-blend-darken"
             />
           ))

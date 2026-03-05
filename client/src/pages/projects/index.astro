@@ -1,9 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS_BY_GROUP, PROJECT_GROUPS } from '../../data/projects-registry';
+import { createWebPageSchema } from '../../lib/seo';
+
+const pageTitle = 'Projects & Tools - Build Australia';
+const pageDescription =
+  "Browse Build Australia's interactive projects and tools focused on industry capability, productivity, and national progress.";
+const canonicalUrl = 'https://buildaustralia.com/projects';
 ---
 
-<Layout title="Projects & Tools - Build Australia">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
+>
   <div>
     <!-- Hero Section with Background Image -->
     <section class="relative overflow-hidden">

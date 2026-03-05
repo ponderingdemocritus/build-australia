@@ -4,6 +4,7 @@ import { Input } from '../ui/input';
 import { Badge } from '../ui/badge';
 import { ArrowLeft, Search, ExternalLink, Flag, UserPlus, Copy, ChevronDown, ChevronUp } from 'lucide-react';
 import { getProductById, getLinksByProductId } from '../../data/australia-build-database';
+import { formatPublishDate, toIsoDate } from '../../lib/date';
 
 interface ProductDetailProps {
   productId: string;
@@ -62,6 +63,8 @@ export function ProductDetail({ productId }: ProductDetailProps) {
   };
 
   const productLinks = getLinksByProductId(productId);
+  const verifiedDateIso = toIsoDate(product.lastVerified);
+  const verifiedDateDisplay = formatPublishDate(product.lastVerified);
 
   return (
     <div className="min-h-screen bg-background">
@@ -239,11 +242,13 @@ export function ProductDetail({ productId }: ProductDetailProps) {
 
             {/* Last Updated */}
             <div className="mt-4 text-sm text-muted-foreground">
-              Last verified: {new Date(product.lastVerified).toLocaleDateString('en-AU', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}
+              Last verified:{' '}
+              {verifiedDateIso ? (
+                <time dateTime={verifiedDateIso}>{verifiedDateDisplay}</time>
+              ) : (
+                verifiedDateDisplay
+              )}
+              {' '}· Sources: {productLinks.length}
             </div>
           </div>
         </div>

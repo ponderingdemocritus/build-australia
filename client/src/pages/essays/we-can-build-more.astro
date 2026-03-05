@@ -1,8 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { createArticleSchema } from '../../lib/seo';
+
+const pageTitle = 'We Can Build More Than We Think - Build Australia';
+const pageDescription =
+  'An essay on Australia’s manufacturing capability, strategic gaps, and why industrial ambition matters for long-term prosperity.';
+const canonicalUrl = 'https://buildaustralia.com/essays/we-can-build-more';
+const publishedDate = '2026-01-24';
 ---
 
-<Layout title="We Can Build More Than We Think - Build Australia">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  jsonLd={createArticleSchema(pageTitle, pageDescription, canonicalUrl, publishedDate)}
+>
   <div class="min-h-screen bg-background">
     <!-- Back Navigation -->
     <div class="bg-card border-b">
