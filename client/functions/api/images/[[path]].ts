@@ -13,7 +13,13 @@ export async function onRequest(context: { request: Request; env: Env }) {
   const path = url.pathname.replace('/api/images/', '');
   
   if (!path) {
-    return new Response('Not Found', { status: 404 });
+    return new Response('Not Found: No path specified', { status: 404 });
+  }
+  
+  // Check if R2 binding exists
+  if (!context.env.build_australia_images) {
+    console.error('R2 binding not found. Available env:', Object.keys(context.env));
+    return new Response('R2 bucket binding not configured', { status: 500 });
   }
   
   try {
@@ -21,7 +27,7 @@ export async function onRequest(context: { request: Request; env: Env }) {
     const object = await context.env.build_australia_images.get(path);
     
     if (!object) {
-      return new Response('Image not found', { status: 404 });
+      return new Response(`Image not found: ${path}`, { status: 404 });
     }
     
     // Determine content type based on extension
@@ -48,6 +54,6 @@ export async function onRequest(context: { request: Request; env: Env }) {
     return new Response(object.body, { headers });
   } catch (error) {
     console.error('Error serving image:', error);
-    return new Response('Internal Server Error', { status: 500 });
+    return new Response(`Internal Server Error: ${error}`, { status: 500 });
   }
 }
