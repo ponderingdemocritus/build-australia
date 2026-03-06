@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS_BY_GROUP, PROJECT_GROUPS } from '../../data/projects-registry';
+import { cdnUrl } from '@/lib/cdn';
 ---
 
 <Layout title="Projects & Tools - Build Australia">
@@ -9,7 +10,7 @@ import { PROJECTS_BY_GROUP, PROJECT_GROUPS } from '../../data/projects-registry'
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img
-          src="/industrial-manufacturing-facility.jpg"
+          src={cdnUrl('/industrial-manufacturing-facility.jpg')}
           alt="Modern Australian industrial facility"
           class="w-full h-full object-cover"
         />
