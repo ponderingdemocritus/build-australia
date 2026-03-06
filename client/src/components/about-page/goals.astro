@@ -1,0 +1,51 @@
+---
+import Button from "../Button.astro";
+import { cdnUrl } from '@/lib/cdn';
+
+interface Props {
+  sidebarLabel: string;
+  paragraphs: string[];
+  buttonText: string;
+  image: string;
+  imageAlt: string;
+}
+
+const { sidebarLabel, paragraphs, buttonText, image, imageAlt } = Astro.props;
+---
+
+<section
+  id="goals"
+  class="scroll-mt-20 flex flex-col gap-10 py-16 lg:py-20"
+>
+  <div class="pl-2.5 lg:hidden">
+    <div
+      class="pl-[10px] py-[5px] border-l-clay border-l-[1px] font-mono uppercase text-accents"
+    >
+      {sidebarLabel}
+    </div>
+  </div>
+
+  <div class="w-full lg:w-1/2">
+    <div class="flex flex-col gap-10 px-5">
+      <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+        {paragraphs.map((text, i) => (
+          <>
+            {i > 0 && <><br /><br /></>}
+            <span>{text}</span>
+          </>
+        ))}
+      </div>
+      <Button
+        class="w-fit"
+        bgColor="bg-[#DFCB5A]"
+        textColor="#463C2E"
+        text={buttonText}
+      />
+    </div>
+  </div>
+  <img
+    src={cdnUrl(image)}
+    class="w-full h-auto object-cover px-2.5 aspect-[4/3] lg:aspect-auto lg:px-5 relative z-5"
+    alt={imageAlt}
+  />
+</section>

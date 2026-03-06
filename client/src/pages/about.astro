@@ -1,17 +1,63 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Beliefs from "@/components/about-page/Beliefs.astro";
+import Layout from "../layouts/Layout.astro";
+import Goals from "@/components/about-page/goals.astro";
+import Team from "@/components/about-page/Team.astro";
+import Faq from "@/components/about-page/Faq.astro";
+import SidebarNav from "@/components/about-page/SidebarNav.astro";
+import Contact from "@/components/homepage/Contact.astro";
+
+const beliefs = [
+  {
+    title: "Bias to Building",
+    description:
+      "Pessimism is easy and plentiful. Building is hard. We choose hard.",
+  },
+  {
+    title: "Less rent-seeking, more risk taking",
+    description: "We back the people creating value, not extracting it.",
+  },
+  {
+    title: "Restore the Fair Go",
+    description:
+      "Egalitarianism and hard yakka are fading to nostalgia. We must revive them as principles of a culture that shares its prosperity.",
+  },
+  {
+    title: "Dream bigger",
+    description:
+      "We don't let the unimaginative control the narrative. We inspire Australians to dream bigger, and support each other through risky endeavours.",
+  },
+  {
+    title: "Not Left. Not Right. Forward",
+    description:
+      "We are tired of short-term thinking and spin from both sides. We stand for truth-telling, even when uncomfortable.",
+  },
+  {
+    title: "Australian and proud",
+    description:
+      "Many Australians are no longer proud of their country. We must restore national cohesion through winning.",
+  },
+];
+
+const members = [
+  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
+  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
+  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
+  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
+];
 
 const faqs = [
-  {
-    question: "What is Build Australia?",
-    answer:
-      "Build Australia is a (not-for-profit) movement and a mindset. Our mission is to inspire Australians to adopt a new narrative of ambition, creativity and productivity. We aim to empower our nation's builders with belief, while pushing for an Australia where innovation and entrepreneurship can flourish.\n\nOur manifesto details why we exist and what we believe.",
-  },
   {
     question: "Is Build Australia a thinktank or politically-affiliated?",
     answer:
       "No. We are explicitly non-partisan, and do not have affiliations with any political party. We welcome all members and supporters who share our belief that Australia is the best country in the world, and can be even better. We believe Australia has underperformed as a nation in recent memory, and a shift in mindset is needed.",
   },
+  {
+    question: "What is Build Australia?",
+    answer:
+      "Build Australia is a (not-for-profit) movement and a mindset. Our mission is to inspire Australians to adopt a new narrative of ambition, creativity and productivity. We aim to empower our nation's builders with belief, while pushing for an Australia where innovation and entrepreneurship can flourish.\n\nOur manifesto details why we exist and what we believe.",
+  },
+
   {
     question: "What does Build Australia do?",
     answer:
@@ -41,38 +87,68 @@ const faqs = [
 ---
 
 <Layout title="About - Build Australia">
-  <div class="container mx-auto px-4 py-6">
-    <div class="max-w-5xl mx-auto">
-      <!-- Header -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
-        <div class="mb-4 md:mb-0">
-          <h1 class="text-3xl font-bold tracking-tight mb-2">
-            What is Build Australia?
-          </h1>
-          <p class="text-muted-foreground">
-            Learn about our mission and vision
-          </p>
-        </div>
-        <a href="/manifesto">
-          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 h-8 rounded-md px-3 text-xs">
-            Read Manifesto
-          </button>
-        </a>
+  <div class="">
+    <section
+      class="grid-lines bg-mist flex flex-col lg:flex-row gap-10 lg:gap-0 py-10 lg:py-20 px-2.5 lg:px-0"
+    >
+      <div
+        class="text-h3-mobile lg:text-h3 text-coast font-heading lg:w-1/3 px-2.5 lg:pl-10 lg:pr-0"
+      >
+        What is Build Australia?
       </div>
+      <div
+        class="text-paragraphs-mobile lg:text-paragraphs lg:w-1/3 px-2.5 lg:px-5"
+      >
+        <span>
+          Build Australia is a (not-for-profit) movement and a mindset. Our
+          mission is to inspire Australians to adopt a new narrative of
+          ambition, creativity and productivity.
+        </span>
+        <br />
+        <br />
+        <span>
+          We aim to empower our nation's builders with belief, while pushing for
+          an Australia where innovation and entrepreneurship can flourish.
+        </span>
+      </div>
+      <!-- <div class="w-1/3"></div> -->
+    </section>
 
-      <!-- FAQ Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-        {faqs.map((faq) => (
-          <div class="rounded-xl border bg-card text-card-foreground shadow-sm h-full">
-            <div class="p-5">
-              <h3 class="font-semibold text-base mb-3">{faq.question}</h3>
-              <p class="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
-                {faq.answer}
-              </p>
-            </div>
-          </div>
-        ))}
+    <Beliefs beliefs={beliefs} image="/production-plant.jpg" />
+
+    <div class="grid-lines relative flex flex-col lg:flex-row">
+      <div class="w-full lg:w-1/3">
+        <SidebarNav />
+      </div>
+      <div class="lg:w-2/3">
+        <Goals
+          sidebarLabel="Our goal"
+          paragraphs={[
+            "Our initial goals are to plant a flag around this much-needed change in mindset, and to get Australians discussing openly and earnestly the need to build.",
+            "This building must take many forms — we need more people starting companies, restoring national pride, and advocating for actions that lead to structural change.",
+          ]}
+          buttonText="GET INVOLVED"
+          image="/satdish.jpg"
+          imageAlt="Satellite dish"
+        />
+        <Team
+          sidebarLabel="The team behind the project"
+          description="Build Australia is a collective of passionate volunteers and supporters, with a small team guiding its direction"
+          members={members}
+        />
+        <Faq
+          sidebarLabel="FAQs"
+          heading="Lorem ipsum dolor sit amet consectetur. Lacus ornare elementum pellentesque porta sed non diam dictumst."
+          faqs={faqs}
+        />
       </div>
     </div>
+    <Contact
+      heading={["What are you doing to ", "manifest Hyperaustralia?"]}
+      paragraphs={[
+        "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
+        "High agency, with high expectations that we can build a better Australia.",
+      ]}
+    />
   </div>
 </Layout>

@@ -1,6 +1,13 @@
 ---
 import { GetInvolvedForm } from "../react/GetInvolvedForm";
 import { cdnUrl } from '@/lib/cdn';
+
+interface Props {
+  heading: string[];
+  paragraphs: string[];
+}
+
+const { heading, paragraphs } = Astro.props;
 ---
 
 <section
@@ -22,20 +29,12 @@ import { cdnUrl } from '@/lib/cdn';
     class="lg:w-2/3 pt-10 pb-5 lg:py-10 z-2 relative px-5 lg:pl-10 flex flex-col gap-6 justify-between"
   >
     <h2 class="text-mist text-h3-mobile lg:text-h3 font-bold flex flex-col">
-      <span>Join the</span>
-      <span>Movement</span>
+      {heading.map((line) => <span>{line}</span>)}
     </h2>
     <div
       class="lg:max-w-[412px] text-mist text-paragraphs-mobile lg:text-paragraphs flex flex-col gap-8"
     >
-      <p>
-        Our community is open and ambitious. We are entrepreneurs, creators,
-        builders. People who believe, who try.
-      </p>
-      <p>
-        High agency, with high expectations that we can build a better
-        Australia.
-      </p>
+      {paragraphs.map((text) => <p>{text}</p>)}
     </div>
   </div>
 
