@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { cdnUrl } from '@/lib/cdn';
 ---
 
 <Layout title="Manifesto - Build Australia">
@@ -106,14 +107,14 @@ import Layout from '../layouts/Layout.astro';
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
               <img
-                src="/steel-foundry-manufacturing.jpg"
+                src={cdnUrl('/steel-foundry-manufacturing.jpg')}
                 alt="Modern Australian steel manufacturing - representing our industrial renaissance"
                 class="w-full h-64 object-cover rounded-xl shadow-lg"
               />
             </div>
             <div>
               <img
-                src="/advanced-robotics-manufacturing.jpg"
+                src={cdnUrl('/advanced-robotics-manufacturing.jpg')}
                 alt="Advanced robotics and precision manufacturing"
                 class="w-full h-64 object-cover rounded-xl shadow-lg"
               />
@@ -186,17 +187,17 @@ import Layout from '../layouts/Layout.astro';
         <div class="relative my-16">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <img
-              src="/ai-data-center-infrastructure.jpg"
+              src={cdnUrl('/ai-data-center-infrastructure.jpg')}
               alt="AI and computing infrastructure - the backbone of future innovation"
               class="w-full h-48 object-cover rounded-xl shadow-lg"
             />
             <img
-              src="/futuristic-aircraft-countryside.jpg"
+              src={cdnUrl('/futuristic-aircraft-countryside.jpg')}
               alt="Advanced transport technology in Australian landscapes"
               class="w-full h-48 object-cover rounded-xl shadow-lg"
             />
             <img
-              src="/australian-mining-operations.jpg"
+              src={cdnUrl('/australian-mining-operations.jpg')}
               alt="Modern Australian mining - extracting resources sustainably"
               class="w-full h-48 object-cover rounded-xl shadow-lg"
             />
@@ -290,7 +291,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="relative my-16">
           <div class="relative overflow-hidden rounded-xl">
             <img
-              src="/sydney-harbour-future-transport.jpg"
+              src={cdnUrl('/sydney-harbour-future-transport.jpg')}
               alt="Sydney Harbour with advanced transport - symbolizing Australia's innovative future"
               class="w-full h-80 object-cover"
             />
