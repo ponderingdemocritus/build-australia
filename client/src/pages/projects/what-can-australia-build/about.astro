@@ -1,8 +1,19 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { createWebPageSchema } from '../../../lib/seo';
+
+const pageTitle = 'About What can Australia Build? - Build Australia';
+const pageDescription =
+  "Learn how the What can Australia Build? project tracks local manufacturing capability and verified source evidence.";
+const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/about';
 ---
 
-<Layout title="About What can Australia Build? - Build Australia">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
+>
   <div class="min-h-screen bg-background">
     <!-- Header -->
     <div class="bg-card border-b">

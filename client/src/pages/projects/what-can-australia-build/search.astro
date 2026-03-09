@@ -1,8 +1,20 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { SearchResults } from '../../../components/react/SearchResults';
+import { createWebPageSchema } from '../../../lib/seo';
+
+const pageTitle = 'Search - What can Australia Build?';
+const pageDescription =
+  'Search the Build Australia manufacturing database for products, categories, and local producers.';
+const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/search';
 ---
 
-<Layout title="Search - What can Australia Build?">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  robots="noindex,follow"
+  jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
+>
   <SearchResults client:load />
 </Layout>

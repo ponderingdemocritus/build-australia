@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
 import { ProductDetail } from '../../../../components/react/ProductDetail';
-import { getProductById, PRODUCTS } from '../../../../data/australia-build-database';
+import { getLinksByProductId, getProductById, PRODUCTS } from '../../../../data/australia-build-database';
+import { buildProductDescription, createProductSchema, createWebPageSchema } from '../../../../lib/seo';
 
 export function getStaticPaths() {
   return PRODUCTS.map((product) => ({
@@ -12,8 +13,25 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const product = getProductById(id);
 const title = product ? `${product.name} - What can Australia Build?` : 'Product Not Found';
+const canonicalUrl = `https://buildaustralia.com/projects/what-can-australia-build/product/${id}`;
+const productLinks = product ? getLinksByProductId(product.id) : [];
+const description = product
+  ? buildProductDescription(product, productLinks)
+  : 'This product could not be found in the What can Australia Build? dataset.';
+const jsonLd = product
+  ? [
+      createWebPageSchema(title, description, canonicalUrl),
+      createProductSchema(product, productLinks, canonicalUrl, description),
+    ]
+  : [createWebPageSchema(title, description, canonicalUrl)];
 ---
 
-<Layout title={title}>
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <ProductDetail productId={id} client:load />
 </Layout>

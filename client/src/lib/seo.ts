@@ -1,0 +1,161 @@
+import type { Link, Product } from '../data/australia-build-database';
+import { toIsoDate } from './date';
+
+export const SITE_URL = 'https://buildaustralia.com';
+export const DEFAULT_OG_IMAGE_PATH = '/build-australia-flag.jpg';
+export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+export const DEFAULT_DESCRIPTION =
+  'Build Australia is a movement to shake us out of stagnation and reignite Australian industry, excellence, and ambition.';
+
+export type JsonLdNode = Record<string, unknown>;
+
+export const toAbsoluteUrl = (urlOrPath?: string) => {
+  if (!urlOrPath) {
+    return SITE_URL;
+  }
+
+  try {
+    return new URL(urlOrPath).toString();
+  } catch {
+    return new URL(urlOrPath, SITE_URL).toString();
+  }
+};
+
+export const createOrganizationSchema = (): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Build Australia',
+  url: SITE_URL,
+  logo: `${SITE_URL}/Logo-with-bg.svg`,
+  sameAs: ['https://store.buildaustralia.com/'],
+});
+
+export const createWebsiteSchema = (): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Build Australia',
+  url: SITE_URL,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_URL}/projects/what-can-australia-build/search?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+});
+
+export const createWebPageSchema = (
+  title: string,
+  description: string,
+  canonicalUrl: string,
+): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonicalUrl,
+});
+
+export const buildProductDescription = (product: Product, links: Link[]) => {
+  const buildStatus = product.builtInAustralia === 'Y' ? 'is built' : 'is not currently built';
+  const manufacturerList = product.manufacturers.map((manufacturer) => manufacturer.name).slice(0, 3);
+  const manufacturerText =
+    manufacturerList.length > 0
+      ? ` Known Australian manufacturers include ${manufacturerList.join(', ')}.`
+      : ' No local manufacturers are currently listed.';
+  const whyNotText = product.whyNot ? ` Context: ${product.whyNot}` : '';
+  const sourceText = links.length > 0 ? ` Sources: ${links.length} references.` : ' Sources pending.';
+
+  return `${product.name} ${buildStatus} in Australia.${manufacturerText}${whyNotText}${sourceText}`;
+};
+
+export const createProductSchema = (
+  product: Product,
+  links: Link[],
+  canonicalUrl: string,
+  description: string,
+): JsonLdNode => {
+  const isoDate = toIsoDate(product.lastVerified);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description,
+    category: product.category,
+    url: canonicalUrl,
+    sku: product.id,
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Built in Australia',
+        value: product.builtInAustralia === 'Y' ? 'Yes' : 'No',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Last Verified',
+        value: isoDate ?? product.lastVerified,
+      },
+    ],
+    manufacturer:
+      product.manufacturers.length > 0
+        ? product.manufacturers.map((manufacturer) => ({
+            '@type': 'Organization',
+            name: manufacturer.name,
+            url: manufacturer.website,
+            location: manufacturer.location,
+          }))
+        : undefined,
+    isRelatedTo: links.map((link) => ({
+      '@type': 'CreativeWork',
+      name: link.title,
+      url: link.url,
+    })),
+    dateModified: isoDate ?? undefined,
+  };
+};
+
+export const createArticleSchema = (
+  title: string,
+  description: string,
+  canonicalUrl: string,
+  publishedDate: string,
+): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  author: {
+    '@type': 'Organization',
+    name: 'Build Australia',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Build Australia',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/Logo-with-bg.svg`,
+    },
+  },
+  mainEntityOfPage: canonicalUrl,
+});
+
+export const createDatasetSchema = (
+  name: string,
+  description: string,
+  canonicalUrl: string,
+): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name,
+  description,
+  url: canonicalUrl,
+  creator: {
+    '@type': 'Organization',
+    name: 'Build Australia',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Build Australia',
+  },
+});

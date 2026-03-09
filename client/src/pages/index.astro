@@ -5,11 +5,23 @@ import TextWithImage from "@/components/homepage/TextWithImage.astro";
 import OverviewWithImage from "@/components/homepage/OverviewWithImage.astro";
 import TextWithTextures from "@/components/homepage/TextWithTextures.astro";
 import BuildParallax from "@/components/homepage/BuildParallax.astro";
+import { createWebPageSchema } from "@/lib/seo";
 import { cdnUrl } from '@/lib/cdn';
+
+const pageTitle = "Build Australia - Tracking Progress";
+const pageDescription =
+  "Build Australia is a movement to restore national ambition, rebuild productive industry, and grow long-term prosperity.";
+const canonicalUrl = "https://buildaustralia.com/";
 ---
 
-<Layout title="Build Australia - Tracking Progress">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
+>
   <div class="min-h-screen relative">
+    <h1 class="sr-only">Build Australia</h1>
     <!-- Hero Section -->
     <section
       class="relative h-screen w-full overflow-hidden grid-lines"
@@ -55,7 +67,11 @@ import { cdnUrl } from '@/lib/cdn';
       text={["But being lucky", "isn't a strategy."]}
     />
 
-    <OverviewWithImage title="THE PROBLEM" images={["/rocks.png"]}>
+    <OverviewWithImage
+      title="THE PROBLEM"
+      images={["/rocks.png"]}
+      imageAlts={["Raw materials and commodity dependence represented by extracted rocks"]}
+    >
       <span>
         We have traded the hard yakka of building for the easy comfort of
         rent-seeking. It has left us with an economy that is fragile and a
@@ -73,7 +89,11 @@ import { cdnUrl } from '@/lib/cdn';
       text={["We aren't here to tinker.", "We're here to terraform."]}
     />
 
-    <OverviewWithImage title="THE SOLUTION" images={["/machine.png"]}>
+    <OverviewWithImage
+      title="THE SOLUTION"
+      images={["/machine.png"]}
+      imageAlts={["Industrial machinery representing domestic manufacturing capability"]}
+    >
       <span>
         We believe the best way to raise living standards is to build. A shift
         from rent-seeking to risk-taking.
@@ -96,6 +116,10 @@ import { cdnUrl } from '@/lib/cdn';
     <OverviewWithImage
       title="THE SOLUTION"
       images={["/satcom.png", "/rocket.png"]}
+      imageAlts={[
+        "Satellite communications infrastructure for advanced industry",
+        "Rocket technology representing high-value Australian engineering",
+      ]}
     >
       <span>
         Industry at scale creates the high-wage jobs and lower costs that allow
@@ -122,6 +146,32 @@ import { cdnUrl } from '@/lib/cdn';
     <TextWithImage
       text={["What are you doing to ", "manifest Hyperaustralia?"]}
     />
+
+    <section class="bg-mist text-bark px-5 lg:px-10 py-16 border-t border-b border-bark/20">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl lg:text-4xl font-heading mb-8">Quick Facts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm lg:text-base">
+          <article class="bg-khaki/50 p-5 rounded-lg">
+            <h3 class="font-semibold mb-2">What is Build Australia?</h3>
+            <p>
+              A non-partisan movement focused on productivity, industrial capability, and long-term national prosperity.
+            </p>
+          </article>
+          <article class="bg-khaki/50 p-5 rounded-lg">
+            <h3 class="font-semibold mb-2">What does the project track?</h3>
+            <p>
+              Data-driven pages and tools that map what Australia currently manufactures and where capability gaps exist.
+            </p>
+          </article>
+          <article class="bg-khaki/50 p-5 rounded-lg">
+            <h3 class="font-semibold mb-2">Why does this matter?</h3>
+            <p>
+              Strong domestic industry supports higher wages, stronger supply chains, and greater strategic resilience.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <Contact
       heading={["Join the", "Movement"]}

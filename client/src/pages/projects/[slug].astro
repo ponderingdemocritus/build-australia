@@ -1,15 +1,19 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS } from '../../data/projects-registry';
+import { createWebPageSchema } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return PROJECTS.map((project) => ({
+  const dedicatedProjectRoutes = new Set(['what-can-australia-build']);
+  return PROJECTS.filter((project) => !dedicatedProjectRoutes.has(project.slug)).map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
+const canonicalUrl = `https://buildaustralia.com/projects/${project.slug}`;
+const description = project.description;
 
 // Redirect to the project's actual path if it exists
 if (project.path && project.path !== `/projects/${project.slug}`) {
@@ -17,7 +21,12 @@ if (project.path && project.path !== `/projects/${project.slug}`) {
 }
 ---
 
-<Layout title={`${project.title} - Build Australia`}>
+<Layout
+  title={`${project.title} - Build Australia`}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={createWebPageSchema(`${project.title} - Build Australia`, description, canonicalUrl)}
+>
   <div class="container mx-auto px-4 py-12">
     <div class="max-w-4xl mx-auto">
       <h1 class="text-4xl font-bold mb-4">{project.title}</h1>

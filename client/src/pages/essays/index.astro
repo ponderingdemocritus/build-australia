@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { createWebPageSchema } from '../../lib/seo';
 
 // Essays data - add new essays here
 const essays = [
@@ -11,9 +12,19 @@ const essays = [
     readingTime: '5 min read'
   }
 ];
+
+const pageTitle = 'Essays - Build Australia';
+const pageDescription =
+  'Read Build Australia essays on manufacturing capability, economic strategy, and long-term national productivity.';
+const canonicalUrl = 'https://buildaustralia.com/essays';
 ---
 
-<Layout title="Essays - Build Australia">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
+>
   <div class="min-h-screen bg-background">
     <div class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mx-auto">
