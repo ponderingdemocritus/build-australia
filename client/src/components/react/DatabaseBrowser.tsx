@@ -87,8 +87,8 @@ export function DatabaseBrowser() {
                           filters.builtInAustralia !== 'all' ||
                           filters.searchTerm.trim() !== '';
 
-  const handleProductView = (productId: string) => {
-    window.location.href = `/projects/what-can-australia-build/product/${productId}`;
+  const handleProductView = (productSlug: string) => {
+    window.location.href = `/projects/what-can-australia-build/product/${productSlug}`;
   };
 
   return (
@@ -227,7 +227,7 @@ export function DatabaseBrowser() {
                     </td>
                     <td className="py-4 px-6">
                       <Button
-                        onClick={() => handleProductView(product.id)}
+                        onClick={() => handleProductView(product.slug)}
                         variant="outline"
                         size="sm"
                         className="flex items-center gap-2"
