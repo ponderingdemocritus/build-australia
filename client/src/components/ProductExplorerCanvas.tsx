@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
-import { PRODUCTS, MANUFACTURERS, LINKS, PRODUCT_CATEGORIES } from '@/data/australia-build-database'
+import { PRODUCTS, MANUFACTURERS, LINKS, PRODUCT_CATEGORIES, getProductBySlug } from '@/data/australia-build-database'
 import { getTaxonomyByProductId } from '@/data/taxonomy-structure'
 import { getCrossProductUsage } from '@/data/cross-product-relationships'
 import type { Product } from '@/data/australia-build-database'
@@ -47,9 +47,18 @@ const CATEGORY_ICONS: Record<string, string> = {
   'Agriculture': '🌾',
 }
 
-export function ProductExplorerCanvas() {
-  const [viewMode, setViewMode] = useState<ViewMode>('browser')
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+const PRODUCT_BASE_URL = '/projects/what-can-australia-build'
+
+interface ProductExplorerCanvasProps {
+  initialProductSlug?: string
+}
+
+export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCanvasProps) {
+  // Resolve initial product from slug (if navigated directly to /product/[slug])
+  const initialProduct = initialProductSlug ? getProductBySlug(initialProductSlug) ?? null : null
+
+  const [viewMode, setViewMode] = useState<ViewMode>(initialProduct ? 'detail' : 'browser')
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(initialProduct)
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [highlightedPath, setHighlightedPath] = useState<Set<string>>(new Set())
   const [highlightedEdges, setHighlightedEdges] = useState<Set<string>>(new Set())
@@ -316,6 +325,9 @@ export function ProductExplorerCanvas() {
     setViewMode('detail')
     setSelectedItem(null)
     clearHighlightedPath()
+    // Update URL to reflect selected product
+    const productUrl = `${PRODUCT_BASE_URL}/product/${product.slug}`
+    window.history.pushState({ productSlug: product.slug }, '', productUrl)
   }
 
   const handleBack = () => {
@@ -324,6 +336,8 @@ export function ProductExplorerCanvas() {
     } else if (viewMode === 'detail') {
       setViewMode('browser')
       setSelectedProduct(null)
+      // Update URL back to the explorer root
+      window.history.pushState({ productSlug: null }, '', PRODUCT_BASE_URL)
     }
     setSelectedItem(null)
     clearHighlightedPath()
@@ -331,6 +345,31 @@ export function ProductExplorerCanvas() {
     setStatusFilter('all')
     setLevelFilter('all')
   }
+
+  // Listen for browser back/forward navigation
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const slug = event.state?.productSlug
+      if (slug) {
+        const product = getProductBySlug(slug)
+        if (product) {
+          setSelectedProduct(product)
+          setViewMode('detail')
+          setSelectedItem(null)
+          clearHighlightedPath()
+          return
+        }
+      }
+      // No slug in state = browser view
+      setViewMode('browser')
+      setSelectedProduct(null)
+      setSelectedItem(null)
+      clearHighlightedPath()
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   const handleShowSupplyChainGraph = () => {
     setViewMode('graph')

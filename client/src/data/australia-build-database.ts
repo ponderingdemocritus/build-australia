@@ -10,6 +10,7 @@ export interface Manufacturer {
 
 export interface Product {
   id: string;
+  slug: string;
   name: string;
   category: string;
   builtInAustralia: 'Y' | 'N';
@@ -798,6 +799,7 @@ export const LINKS: Link[] = [
 export const PRODUCTS: Product[] = [
   {
     id: 'P0001',
+    slug: 'rockets',
     name: 'Rockets',
     category: 'Space',
     builtInAustralia: 'Y',
@@ -814,6 +816,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0002',
+    slug: 'cars',
     name: 'Cars',
     category: 'Transport',
     builtInAustralia: 'N',
@@ -827,6 +830,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0003',
+    slug: 'solar-panels',
     name: 'Solar Panels',
     category: 'Energy',
     builtInAustralia: 'Y',
@@ -841,6 +845,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0004',
+    slug: 'steel',
     name: 'Steel',
     category: 'Materials',
     builtInAustralia: 'Y',
@@ -857,6 +862,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0005',
+    slug: 'lithium-batteries',
     name: 'Lithium Batteries',
     category: 'Energy',
     builtInAustralia: 'Y',
@@ -872,6 +878,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0006',
+    slug: 'chips',
     name: 'Chips',
     category: 'Electronics',
     builtInAustralia: 'Y',
@@ -886,6 +893,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0007',
+    slug: 'supercapacitors',
     name: 'Supercapacitors',
     category: 'Energy',
     builtInAustralia: 'Y',
@@ -900,6 +908,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0008',
+    slug: 'bionic-ear',
     name: 'Bionic Ear (Implants)',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -914,6 +923,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0009',
+    slug: 'vaccine-patches',
     name: 'Vaccine Patches',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -928,6 +938,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0010',
+    slug: 'radiopharmaceuticals',
     name: 'Radiopharmaceuticals',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -942,6 +953,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0011',
+    slug: '3d-printed-implants',
     name: '3D Printed Implants',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -956,6 +968,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0012',
+    slug: 'cpap-machines',
     name: 'CPAP Machines',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -968,6 +981,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0013',
+    slug: 'ghost-bat-drone',
     name: 'Ghost Bat Drone',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -982,6 +996,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0014',
+    slug: 'nulka-missile-decoy',
     name: 'Nulka Missile Decoy',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -996,6 +1011,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0015',
+    slug: 'bushmaster-pmv',
     name: 'Bushmaster PMV',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -1010,6 +1026,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0016',
+    slug: 'boxer-crv',
     name: 'Boxer CRV',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -1024,6 +1041,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0017',
+    slug: 'patrol-boats',
     name: 'Patrol Boats',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -1038,6 +1056,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0018',
+    slug: 'plant-based-meat',
     name: 'Plant-Based Meat',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1052,6 +1071,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0019',
+    slug: 'processed-pork',
     name: 'Processed Pork',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1066,6 +1086,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0020',
+    slug: 'infant-formula',
     name: 'Infant Formula',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1080,6 +1101,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0021',
+    slug: 'cheese-and-vegemite',
     name: 'Cheese & Vegemite',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1094,6 +1116,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0022',
+    slug: 'ginger-beer',
     name: 'Ginger Beer',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1108,6 +1131,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0023',
+    slug: 'ag-robots',
     name: 'Ag-Robots',
     category: 'Machinery & Robotics',
     builtInAustralia: 'Y',
@@ -1122,6 +1146,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0024',
+    slug: 'mining-trucks',
     name: 'Mining Trucks',
     category: 'Machinery & Robotics',
     builtInAustralia: 'Y',
@@ -1136,6 +1161,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0025',
+    slug: 'heavy-trailers',
     name: 'Heavy Trailers',
     category: 'Machinery & Robotics',
     builtInAustralia: 'Y',
@@ -1150,6 +1176,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0026',
+    slug: 'bomb-disposal-robots',
     name: 'Bomb Disposal Robots',
     category: 'Machinery & Robotics',
     builtInAustralia: 'Y',
@@ -1162,6 +1189,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0027',
+    slug: 'underground-loaders',
     name: 'Underground Loaders',
     category: 'Machinery & Robotics',
     builtInAustralia: 'Y',
@@ -1174,6 +1202,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0028',
+    slug: 'leather-boots',
     name: 'Leather Boots',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1188,6 +1217,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0029',
+    slug: 'office-furniture',
     name: 'Office Furniture',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1202,6 +1232,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0030',
+    slug: 'papaw-ointment',
     name: 'Papaw Ointment',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1216,6 +1247,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0031',
+    slug: 'microphones',
     name: 'Microphones',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1230,6 +1262,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0032',
+    slug: 'skincare',
     name: 'Skincare',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1242,6 +1275,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0033',
+    slug: 'satellites',
     name: 'Satellites',
     category: 'Space',
     builtInAustralia: 'Y',
@@ -1256,6 +1290,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0034',
+    slug: 'scramjets',
     name: 'Scramjets',
     category: 'Space',
     builtInAustralia: 'Y',
@@ -1270,6 +1305,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0035',
+    slug: 'electric-buses',
     name: 'Electric Buses',
     category: 'Transport',
     builtInAustralia: 'Y',
@@ -1284,6 +1320,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0036',
+    slug: 'ferries',
     name: 'Ferries',
     category: 'Transport',
     builtInAustralia: 'Y',
@@ -1298,6 +1335,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0037',
+    slug: 'passenger-trains',
     name: 'Passenger Trains',
     category: 'Transport',
     builtInAustralia: 'Y',
@@ -1312,6 +1350,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0038',
+    slug: 'flow-batteries',
     name: 'Flow Batteries',
     category: 'Energy',
     builtInAustralia: 'N',
@@ -1325,6 +1364,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0039',
+    slug: 'stand-alone-power-systems',
     name: 'Stand-alone Power Systems',
     category: 'Energy',
     builtInAustralia: 'Y',
@@ -1339,6 +1379,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0040',
+    slug: 'plastics',
     name: 'Plastics (Polymers)',
     category: 'Materials',
     builtInAustralia: 'N',
@@ -1352,6 +1393,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0041',
+    slug: 'architectural-glass',
     name: 'Architectural Glass',
     category: 'Materials',
     builtInAustralia: 'N',
@@ -1365,6 +1407,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0042',
+    slug: 'defense-electronics',
     name: 'Defense Electronics',
     category: 'Electronics',
     builtInAustralia: 'Y',
@@ -1379,6 +1422,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0043',
+    slug: 'video-editing-hardware',
     name: 'Video Editing Hardware',
     category: 'Electronics',
     builtInAustralia: 'Y',
@@ -1393,6 +1437,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0044',
+    slug: 'wi-fi-chips',
     name: 'Wi-Fi Chips',
     category: 'Electronics',
     builtInAustralia: 'N',
@@ -1406,6 +1451,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0045',
+    slug: 'ev-chargers',
     name: 'EV Chargers',
     category: 'Energy',
     builtInAustralia: 'N',
@@ -1419,6 +1465,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0046',
+    slug: 'smartphones',
     name: 'Smartphones',
     category: 'Electronics',
     builtInAustralia: 'N',
@@ -1432,6 +1479,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0047',
+    slug: 'reef-safe-sunscreen',
     name: 'Reef-Safe Sunscreen',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1444,6 +1492,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0048',
+    slug: 'mattresses',
     name: 'Mattresses',
     category: 'Consumer Goods',
     builtInAustralia: 'Y',
@@ -1456,6 +1505,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0049',
+    slug: 'green-steel',
     name: 'Green Steel',
     category: 'Materials',
     builtInAustralia: 'Y',
@@ -1470,6 +1520,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0050',
+    slug: 'quantum-hardware',
     name: 'Quantum Hardware',
     category: 'Electronics',
     builtInAustralia: 'Y',
@@ -1484,6 +1535,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0051',
+    slug: 'vanadium-electrolyte',
     name: 'Vanadium Electrolyte',
     category: 'Energy',
     builtInAustralia: 'Y',
@@ -1496,6 +1548,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0052',
+    slug: 'textiles',
     name: 'Textiles',
     category: 'Consumer Goods',
     builtInAustralia: 'N',
@@ -1509,6 +1562,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0053',
+    slug: 'frozen-vegetables',
     name: 'Frozen Vegetables',
     category: 'Food & Beverage',
     builtInAustralia: 'Y',
@@ -1521,6 +1575,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0054',
+    slug: 'radioisotopes',
     name: 'Radioisotopes',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1535,6 +1590,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0055',
+    slug: 'autonomous-subs',
     name: 'Autonomous Subs',
     category: 'Defense',
     builtInAustralia: 'Y',
@@ -1549,6 +1605,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0056',
+    slug: 'rocket-fuel',
     name: 'Rocket Fuel',
     category: 'Space',
     builtInAustralia: 'Y',
@@ -1563,6 +1620,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0057',
+    slug: 'rare-earth-magnets',
     name: 'Rare Earth Magnets',
     category: 'Materials',
     builtInAustralia: 'N',
@@ -1577,6 +1635,7 @@ export const PRODUCTS: Product[] = [
   // ========== SHIPBUILDING & MARINE ==========
   {
     id: 'P0058',
+    slug: 'high-speed-catamarans',
     name: 'High-Speed Catamarans',
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
@@ -1591,6 +1650,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0059',
+    slug: 'submarines',
     name: 'Submarines',
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
@@ -1605,6 +1665,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0060',
+    slug: 'frigates',
     name: 'Frigates (Hunter-class)',
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
@@ -1619,6 +1680,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0061',
+    slug: 'battery-electric-ships',
     name: 'Battery-Electric Ships',
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
@@ -1633,6 +1695,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0076',
+    slug: 'aluminium-ferries',
     name: 'Aluminium Ferries',
     category: 'Shipbuilding & Marine',
     builtInAustralia: 'Y',
@@ -1648,6 +1711,7 @@ export const PRODUCTS: Product[] = [
   // ========== CHEMICALS ==========
   {
     id: 'P0062',
+    slug: 'mining-explosives',
     name: 'Mining Explosives',
     category: 'Chemicals',
     builtInAustralia: 'Y',
@@ -1662,6 +1726,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0063',
+    slug: 'fertilizers',
     name: 'Fertilizers',
     category: 'Chemicals',
     builtInAustralia: 'Y',
@@ -1676,6 +1741,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0064',
+    slug: 'high-purity-alumina',
     name: 'High-Purity Alumina',
     category: 'Chemicals',
     builtInAustralia: 'Y',
@@ -1690,6 +1756,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0065',
+    slug: 'chlor-alkali-chemicals',
     name: 'Chlor-Alkali Chemicals',
     category: 'Chemicals',
     builtInAustralia: 'Y',
@@ -1704,6 +1771,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0077',
+    slug: 'basic-organic-chemicals',
     name: 'Basic Organic Chemicals',
     category: 'Chemicals',
     builtInAustralia: 'N',
@@ -1718,6 +1786,7 @@ export const PRODUCTS: Product[] = [
   // ========== AEROSPACE & AVIATION ==========
   {
     id: 'P0066',
+    slug: 'light-aircraft',
     name: 'Light Aircraft',
     category: 'Aerospace & Aviation',
     builtInAustralia: 'Y',
@@ -1732,6 +1801,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0067',
+    slug: '787-aircraft-components',
     name: '787 Aircraft Components',
     category: 'Aerospace & Aviation',
     builtInAustralia: 'Y',
@@ -1746,6 +1816,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0078',
+    slug: 'aerospace-composites',
     name: 'Aerospace Composites',
     category: 'Aerospace & Aviation',
     builtInAustralia: 'Y',
@@ -1759,6 +1830,7 @@ export const PRODUCTS: Product[] = [
   // ========== MEDICAL & BIOTECH (expanded) ==========
   {
     id: 'P0068',
+    slug: 'blood-plasma-products',
     name: 'Blood Plasma Products',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1773,6 +1845,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0069',
+    slug: 'antivenoms',
     name: 'Antivenoms',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1787,6 +1860,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0070',
+    slug: 'hospital-sterilization-equipment',
     name: 'Hospital Sterilization Equipment',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1801,6 +1875,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0073',
+    slug: 'pharmaceutical-opiates',
     name: 'Pharmaceutical Opiates',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1815,6 +1890,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0075',
+    slug: 'bionic-eye',
     name: 'Bionic Eye (Retinal Implants)',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1830,6 +1906,7 @@ export const PRODUCTS: Product[] = [
   // ========== AGRICULTURE ==========
   {
     id: 'P0071',
+    slug: 'farm-machinery',
     name: 'Farm Machinery (Tillage)',
     category: 'Agriculture',
     builtInAustralia: 'Y',
@@ -1844,6 +1921,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0072',
+    slug: 'farm-implements',
     name: 'Farm Implements',
     category: 'Agriculture',
     builtInAustralia: 'Y',
@@ -1858,6 +1936,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0079',
+    slug: 'tractors',
     name: 'Tractors',
     category: 'Agriculture',
     builtInAustralia: 'N',
@@ -1871,6 +1950,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0080',
+    slug: 'harvesters',
     name: 'Harvesters',
     category: 'Agriculture',
     builtInAustralia: 'N',
@@ -1885,6 +1965,7 @@ export const PRODUCTS: Product[] = [
   // ========== TEXTILES & APPAREL ==========
   {
     id: 'P0074',
+    slug: 'merino-wool-products',
     name: 'Merino Wool Products',
     category: 'Textiles & Apparel',
     builtInAustralia: 'Y',
@@ -1899,6 +1980,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0081',
+    slug: 'safety-workwear',
     name: 'Safety/Technical Workwear',
     category: 'Textiles & Apparel',
     builtInAustralia: 'Y',
@@ -1911,6 +1993,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0082',
+    slug: 'fast-fashion-clothing',
     name: 'Fast Fashion Clothing',
     category: 'Textiles & Apparel',
     builtInAustralia: 'N',
@@ -1925,6 +2008,7 @@ export const PRODUCTS: Product[] = [
   // ========== UPDATES TO EXISTING ==========
   {
     id: 'P0083',
+    slug: 'q-fever-vaccine',
     name: 'Q Fever Vaccine',
     category: 'Medical & Biotech',
     builtInAustralia: 'Y',
@@ -1939,6 +2023,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P0084',
+    slug: 'electric-haul-trucks',
     name: 'Electric Haul Trucks',
     category: 'Machinery & Robotics',
     builtInAustralia: 'N',
@@ -1990,6 +2075,10 @@ export function searchProducts(query: string): Product[] {
 
 export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find(p => p.id === id);
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find(p => p.slug === slug);
 }
 
 export function getProductsByCategory(category: string): Product[] {

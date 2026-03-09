@@ -110,24 +110,32 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 
             {/* Stats */}
             <div className="flex items-center gap-2">
-              {stats.yes > 0 && (
-                <span className="px-3 py-1.5 bg-[#7CB69D] text-white text-sm font-medium">
-                  {stats.yes} BUILT
-                </span>
-              )}
-              {stats.no > 0 && (
+              {product.builtInAustralia === 'N' ? (
                 <span className="px-3 py-1.5 bg-[#D67B7B] text-white text-sm font-medium">
-                  {stats.no} NOT BUILT
+                  NOT BUILT HERE
                 </span>
+              ) : (
+                <>
+                  {stats.yes > 0 && (
+                    <span className="px-3 py-1.5 bg-[#7CB69D] text-white text-sm font-medium">
+                      {stats.yes} BUILT
+                    </span>
+                  )}
+                  {stats.no > 0 && (
+                    <span className="px-3 py-1.5 bg-[#D67B7B] text-white text-sm font-medium">
+                      {stats.no} NOT BUILT
+                    </span>
+                  )}
+                  {stats.mixed > 0 && (
+                    <span className="px-3 py-1.5 bg-[#D4A84B] text-white text-sm font-medium">
+                      {stats.mixed} MIXED
+                    </span>
+                  )}
+                  <span className="text-sm text-[#8B8075] ml-2">
+                    {stats.total} TOTAL
+                  </span>
+                </>
               )}
-              {stats.mixed > 0 && (
-                <span className="px-3 py-1.5 bg-[#D4A84B] text-white text-sm font-medium">
-                  {stats.mixed} MIXED
-                </span>
-              )}
-              <span className="text-sm text-[#8B8075] ml-2">
-                {stats.total} TOTAL
-              </span>
             </div>
           </div>
         </div>
@@ -244,9 +252,45 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
                 </div>
               </div>
             </div>
+          ) : product.builtInAustralia === 'N' ? (
+            <div className="max-w-[700px] mx-auto py-12 px-4">
+              {/* Not Built Banner */}
+              <div className="bg-[#D67B7B]/10 border border-[#D67B7B]/30 p-6 mb-8">
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">{product.icon || '❌'}</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-[#4A3F35] mb-2">{product.name}</h2>
+                    <span className="inline-block px-3 py-1 bg-[#D67B7B] text-white text-sm font-medium tracking-wider mb-4">
+                      NOT BUILT IN AUSTRALIA
+                    </span>
+                    {product.whyNot && (
+                      <p className="text-[#5C5248] leading-relaxed mt-3">{product.whyNot}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* What It Would Take */}
+              <div className="border border-[#E5E1D8] bg-white p-6">
+                <h3 className="text-sm font-bold text-[#8B8075] tracking-widest uppercase mb-4">
+                  Supply Chain Overview
+                </h3>
+                <p className="text-sm text-[#5C5248] mb-4">
+                  Detailed supply chain data is available for products currently manufactured in Australia.
+                  This product is not currently produced domestically.
+                </p>
+                <div className="flex items-center gap-3 py-3 border-t border-[#E5E1D8]">
+                  <span className="px-3 py-1.5 border border-dashed border-[#D4CFC4] text-xs text-[#8B8075]">RAW MATERIALS</span>
+                  <span className="text-[#B8A99A]">→</span>
+                  <span className="px-3 py-1.5 border border-dashed border-[#D4CFC4] text-xs text-[#8B8075]">COMPONENTS</span>
+                  <span className="text-[#B8A99A]">→</span>
+                  <span className="px-3 py-1.5 border border-dashed border-[#D4CFC4] text-xs text-[#8B8075]">FINISHED PRODUCT</span>
+                </div>
+              </div>
+            </div>
           ) : (
             <div className="text-center py-20">
-              <p className="text-[#8B8075]">No detailed supply chain data available for this product.</p>
+              <p className="text-[#8B8075]">Supply chain data is being compiled for this product.</p>
             </div>
           )}
 

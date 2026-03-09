@@ -1,19 +1,19 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
-import { ProductDetail } from '../../../../components/react/ProductDetail';
-import { getLinksByProductId, getProductById, PRODUCTS } from '../../../../data/australia-build-database';
+import { ProductExplorerCanvas } from '../../../../components/ProductExplorerCanvas';
+import { getLinksByProductId, getProductBySlug, PRODUCTS } from '../../../../data/australia-build-database';
 import { buildProductDescription, createProductSchema, createWebPageSchema } from '../../../../lib/seo';
 
 export function getStaticPaths() {
   return PRODUCTS.map((product) => ({
-    params: { id: product.id },
+    params: { slug: product.slug },
   }));
 }
 
-const { id } = Astro.params;
-const product = getProductById(id);
+const { slug } = Astro.params;
+const product = getProductBySlug(slug);
 const title = product ? `${product.name} - What can Australia Build?` : 'Product Not Found';
-const canonicalUrl = `https://buildaustralia.com/projects/what-can-australia-build/product/${id}`;
+const canonicalUrl = `https://buildaustralia.com/projects/what-can-australia-build/product/${slug}`;
 const productLinks = product ? getLinksByProductId(product.id) : [];
 const description = product
   ? buildProductDescription(product, productLinks)
@@ -33,5 +33,8 @@ const jsonLd = product
   ogType="article"
   jsonLd={jsonLd}
 >
-  <ProductDetail productId={id} client:load />
+  <div class="min-h-screen bg-[#FAF8F3]">
+    <h1 class="sr-only">{product ? product.name : 'Product Not Found'} - What can Australia Build?</h1>
+    <ProductExplorerCanvas initialProductSlug={slug} client:only="react" />
+  </div>
 </Layout>
