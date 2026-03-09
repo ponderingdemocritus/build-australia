@@ -51,7 +51,7 @@ export function GetInvolvedForm() {
       onSubmit={handleSubmit}
       className="bg-mist p-10 rounded-[6px] border border-bark relative z-10"
     >
-      <div className="text-paragraphs text-bark">Get involved</div>
+      <div className="text-paragraphs text-bark">Get Involved</div>
       <div className="pt-5">
         <input
           type="text"

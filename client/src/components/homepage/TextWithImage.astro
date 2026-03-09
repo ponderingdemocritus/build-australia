@@ -1,4 +1,6 @@
 ---
+import { cdnUrl } from '@/lib/cdn';
+
 interface Props {
   text: string | string[];
   image?: string;
@@ -35,7 +37,7 @@ const positionClasses: Record<string, string> = {
   {
     image && (
       <img
-        src={image}
+        src={cdnUrl(image!)}
         alt=""
         class="absolute inset-0 w-full h-full object-cover"
       />

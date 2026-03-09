@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS_BY_GROUP, PROJECT_GROUPS } from '../../data/projects-registry';
 import { createWebPageSchema } from '../../lib/seo';
+import { cdnUrl } from '@/lib/cdn';
 
 const pageTitle = 'Projects & Tools - Build Australia';
 const pageDescription =
@@ -20,7 +21,7 @@ const canonicalUrl = 'https://buildaustralia.com/projects';
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img
-          src="/industrial-manufacturing-facility.jpg"
+          src={cdnUrl('/industrial-manufacturing-facility.jpg')}
           alt="Modern Australian industrial facility"
           class="w-full h-full object-cover"
         />

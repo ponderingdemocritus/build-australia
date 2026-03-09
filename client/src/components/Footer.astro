@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import { cdnUrl } from '@/lib/cdn';
 ---
 
 <footer class="bg-sand relative">
@@ -14,7 +15,7 @@ import Button from "./Button.astro";
           class="mt-auto text-paragraphs flex flex-col gap-10 px-2.5 lg:px-5 border-b-[0.5px] border-b-[#463C2E4D] lg:border-b-0 pb-10 lg:pb-0"
         >
           <img
-            src="/Logo-with-bg.svg"
+            src={cdnUrl('/Logo-with-bg.svg')}
             class="object-contain w-[73px] h-auto"
             alt="Build Australia"
           />
@@ -65,7 +66,7 @@ import Button from "./Button.astro";
     <!-- Wordmark -->
     <div class="mt-10 px-5 lg:px-10">
       <img
-        src="/footer-wordmark.svg"
+        src={cdnUrl('/footer-wordmark.svg')}
         alt="Build Australia"
         class="w-full h-auto object-contain"
       />

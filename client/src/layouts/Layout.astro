@@ -11,6 +11,7 @@ import {
   toAbsoluteUrl,
   type JsonLdNode,
 } from '../lib/seo';
+import { cdnUrl } from '@/lib/cdn';
 
 interface Props {
   title?: string;
@@ -73,10 +74,11 @@ const schemaList = [
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
       ))
     }
+    <link rel="icon" type="image/svg+xml" href={cdnUrl('/favicon.svg')} />
     <title>{title}</title>
   </head>
-  <body>
-    <div class="min-h-screen flex flex-col overflow-x-hidden">
+  <body class="overflow-x-hidden">
+    <div class="min-h-screen flex flex-col">
       <Header />
       <main class="flex-1">
         <slot />

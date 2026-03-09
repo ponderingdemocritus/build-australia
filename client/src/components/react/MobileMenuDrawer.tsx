@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Drawer } from 'vaul';
+import { cdnUrl } from '@/lib/cdn';
 
 const navLinks = [
   { label: 'About', href: '/about' },
@@ -105,7 +106,7 @@ export function MobileMenuDrawer() {
           <div className="h-full px-5 py-5 flex flex-col">
             <div className="flex items-center justify-between">
               <img
-                src="/Logo-dark-navbar.svg"
+                src={cdnUrl('/Logo-dark-navbar.svg')}
                 alt="Build Australia"
                 className="w-12 h-auto object-contain"
               />

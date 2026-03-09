@@ -46,7 +46,7 @@ beforeAll(() => {
 describe('SEO + GEO build contract', () => {
   test('every key route emits title, description, canonical, OG and Twitter tags', () => {
     const routes = [
-      'home/index.html',
+      'index.html',
       'projects/index.html',
       'projects/what-can-australia-build/index.html',
       'projects/what-can-australia-build/product/P0001/index.html',
@@ -85,8 +85,8 @@ describe('SEO + GEO build contract', () => {
     expect(existsSync(path.join(DIST_DIR, 'sitemap-index.xml'))).toBe(true);
   });
 
-  test('/home has exactly one logical h1', () => {
-    const $ = load(readHtml('home/index.html'));
+  test('/ has exactly one logical h1', () => {
+    const $ = load(readHtml('index.html'));
     expect($('h1').length).toBe(1);
   });
 

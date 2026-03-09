@@ -1,8 +1,9 @@
 ---
 import { MobileMenuDrawer } from "./react/MobileMenuDrawer";
+import { cdnUrl } from '@/lib/cdn';
 
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const isHomePage = pathname === "/home";
+const isHomePage = pathname === "/";
 ---
 
 <header
@@ -15,14 +16,14 @@ const isHomePage = pathname === "/home";
   ]}
 >
   <div class="lg:w-1/3 w-12 relative h-auto">
-    <a href="/home">
+    <a href="/">
       <img
-        src="/Logo-light-navbar.svg"
+        src={cdnUrl('/Logo-light-navbar.svg')}
         class="logo-light absolute inset-0 h-full object-cover transition-opacity duration-300 ml-5 lg:ml-10
              group-[.header-active]:opacity-0"
       />
       <img
-        src="/Logo-dark-navbar.svg"
+        src={cdnUrl('/Logo-dark-navbar.svg')}
         class="logo-dark absolute inset-0 h-full object-cover transition-opacity duration-300 opacity-0 ml-5 lg:ml-10
              group-[.header-active]:opacity-100"
       />
