@@ -1,0 +1,76 @@
+---
+const items = [
+  { label: "Our goal", href: "#goals" },
+  { label: "The team behind the project", href: "#team" },
+  { label: "faqs", href: "#faqs" },
+];
+---
+
+<nav id="sidebar-nav" class="hidden lg:flex sticky top-20 pl-2.5 lg:pl-5 flex-col pt-16 lg:py-20">
+  {items.map((item, i) => (
+    <a
+      href={item.href}
+      data-section={item.href.slice(1)}
+      class:list={[
+        "sidebar-nav-item py-[9px] pl-5 text-accents uppercase font-mono transition-colors duration-300 border-l-[1px]",
+        i === 0 ? "border-clay" : "border-transparent text-bark/40 hidden lg:block",
+      ]}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+<script>
+  const nav = document.getElementById("sidebar-nav");
+  if (nav) {
+    const navItems = nav.querySelectorAll<HTMLAnchorElement>(".sidebar-nav-item");
+    const sectionIds = ["goals", "team", "faqs"];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    function setActive(activeId: string) {
+      navItems.forEach((item) => {
+        const isActive = item.dataset.section === activeId;
+        if (isActive) {
+          item.classList.remove("text-bark/40", "border-transparent", "hidden", "lg:block");
+          item.classList.add("border-clay");
+        } else {
+          item.classList.add("text-bark/40", "border-transparent", "hidden", "lg:block");
+          item.classList.remove("border-clay");
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        console.log(entries);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-80px 0px -50% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = item.dataset.section;
+        const target = document.getElementById(targetId!);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+</script>

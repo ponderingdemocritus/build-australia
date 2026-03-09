@@ -1,0 +1,82 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  sidebarLabel: string;
+  heading: string;
+  faqs: FaqItem[];
+}
+
+const { sidebarLabel, heading, faqs } = Astro.props;
+---
+
+<section
+  id="faqs"
+  class="scroll-mt-20 flex flex-col gap-10 pb-10 lg:pb-20 pt-16 lg:pt-20 relative"
+>
+  <div class="pl-2.5 lg:hidden">
+    <div
+      class="pl-[10px] py-[5px] border-l-clay border-l-[1px] font-mono uppercase text-accents"
+    >
+      {sidebarLabel}
+    </div>
+  </div>
+  <div class="w-full lg:w-1/2">
+    <div class="px-5 text-paragraphs-mobile lg:text-paragraphs">
+      {heading}
+    </div>
+  </div>
+  <div class="relative z-10 px-5 lg:pr-10 flex flex-col gap-2.5 lg:gap-5">
+    {
+      faqs.map((faq, i) => (
+        <div
+          class={`accordion rounded-[6px] border-[0.5px] border-bark bg-sand px-5`}
+          {...(i === 0 ? { open: true } : {})}
+        >
+          <div
+            class="flex justify-between font-mono text-accents uppercase py-5 lg:py-6 gap-6 items-center cursor-pointer [.accordion[open]_&>svg]:rotate-45"
+            onclick="this.parentElement.toggleAttribute('open')"
+          >
+            <div>{faq.question}</div>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0 transition-all duration-300"
+            >
+              <path
+                d="M11.6656 3.74467C11.7817 3.62851 11.8881 3.59068 12.0019 3.59068C12.1154 3.59074 12.2215 3.62813 12.3375 3.74398C12.4536 3.86009 12.4914 3.96661 12.4914 4.08027V11.5104H12.9914L19.9209 11.5097C20.0346 11.5097 20.1411 11.5477 20.2572 11.6637C20.3733 11.7799 20.4112 11.8863 20.4112 12C20.4112 12.1137 20.3733 12.2201 20.2572 12.3363C20.1411 12.4523 20.0346 12.4903 19.9209 12.4903L12.9914 12.4896H12.4914V19.9197C12.4914 20.0334 12.4536 20.1399 12.3375 20.256C12.2215 20.3719 12.1154 20.4093 12.0019 20.4093C11.8881 20.4093 11.7817 20.3715 11.6656 20.2553C11.5495 20.1392 11.5116 20.0327 11.5116 19.919V12.4903H11.0116L4.08212 12.4896C3.96842 12.4896 3.86199 12.4518 3.74583 12.3356C3.62989 12.2196 3.59253 12.1136 3.59253 12C3.59253 11.8864 3.62989 11.7804 3.74583 11.6644C3.86199 11.5482 3.96842 11.5104 4.08212 11.5104L11.0116 11.5097H11.5116V4.08096C11.5116 3.9673 11.5495 3.86077 11.6656 3.74467Z"
+                fill="#463C2E"
+                stroke="#463C2E"
+              />
+            </svg>
+          </div>
+          <div class="text-paragraphs-mobile lg:text-paragraphs grid grid-rows-[0fr] transition-all duration-300 [.accordion[open]_&]:py-5 [.accordion[open]_&]:grid-rows-[1fr]">
+            <div class="overflow-hidden whitespace-pre-line">{faq.answer}</div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    #faqs::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--mist);
+      z-index: 2;
+      transform: translateX(-50%);
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+interface Props {
+  sidebarLabel: string;
+  description: string;
+  members: {
+    name: string;
+    role: string;
+    linkedIn?: string;
+  }[];
+}
+
+const { sidebarLabel, description, members } = Astro.props;
+---
+
+<section
+  id="team"
+  class="scroll-mt-20 flex flex-col gap-10 pt-16 lg:pt-20 border-t-[0.5px] border-t-[#463C2E4D]"
+>
+  <div class="pl-2.5 lg:hidden">
+    <div
+      class="pl-[10px] py-[5px] border-l-clay border-l-[1px] font-mono uppercase text-accents"
+    >
+      {sidebarLabel}
+    </div>
+  </div>
+  <div class="w-full lg:w-1/2">
+    <div class="text-paragraphs-mobile lg:text-paragraphs px-5">
+      {description}
+    </div>
+  </div>
+  <div
+    class="w-full grid grid-cols-1 lg:grid-cols-2 border-b-[0.5px] border-b-[#463C2E4D]"
+  >
+    {
+      members.map((member) => (
+        <div class="flex flex-col gap-[50px] border-t-[0.5px] border-t-[#463C2E4D] py-10 px-5">
+          <div class="flex flex-col gap-1">
+            <div class="text-paragraphs-mobile lg:text-paragraphs">
+              {member.name}
+            </div>
+            <p class="font-mono text-accents uppercase">{member.role}</p>
+          </div>
+          {member.linkedIn && <a href={member.linkedIn} target="_blank" rel="noopener noreferrer">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 25 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="24.4142" height="24.4142" rx="2.4" fill="#427CE5" />
+              <path
+                d="M8.25726 9.51452C8.94731 9.51452 9.5067 8.95512 9.5067 8.26507C9.5067 7.57502 8.94731 7.01562 8.25726 7.01562C7.56721 7.01562 7.00781 7.57502 7.00781 8.26507C7.00781 8.95512 7.56721 9.51452 8.25726 9.51452Z"
+                fill="white"
+              />
+              <path
+                d="M10.687 10.4643V17.3962H12.8393V13.9682C12.8393 13.0637 13.0095 12.1877 14.131 12.1877C15.2371 12.1877 15.2508 13.2219 15.2508 14.0253V17.3968H17.4042V13.5953C17.4042 11.728 17.0022 10.293 14.8197 10.293C13.7718 10.293 13.0694 10.868 12.7822 11.4122H12.7531V10.4643H10.687ZM7.17969 10.4643H9.33538V17.3962H7.17969V10.4643Z"
+                fill="white"
+              />
+            </svg>
+          </a>}
+        </div>
+      ))
+    }
+  </div>
+</section>

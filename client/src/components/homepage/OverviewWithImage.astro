@@ -40,14 +40,14 @@ const isSingle = images.length === 1;
       {
         isSingle ? (
           <img
-            src={images[0]}
+            src={cdnUrl(images[0])}
             alt=""
             class="w-full lg:max-w-[80%] h-fit object-cover mix-blend-darken "
           />
         ) : (
           images.map((src) => (
             <img
-              src={src}
+              src={cdnUrl(src)}
               alt=""
               class="w-1/2 lg:max-w-[45%] h-fit object-cover mix-blend-darken"
             />
