@@ -32,6 +32,37 @@ Build Australia provides data-driven insights on the metrics that matter most fo
 
 ## Development
 
+### Environment Setup
+
+The project uses environment variables for configuration. Copy the example files to get started:
+
+```bash
+# For local development (serves images from /public directly)
+cp client/.env.local.example client/.env.local
+
+# For production deployment (uses Cloudflare R2 CDN)
+# Edit client/.env with your CDN configuration
+```
+
+### Image Setup
+
+Images are served through a hybrid approach:
+
+- **Local Development**: Images served from `client/public/` folder directly
+- **Production**: Images served via `/api/images/` Cloudflare Pages Function reading from R2 bucket
+
+All components should use the `cdnUrl()` helper from `@/lib/cdn` for image paths:
+
+```typescript
+import { cdnUrl } from '@/lib/cdn';
+<img src={cdnUrl('pattern-bg.png')} />
+```
+
+The `cdnUrl()` function automatically handles:
+- Empty `PUBLIC_CDN_URL` → local paths (dev)
+- `PUBLIC_CDN_URL=/api/images` → API route (prod with R2)
+- `PUBLIC_CDN_URL=https://cdn.example.com` → external CDN
+
 ### Client Setup
 
 ```bash
