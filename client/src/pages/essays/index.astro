@@ -82,7 +82,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
             >
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between items-center">
               <div class="flex gap-4 items-center">
                 {
                   featured.authorImage ? (
@@ -105,6 +105,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
                 </div>
               </div>
               <Button
+                class="px-2.5! py-2.5! h-fit text-accents"
                 text="Read Essay"
                 bgColor="bg-coast"
                 textColor="text-mist"
@@ -118,7 +119,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
       <section class="grid-lines relative">
         <!-- Filter Bar -->
         <div
-          class="flex gap-10 overflow-x-scroll lg:gap-8 px-5 lg:px-10"
+          class="flex gap-10 overflow-x-scroll lg:gap-8 px-5 lg:px-10 no-scrollbar"
           id="essay-filters"
         >
           {
@@ -151,7 +152,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
               return (
                 <div class="px-5 essay-card" data-tag={essay.tag}>
                   <a href={`/essays/${essay.slug}`} class="block h-full">
-                    <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full hover:opacity-90 transition-opacity">
+                    <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full">
                       <img
                         src={cdnUrl(essay.image)}
                         alt=""
@@ -170,7 +171,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
                           class="w-full"
                           style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
                         />
-                        <div class="flex justify-between">
+                        <div class="flex justify-between items-center">
                           <div class="flex gap-4 items-center">
                             {essay.authorImage ? (
                               <img
@@ -191,6 +192,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
                             </div>
                           </div>
                           <Button
+                            class="px-2.5! py-2.5! h-fit text-accents"
                             text="Read Essay"
                             bgColor="bg-coast"
                             textColor="text-mist"

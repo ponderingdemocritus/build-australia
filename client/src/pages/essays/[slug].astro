@@ -51,7 +51,7 @@ const tocHeadings = headings.filter(
   )}
 >
   <div class="min-h-screen bg-background">
-    <section class="grid-lines grid-lines--no-right-inner relative">
+    <section class="grid-lines grid-lines--no-right-inner relative pt-16 lg:pt-20">
       <!-- sticky sidebar + content -->
       <div class="grid grid-cols-1 lg:grid-cols-[33.33%_1fr]">
         <!-- Left: Sticky Sidebar -->
@@ -128,7 +128,7 @@ const tocHeadings = headings.filter(
                         <a
                           href={`#${h.slug}`}
                           data-slug={h.slug}
-                          class={`font-mono text-accents uppercase toc-link py-2.5 pl-2.5 lg:pl-5 border-l ${i === 0 ? "text-bark border-l-clay" : "text-bark/40 border-l-transparent"} hover:text-bark transition-colors`}
+                          class={`font-mono text-accents uppercase toc-link py-2.5 pl-2.5 lg:pl-5 border-l ${i === 0 ? "active" : ""} hover:text-bark transition-colors [&.active]:text-bark [&.active]:border-l-clay border-l-transparent text-bark/40`}
                         >
                           {h.text}
                         </a>
@@ -209,7 +209,7 @@ const tocHeadings = headings.filter(
                             class="w-full"
                             style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
                           />
-                          <div class="flex justify-between">
+                          <div class="flex justify-between items-center">
                             <div class="flex gap-4 items-center">
                               {r.data.authorImage ? (
                                 <img
@@ -230,6 +230,7 @@ const tocHeadings = headings.filter(
                               </div>
                             </div>
                             <Button
+                              class="py-2.5! px-2.5! h-fit text-accents"
                               text="Read Essay"
                               bgColor="bg-coast"
                               textColor="text-mist"
@@ -291,7 +292,7 @@ const tocHeadings = headings.filter(
   }
   .essay-content h2 {
     font-size: 48px;
-    line-height: 120%;
+    line-height: 90%;
     letter-spacing: -0.04em;
     font-weight: 700;
     margin-top: 40px;
@@ -352,10 +353,7 @@ const tocHeadings = headings.filter(
           if (entry.isIntersecting) {
             links.forEach((link) => {
               const active = link.dataset.slug === entry.target.id;
-              link.classList.toggle("text-bark", active);
-              link.classList.toggle("border-l-clay", active);
-              link.classList.toggle("text-bark/40", !active);
-              link.classList.toggle("border-l-transparent", !active);
+              link.classList.toggle("active", active);
             });
           }
         });
