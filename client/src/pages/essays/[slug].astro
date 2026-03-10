@@ -1,0 +1,375 @@
+---
+import { getCollection, render } from "astro:content";
+import { cdnUrl } from "@/lib/cdn";
+import Layout from "../../layouts/Layout.astro";
+import { createArticleSchema } from "../../lib/seo";
+import Button from "@/components/Button.astro";
+import Contact from "@/components/homepage/Contact.astro";
+
+export async function getStaticPaths() {
+  const essays = await getCollection("essays");
+  type Essay = (typeof essays)[number];
+  return essays.map((essay: Essay) => ({
+    params: { slug: essay.id },
+    props: { essay },
+  }));
+}
+
+const { essay } = Astro.props;
+const { Content, headings } = await render(essay);
+const { title, description, author, authorImage, date, image } = essay.data;
+
+const allEssays = await getCollection("essays");
+const relatedSlugs = essay.data.related || [];
+const related =
+  relatedSlugs.length > 0
+    ? allEssays.filter((e) => relatedSlugs.includes(e.id))
+    : allEssays.filter((e) => e.id !== essay.id).slice(0, 3);
+
+const canonicalUrl = `https://buildaustralia.com/essays/${essay.id}`;
+const formattedDate = new Date(date).toLocaleDateString("en-AU", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const tocHeadings = headings.filter(
+  (heading: { depth: number; slug: string; text: string }) => heading.depth === 2,
+);
+---
+
+<Layout
+  title={`${title} - Build Australia`}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  jsonLd={createArticleSchema(
+    `${title} - Build Australia`,
+    description,
+    canonicalUrl,
+    date,
+  )}
+>
+  <div class="min-h-screen bg-background">
+    <section class="grid-lines grid-lines--no-right-inner relative pt-16 lg:pt-20">
+      <!-- sticky sidebar + content -->
+      <div class="grid grid-cols-1 lg:grid-cols-[33.33%_1fr]">
+        <!-- Left: Sticky Sidebar -->
+        <div class="">
+          <div class="lg:sticky lg:top-10 pb-10">
+            <div class="px-5 lg:pl-10 lg:pr-5">
+              <div class="pb-10">
+                <a
+                  href="/essays"
+                  class="font-mono text-accents uppercase text-bark inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
+                >
+                  <svg
+                    width="12"
+                    height="10"
+                    viewBox="0 0 12 10"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5.705 9.295L1.915 5.5L12 5.5L12 4.5L1.915 4.5L5.705 0.705L5 0L0 5L5 10L5.705 9.295Z"
+                      fill="#463C2E"></path>
+                  </svg>
+                  Back to Essays
+                </a>
+              </div>
+              <div>
+                <div
+                  class="text-paragraphs-mobile lg:text-paragraphs text-bark"
+                >
+                  {title}
+                </div>
+                <div
+                  class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 lg:mt-2.5"
+                >
+                  {description}
+                </div>
+              </div>
+
+              <!-- Author -->
+              <div class="flex gap-4 items-center pt-5">
+                {
+                  authorImage ? (
+                    <img
+                      src={cdnUrl(authorImage)}
+                      alt={author}
+                      class="h-12 w-12 rounded-[2px] object-cover"
+                    />
+                  ) : (
+                    <div class="bg-khaki h-12 w-12 rounded-[2px]" />
+                  )
+                }
+                <div>
+                  <div class="text-accents font-mono text-bark uppercase">
+                    {author}
+                  </div>
+                  <div class="text-accents font-mono text-bark/40 uppercase">
+                    {formattedDate}
+                  </div>
+                </div>
+              </div>
+              <div
+                class="w-full mt-5"
+                style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+              >
+              </div>
+            </div>
+            <!-- TOC -->
+            <div class="px-2.5 lg:pl-5">
+              {
+                tocHeadings.length > 0 && (
+                  <nav class="flex flex-col mt-5" id="essay-toc">
+                    {tocHeadings.map(
+                      (h: { slug: string; text: string }, i: number) => (
+                        <a
+                          href={`#${h.slug}`}
+                          data-slug={h.slug}
+                          class={`font-mono text-accents uppercase toc-link py-2.5 pl-2.5 lg:pl-5 border-l ${i === 0 ? "active" : ""} hover:text-bark transition-colors [&.active]:text-bark [&.active]:border-l-clay border-l-transparent text-bark/40`}
+                        >
+                          {h.text}
+                        </a>
+                      ),
+                    )}
+                  </nav>
+                )
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image + Content -->
+        <div class="px-2.5 lg:px-5">
+          <!-- Hero Image -->
+          <div class="overflow-hidden mb-10">
+            <img
+              src={cdnUrl(image)}
+              alt={title + ` Image`}
+              class="w-full h-[300px] lg:h-[450px] object-cover"
+            />
+          </div>
+
+          <!-- Essay Content -->
+          <div class="pb-16 lg:pb-20 lg:pr-5 lg:pl-0 pl-2.5 pr-2.5">
+            <div class="essay-content text-bark">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Essays -->
+    {
+      related.length > 0 && (
+        <section class="grid-lines relative">
+          <div class="pb-16 lg:pb-20 pt-16 lg:pt-20 border-t-[0.5px] border-t-[#463C2E4D]">
+            <h2 class="text-h3-mobile lg:text-h3 font-bold text-bark text-center mb-10">
+              Related Essays
+            </h2>
+            <div class="grid grid-cols-1 gap-y-5 lg:gap-y-0 lg:grid-cols-[33.33%_33.33%_33.33%]">
+              {related.map((r: (typeof related)[number], i: number) => {
+                const col = i % 3;
+                const padClass =
+                  col === 0
+                    ? "px-5 lg:pl-10 lg:pr-5"
+                    : col === 1
+                      ? "px-5"
+                      : "px-5 lg:pr-10 lg:pl-5";
+                const rDate = new Date(r.data.date).toLocaleDateString(
+                  "en-AU",
+                  {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  },
+                );
+                return (
+                  <div class={`${padClass}`}>
+                    <a href={`/essays/${r.id}`} class="block h-full group">
+                      <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full group-hover:opacity-90 transition-opacity">
+                        <img
+                          src={cdnUrl(r.data.image)}
+                          alt=""
+                          class="w-full h-[200px] object-cover"
+                        />
+                        <div class="p-5 flex flex-col gap-5">
+                          <div>
+                            <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                              {r.data.title}
+                            </div>
+                            <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 lg:mt-2.5">
+                              {r.data.description}
+                            </div>
+                          </div>
+                          <div
+                            class="w-full"
+                            style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                          />
+                          <div class="flex justify-between items-center">
+                            <div class="flex gap-4 items-center">
+                              {r.data.authorImage ? (
+                                <img
+                                  src={cdnUrl(r.data.authorImage)}
+                                  alt={r.data.author}
+                                  class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
+                                />
+                              ) : (
+                                <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
+                              )}
+                              <div>
+                                <div class="text-accents font-mono text-bark">
+                                  {r.data.author}
+                                </div>
+                                <div class="text-accents font-mono text-bark/40">
+                                  {rDate}
+                                </div>
+                              </div>
+                            </div>
+                            <Button
+                              class="py-2.5! px-2.5! h-fit text-accents"
+                              text="Read Essay"
+                              bgColor="bg-coast"
+                              textColor="text-mist"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <Contact
+      heading={["What are you doing to ", "manifest Hyperaustralia?"]}
+      paragraphs={[
+        "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
+        "High agency, with high expectations that we can build a better Australia.",
+      ]}
+    />
+  </div>
+</Layout>
+
+<style is:global>
+  @media (max-width: 900px) {
+    .grid-lines--no-right-inner::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat !important;
+    }
+  }
+  @media (min-width: 901px) {
+    .grid-lines--no-right-inner::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--inner) 0 / 0.5px 100% no-repeat !important;
+    }
+  }
+  .essay-content p {
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .essay-content p {
+      font-size: 24px;
+    }
+  }
+  .essay-content h2 {
+    font-size: 48px;
+    line-height: 90%;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 32px;
+    padding-top: 40px;
+    border-top: 0.5px solid #463c2e4d;
+  }
+  @media (min-width: 1024px) {
+    .essay-content h2 {
+      font-size: 64px;
+      line-height: 90%;
+    }
+  }
+  .essay-content h3 {
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 1024px) {
+    .essay-content h3 {
+      font-size: 24px;
+    }
+  }
+  .essay-content strong {
+    font-weight: 600;
+  }
+  .essay-content em {
+    font-style: italic;
+  }
+  .essay-content a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .essay-content a:hover {
+    opacity: 0.7;
+  }
+  .essay-content hr {
+    border: none;
+    border-top: 0.5px solid #463c2e33;
+    margin: 3rem 0;
+  }
+</style>
+
+<script>
+  const toc = document.getElementById("essay-toc");
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>(".toc-link")];
+    const headings = links
+      .map((link) => document.getElementById(link.dataset.slug!))
+      .filter(Boolean) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((link) => {
+              const active = link.dataset.slug === entry.target.id;
+              link.classList.toggle("active", active);
+            });
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60% 0px", threshold: 0 },
+    );
+
+    headings.forEach((heading) => observer.observe(heading));
+
+    links.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        document
+          .getElementById(link.dataset.slug!)
+          ?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+</script>

@@ -10,7 +10,7 @@ const isHomePage = pathname === "/";
   id="site-header"
   data-home={isHomePage ? "true" : "false"}
   class:list={[
-    "group z-50 flex w-full py-5 lg:py-7 justify-between transition-all duration-300",
+    "group z-50 flex w-full py-5 lg:py-7 justify-between transition-all duration-300 grid-lines",
     "[&.header-active]:bg-mist ",
     isHomePage ? "fixed top-0" : "sticky top-0 header-active",
   ]}

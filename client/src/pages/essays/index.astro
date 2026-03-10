@@ -1,22 +1,40 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { createWebPageSchema } from '../../lib/seo';
+import { getCollection } from "astro:content";
+import { cdnUrl } from "@/lib/cdn";
+import Layout from "../../layouts/Layout.astro";
+import { createWebPageSchema } from "../../lib/seo";
+import Button from "@/components/Button.astro";
+import Contact from "@/components/homepage/Contact.astro";
 
-// Essays data - add new essays here
-const essays = [
-  {
-    slug: 'we-can-build-more',
-    title: 'We Can Build More Than We Think',
-    description: 'What the database reveals about Australian manufacturing capability—and why we should use it.',
-    date: '2026-01-24',
-    readingTime: '5 min read'
-  }
-];
+// Fetch from the content directory
+const allEssays = await getCollection("essays");
+type Essay = (typeof allEssays)[number];
 
-const pageTitle = 'Essays - Build Australia';
+// sort by date
+const essays = allEssays
+  .sort(
+    (a: Essay, b: Essay) =>
+      new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  )
+  .map((e: Essay) => ({ slug: e.id, ...e.data }));
+
+// Get the featured essay data
+const featured = essays.find((e: Essay) => e.featured) || essays[0];
+const featuredDate = new Date(featured.date).toLocaleDateString("en-AU", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const uniqueTags = essays
+  .map((e: Essay) => e.tag)
+  .filter((tag: string, i: number, arr: string[]) => arr.indexOf(tag) === i);
+const tags = ["All", ...uniqueTags];
+
+const pageTitle = "Essays - Build Australia";
 const pageDescription =
-  'Read Build Australia essays on manufacturing capability, economic strategy, and long-term national productivity.';
-const canonicalUrl = 'https://buildaustralia.com/essays';
+  "Read Build Australia essays on manufacturing capability, economic strategy, and long-term national productivity.";
+const canonicalUrl = "https://buildaustralia.com/essays";
 ---
 
 <Layout
@@ -26,58 +44,203 @@ const canonicalUrl = 'https://buildaustralia.com/essays';
   jsonLd={createWebPageSchema(pageTitle, pageDescription, canonicalUrl)}
 >
   <div class="min-h-screen bg-background">
-    <div class="container mx-auto px-6 py-12">
-      <div class="max-w-3xl mx-auto">
-        <!-- Header -->
-        <header class="mb-12">
-          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-            Essays
-          </h1>
-          <p class="text-xl text-muted-foreground">
-            Forward-looking optimism on industry, innovation, and what it takes to build.
-          </p>
-        </header>
+    <section class="grid-lines relative pt-10 lg:pt-20">
+      <!-- Header -->
+      <a
+        href={`/essays/${featured.slug}`}
+        class="mx-5 lg:mx-10 rounded-[6px] overflow-hidden h-[500px] relative mb-16 lg:mb-20 block group"
+      >
+        <img
+          src={cdnUrl(featured.image)}
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover z-2"
+        />
+        <div
+          class="z-3 relative p-2.5 lg:p-5 lg:pt-10 flex flex-col justify-between h-full"
+        >
+          <div
+            class="pl-5 border-l border-l-clay text-accents font-mono text-mist uppercase"
+          >
+            Featured essay
+          </div>
+          <div
+            class="bg-mist rounded-[6px] p-5 border border-bark flex flex-col gap-5 max-w-[421px]"
+          >
+            <div>
+              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                {featured.title}
+              </div>
+              <div
+                class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5"
+              >
+                {featured.description}
+              </div>
+            </div>
+            <div
+              class="w-full"
+              style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+            >
+            </div>
 
-        <!-- Essays List -->
-        <div class="space-y-8">
-          {essays.map((essay) => (
-            <article class="group">
-              <a href={`/essays/${essay.slug}`} class="block p-6 -mx-6 rounded-lg hover:bg-muted/50 transition-colors">
-                <div class="flex items-center gap-3 text-sm text-muted-foreground mb-2">
-                  <time datetime={essay.date}>
-                    {new Date(essay.date).toLocaleDateString('en-AU', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
-                  </time>
-                  <span>·</span>
-                  <span>{essay.readingTime}</span>
+            <div class="flex justify-between items-center">
+              <div class="flex gap-4 items-center">
+                {
+                  featured.authorImage ? (
+                    <img
+                      src={cdnUrl(featured.authorImage)}
+                      alt={featured.author}
+                      class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
+                    />
+                  ) : (
+                    <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
+                  )
+                }
+                <div>
+                  <div class="text-accents font-mono text-bark uppercase">
+                    {featured.author}
+                  </div>
+                  <div class="text-accents font-mono text-bark/40 uppercase">
+                    {featuredDate}
+                  </div>
                 </div>
-                <h2 class="text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                  {essay.title}
-                </h2>
-                <p class="text-muted-foreground">
-                  {essay.description}
-                </p>
-                <span class="inline-flex items-center gap-1 mt-4 text-sm font-medium text-primary">
-                  Read essay
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </span>
-              </a>
-            </article>
-          ))}
+              </div>
+              <Button
+                class="px-2.5! py-2.5! h-fit text-accents"
+                text="Read Essay"
+                bgColor="bg-coast"
+                textColor="text-mist"
+              />
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Essays -->
+      <section class="grid-lines relative">
+        <!-- Filter Bar -->
+        <div
+          class="flex gap-10 overflow-x-scroll lg:gap-8 px-5 lg:px-10 no-scrollbar"
+          id="essay-filters"
+        >
+          {
+            tags.map((tag) => (
+              <button
+                class={`tag-buttons py-2.5 font-mono text-accents uppercase cursor-pointer text-bark/40 [&.active]:text-bark ${tag === "All" ? "active" : ""}`}
+                data-filter={tag}
+              >
+                {tag}
+              </button>
+            ))
+          }
         </div>
 
-        {essays.length === 0 && (
-          <div class="text-center py-12">
-            <div class="text-6xl mb-4">📝</div>
-            <p class="text-lg text-muted-foreground">
-              Essays coming soon.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+        <!-- Essays Grid -->
+        <div
+          class="grid grid-cols-1 gap-y-5 lg:gap-y-10 lg:grid-cols-[33.33%_33.33%_33.33%] pt-6 pb-10 lg:pt-10 lg:pb-20"
+          id="essay-grid"
+        >
+          {
+            essays.map((essay: Essay) => {
+              const formattedDate = new Date(essay.date).toLocaleDateString(
+                "en-AU",
+                {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                },
+              );
+              return (
+                <div class="px-5 essay-card" data-tag={essay.tag}>
+                  <a href={`/essays/${essay.slug}`} class="block h-full">
+                    <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full">
+                      <img
+                        src={cdnUrl(essay.image)}
+                        alt=""
+                        class="w-full h-[200px] object-cover"
+                      />
+                      <div class="p-5 flex flex-col gap-5">
+                        <div>
+                          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                            {essay.title}
+                          </div>
+                          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5">
+                            {essay.description}
+                          </div>
+                        </div>
+                        <div
+                          class="w-full"
+                          style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                        />
+                        <div class="flex justify-between items-center">
+                          <div class="flex gap-4 items-center">
+                            {essay.authorImage ? (
+                              <img
+                                src={cdnUrl(essay.authorImage)}
+                                alt={essay.author}
+                                class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
+                              />
+                            ) : (
+                              <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
+                            )}
+                            <div>
+                              <div class="text-accents font-mono text-bark uppercase">
+                                {essay.author}
+                              </div>
+                              <div class="text-accents font-mono text-bark/40 uppercase">
+                                {formattedDate}
+                              </div>
+                            </div>
+                          </div>
+                          <Button
+                            class="px-2.5! py-2.5! h-fit text-accents"
+                            text="Read Essay"
+                            bgColor="bg-coast"
+                            textColor="text-mist"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <Contact
+        heading={["What are you doing to ", "manifest Hyperaustralia?"]}
+        paragraphs={[
+          "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
+          "High agency, with high expectations that we can build a better Australia.",
+        ]}
+      />
+    </section>
   </div>
 </Layout>
+
+<script>
+  const pad = [["lg:pl-10", "lg:pr-5"], [], ["lg:pr-10", "lg:pl-5"]];
+  const allPad = pad.flat();
+  const btns = document.querySelectorAll<HTMLButtonElement>(".tag-buttons");
+  const cards = [...document.querySelectorAll<HTMLElement>(".essay-card")];
+
+  function update(tag: string) {
+    btns.forEach((b) => b.classList.toggle("active", b.dataset.filter === tag));
+    let index = 0;
+    cards.forEach((card) => {
+      card.style.display =
+        tag === "All" || card.dataset.tag === tag ? "" : "none";
+      card.classList.remove(...allPad);
+      if (card.style.display !== "none") {
+        pad[index % 3].forEach((p) => card.classList.add(p));
+        index++;
+      }
+    });
+  }
+
+  update("All");
+  btns.forEach((b) =>
+    b.addEventListener("click", () => update(b.dataset.filter!)),
+  );
+</script>
