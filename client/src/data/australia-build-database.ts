@@ -20,6 +20,7 @@ export interface Product {
   lastVerified: string;
   manufacturers: Manufacturer[];
   icon?: string;
+  image?: string;
   searchTerms: string[];
 }
 
@@ -812,6 +813,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'C0003')!
     ],
     icon: '🚀',
+    image: '/rocks.png',
     searchTerms: ['rockets', 'space', 'launch', 'spacecraft', 'satellites']
   },
   {
@@ -858,6 +860,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'C0006')!
     ],
     icon: '🏗️',
+    image: '/rocks.png',
     searchTerms: ['steel', 'metal', 'materials', 'construction', 'manufacturing']
   },
   {
@@ -1213,6 +1216,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'C0029')!
     ],
     icon: '👢',
+    image: '/rocks.png',
     searchTerms: ['boots', 'rm williams', 'shoes', 'leather']
   },
   {

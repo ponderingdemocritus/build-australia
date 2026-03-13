@@ -11,6 +11,7 @@ export interface TaxonomyItem {
   companies: string[];
   articlesLinks: string[];
   icon?: string;
+  image?: string;
   searchTerms: string[];
   lastVerified: string;
 }

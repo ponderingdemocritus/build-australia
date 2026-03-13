@@ -273,6 +273,28 @@ code {
     }
   }
 
+    @media (max-width: 900px) {
+    .grid-lines--no-left-inner::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat !important;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .grid-lines--no-left-inner::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+         calc(100% - var(--inner)) 0 / 0.5px 100% no-repeat !important;
+    }
+  }
+
 }
 
 @utility text-h1 {

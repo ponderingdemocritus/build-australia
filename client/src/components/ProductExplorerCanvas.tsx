@@ -731,7 +731,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
   )
 
   return (
-    <div className="relative w-full h-[calc(100vh-200px)] min-h-[600px] border rounded-lg overflow-hidden bg-gray-50">
+    <div className={`relative w-full ${viewMode === 'graph' ? 'h-[calc(100vh-200px)] min-h-[600px] overflow-hidden bg-gray-50' : 'bg-mist'}`}>
       {/* Main Content */}
       {viewMode === 'browser' && (
         <ProductGridBrowser onProductSelect={handleProductClick} />
