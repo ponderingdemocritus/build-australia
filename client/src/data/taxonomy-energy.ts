@@ -1,92 +1,376 @@
 import type { ProductTaxonomy } from './taxonomy-types';
 
-export const SOLAR_TAXONOMY: ProductTaxonomy = {
-  productId: 'P0003',
-  productName: 'Solar Panels',
+export const ENERGY_TAXONOMY: ProductTaxonomy = {
+  productId: 'P006',
+  productName: 'Energy',
   items: [
-    { id: 'SM_POLY', name: 'Polysilicon', level: 'raw_material', description: 'Ultra-pure silicon for semiconductor applications', builtInAustralia: 'N', australianCapacity: 'Zero production capacity - fully imported', globalContext: 'China dominates with 80%+ global production', dependencies: [], enables: ['SC_WAFER', 'SC_CELL'], companies: [], articlesLinks: [], icon: '⚛️', searchTerms: ['polysilicon', 'silicon', 'semiconductor grade silicon'], lastVerified: '25/09/2025' },
-    { id: 'SM_SILVER', name: 'Silver', level: 'raw_material', description: 'Conductive metal for solar cell contacts', builtInAustralia: 'Y', australianCapacity: 'Significant mining production - 1,400+ tonnes annually', globalContext: 'Australia is 6th largest global producer', dependencies: [], enables: ['SC_CELL'], companies: [], articlesLinks: [], icon: '🥈', searchTerms: ['silver', 'precious metal', 'conductive metal'], lastVerified: '25/09/2025' },
-    { id: 'SM_ALUMINUM', name: 'Aluminum', level: 'raw_material', description: 'Lightweight metal for frames and electrical contacts', builtInAustralia: 'Y', australianCapacity: 'Major producer - 1.6M tonnes annually', globalContext: 'Australia is 6th largest global producer', dependencies: [], enables: ['SC_FRAME'], companies: [], articlesLinks: [], icon: '🔘', searchTerms: ['aluminum', 'aluminium', 'metal', 'lightweight metal'], lastVerified: '25/09/2025' },
-    { id: 'SM_GLASS', name: 'Glass Sand (Silica)', level: 'raw_material', description: 'High-purity silica for solar panel glass', builtInAustralia: 'Y', australianCapacity: 'Abundant reserves and production', globalContext: 'Australia has high-quality silica deposits', dependencies: [], enables: ['SC_GLASS'], companies: [], articlesLinks: [], icon: '🏖️', searchTerms: ['silica', 'glass sand', 'quartz', 'silicon dioxide'], lastVerified: '25/09/2025' },
-    { id: 'SC_WAFER', name: 'Solar Wafers', level: 'component', description: 'Thin silicon discs that form the base of solar cells', builtInAustralia: 'N', australianCapacity: 'No commercial wafer production', globalContext: 'China dominates with 95%+ global production', dependencies: ['SM_POLY'], enables: ['SC_CELL'], companies: [], articlesLinks: [], icon: '💿', searchTerms: ['solar wafer', 'silicon wafer', 'wafer'], lastVerified: '25/09/2025' },
-    { id: 'SC_CELL', name: 'Solar Cells', level: 'component', description: 'Photovoltaic cells that convert sunlight to electricity', builtInAustralia: 'N', australianCapacity: 'No commercial cell production', globalContext: 'China dominates with 85%+ global production', dependencies: ['SC_WAFER', 'SM_SILVER', 'SM_ALUMINUM'], enables: ['FP_PANEL'], companies: [], articlesLinks: [], icon: '🔋', searchTerms: ['solar cell', 'photovoltaic cell', 'pv cell'], lastVerified: '25/09/2025' },
-    { id: 'SC_GLASS', name: 'Solar Glass', level: 'component', description: 'Tempered low-iron glass for solar panel protection', builtInAustralia: 'N', australianCapacity: 'No specialized solar glass production', globalContext: 'China produces 60%+ of global solar glass', dependencies: ['SM_GLASS'], enables: ['FP_PANEL'], companies: [], articlesLinks: [], icon: '🪟', searchTerms: ['solar glass', 'tempered glass', 'low-iron glass'], lastVerified: '25/09/2025' },
-    { id: 'SC_FRAME', name: 'Aluminum Frame', level: 'component', description: 'Structural frame for solar panel mounting', builtInAustralia: 'Y', australianCapacity: 'Domestic aluminum extrusion capability', globalContext: 'Relatively simple component with global supply', dependencies: ['SM_ALUMINUM'], enables: ['FP_PANEL'], companies: [], articlesLinks: [], icon: '🖼️', searchTerms: ['aluminum frame', 'solar frame', 'panel frame'], lastVerified: '25/09/2025' },
-    { id: 'FP_PANEL', name: 'Solar Panel/Module', level: 'finished_product', description: 'Complete solar panel ready for installation', builtInAustralia: 'Y', australianCapacity: 'Tindo Solar produces 180MW annually (expanding)', globalContext: 'China dominates with 70%+ global production', dependencies: ['SC_CELL', 'SC_GLASS', 'SC_FRAME'], enables: ['FP_SYSTEM'], companies: ['C0011'], articlesLinks: ['L0007', 'L0008'], icon: '☀️', searchTerms: ['solar panel', 'solar module', 'pv panel'], lastVerified: '25/09/2025' },
-    { id: 'FP_SYSTEM', name: 'Complete Solar System', level: 'finished_product', description: 'Full solar installation including panels, inverters, and mounting', builtInAustralia: 'MIXED', australianCapacity: 'System integration and installation widely available', globalContext: 'Local assembly common globally', dependencies: ['FP_PANEL'], enables: [], companies: [], articlesLinks: [], icon: '🏠', searchTerms: ['solar system', 'solar installation', 'rooftop solar'], lastVerified: '25/09/2025' }
+    // Raw Materials - Energy Sources
+    {
+      id: 'E_COAL',
+      name: 'Thermal Coal',
+      level: 'raw_material',
+      description: 'Black and brown coal for power generation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Major exporter, domestic power generation declining',
+      globalContext: 'Transitioning away from coal globally',
+      dependencies: [],
+      enables: ['E_COAL_POWER'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚫',
+      searchTerms: ['coal', 'thermal coal', 'black coal', 'brown coal'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_GAS',
+      name: 'Natural Gas',
+      level: 'raw_material',
+      description: 'Methane for power generation and heating',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Major LNG exporter, domestic supply available',
+      globalContext: 'Transition fuel role debated',
+      dependencies: [],
+      enables: ['E_GAS_POWER'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔥',
+      searchTerms: ['gas', 'natural gas', 'methane', 'LNG'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_URANIUM',
+      name: 'Uranium',
+      level: 'raw_material',
+      description: 'Nuclear fuel - Australia mines but no nuclear power',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Olympic Dam and other mines supply global market',
+      globalContext: 'Australia ~10% of global uranium production',
+      dependencies: [],
+      enables: ['E_EXPORT'],
+      companies: [],
+      articlesLinks: [],
+      icon: '☢️',
+      searchTerms: ['uranium', 'nuclear fuel', 'yellowcake'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_SUN',
+      name: 'Solar Irradiance',
+      level: 'raw_material',
+      description: 'Abundant sunlight across Australia',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Worlds best solar resources',
+      globalContext: 'Highest average solar irradiance globally',
+      dependencies: [],
+      enables: ['E_SOLAR_FARM', 'E_ROOFTOP'],
+      companies: [],
+      articlesLinks: [],
+      icon: '☀️',
+      searchTerms: ['sunlight', 'solar resource', 'irradiance'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_WIND',
+      name: 'Wind Resource',
+      level: 'raw_material',
+      description: 'Wind energy potential across coasts and plains',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Excellent onshore and offshore potential',
+      globalContext: 'Strong and consistent wind resources',
+      dependencies: [],
+      enables: ['E_WIND_FARM'],
+      companies: [],
+      articlesLinks: [],
+      icon: '💨',
+      searchTerms: ['wind', 'wind energy', 'wind resource'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_WATER',
+      name: 'Water Flow',
+      level: 'raw_material',
+      description: 'Flowing water for hydroelectric power',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Snowy Mountains and Tasmania major resources',
+      globalContext: 'Limited by geography but well-developed',
+      dependencies: [],
+      enables: ['E_HYDRO'],
+      companies: [],
+      articlesLinks: [],
+      icon: '💧',
+      searchTerms: ['water', 'hydro', 'flow', 'run-of-river'],
+      lastVerified: '12/03/2026'
+    },
+    // Components - Generation
+    {
+      id: 'E_COAL_PLANT',
+      name: 'Coal Power Station',
+      level: 'component',
+      description: 'Thermal power generation from coal',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Eraring, Loy Yang, Bayswater still operating',
+      globalContext: 'Phasing out globally, closures announced',
+      dependencies: ['E_COAL'],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🏭',
+      searchTerms: ['coal power', 'thermal power', 'power station'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_GAS_PLANT',
+      name: 'Gas Power Station',
+      level: 'component',
+      description: 'Gas turbine and combined cycle generation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Peaking and firming capacity nationwide',
+      globalContext: 'Bridge fuel in transition',
+      dependencies: ['E_GAS'],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔥',
+      searchTerms: ['gas power', 'gas turbine', 'CCGT', 'peaker'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_SOLAR_FARM',
+      name: 'Solar Farm',
+      level: 'component',
+      description: 'Utility-scale solar photovoltaic generation',
+      builtInAustralia: 'Y',
+      australianCapacity: '30+ GW installed, growing rapidly',
+      globalContext: 'Australia leading per capita solar',
+      dependencies: ['E_SUN'],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🌅',
+      searchTerms: ['solar farm', 'utility solar', 'PV farm'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_ROOFTOP',
+      name: 'Rooftop Solar',
+      level: 'component',
+      description: 'Distributed solar on homes and businesses',
+      builtInAustralia: 'Y',
+      australianCapacity: '3.5M+ installations, 20GW+ capacity',
+      globalContext: 'Highest rooftop solar penetration globally',
+      dependencies: ['E_SUN'],
+      enables: ['E_GRID', 'E_BEHIND_METER'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🏠',
+      searchTerms: ['rooftop solar', 'distributed solar', 'residential solar'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_WIND_FARM',
+      name: 'Wind Farm',
+      level: 'component',
+      description: 'Utility-scale wind turbine generation',
+      builtInAustralia: 'Y',
+      australianCapacity: '12+ GW installed, major growth planned',
+      globalContext: 'Well-established renewable technology',
+      dependencies: ['E_WIND'],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🌪️',
+      searchTerms: ['wind farm', 'wind turbines', 'wind energy'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_HYDRO',
+      name: 'Hydroelectric Power',
+      level: 'component',
+      description: 'Water-powered turbine generation',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Snowy Hydro 4GW, Tasmania 2.6GW',
+      globalContext: 'Established baseload and storage',
+      dependencies: ['E_WATER'],
+      enables: ['E_GRID', 'E_STORAGE'],
+      companies: ['M009'],
+      articlesLinks: [],
+      icon: '🌊',
+      searchTerms: ['hydro', 'hydroelectric', 'dam', 'turbine'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_BIO',
+      name: 'Bioenergy',
+      level: 'component',
+      description: 'Power from biomass and waste',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Limited but growing sector',
+      globalContext: 'Niche renewable energy source',
+      dependencies: [],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🌱',
+      searchTerms: ['bioenergy', 'biomass', 'waste to energy'],
+      lastVerified: '12/03/2026'
+    },
+    // Components - Storage & Grid
+    {
+      id: 'E_PUMPED',
+      name: 'Pumped Hydro Storage',
+      level: 'component',
+      description: 'Snowy 2.0 and other pumped hydro projects',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Snowy 2.0 2GW/350GWh under construction',
+      globalContext: 'Long-duration storage technology',
+      dependencies: ['E_WATER'],
+      enables: ['E_STORAGE'],
+      companies: ['M009'],
+      articlesLinks: [],
+      icon: '🔋',
+      searchTerms: ['pumped hydro', 'Snowy 2.0', 'energy storage'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_BATTERY_GRID',
+      name: 'Grid-Scale Batteries',
+      level: 'component',
+      description: 'Large lithium battery installations',
+      builtInAustralia: 'MIXED',
+      australianCapacity: '5+ GW installed, rapidly growing',
+      globalContext: 'Fastest growing storage technology',
+      dependencies: [],
+      enables: ['E_STORAGE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔋',
+      searchTerms: ['big battery', 'grid battery', 'utility storage'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_STORAGE',
+      name: 'Energy Storage Systems',
+      level: 'component',
+      description: 'All grid storage including pumped hydro and batteries',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Growing rapidly to support renewables',
+      globalContext: 'Critical for renewable integration',
+      dependencies: ['E_PUMPED', 'E_BATTERY_GRID', 'E_HYDRO'],
+      enables: ['E_GRID'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔋',
+      searchTerms: ['storage', 'energy storage', 'grid storage'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_GRID',
+      name: 'Electricity Grid',
+      level: 'component',
+      description: 'Transmission and distribution network',
+      builtInAustralia: 'Y',
+      australianCapacity: 'NEM and WA grid, 40,000km+ transmission',
+      globalContext: 'Grid modernization critical challenge',
+      dependencies: ['E_SOLAR_FARM', 'E_WIND_FARM', 'E_HYDRO', 'E_COAL_PLANT', 'E_GAS_PLANT', 'E_STORAGE'],
+      enables: ['FP_ENERGY'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚡',
+      searchTerms: ['grid', 'transmission', 'distribution', 'network'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_BEHIND_METER',
+      name: 'Behind-the-Meter Generation',
+      level: 'component',
+      description: 'Self-consumed rooftop solar and storage',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Reduces grid demand significantly',
+      globalContext: 'High Australian uptake',
+      dependencies: ['E_ROOFTOP'],
+      enables: ['FP_ENERGY'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🏡',
+      searchTerms: ['behind meter', 'self consumption', 'rooftop'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'E_RETAIL',
+      name: 'Energy Retail',
+      level: 'component',
+      description: 'Customer electricity supply and billing',
+      builtInAustralia: 'Y',
+      australianCapacity: 'AGL, Origin, EnergyAustralia dominate',
+      globalContext: 'Competitive retail market',
+      dependencies: ['E_GRID'],
+      enables: ['FP_ENERGY'],
+      companies: ['M009', 'M010', 'M011'],
+      articlesLinks: [],
+      icon: '💡',
+      searchTerms: ['retail', 'electricity retail', 'energy supply'],
+      lastVerified: '12/03/2026'
+    },
+    // Finished Product
+    {
+      id: 'FP_ENERGY',
+      name: 'Electricity Supply',
+      level: 'finished_product',
+      description: 'Australian energy system - world-leading rooftop solar penetration, transitioning from coal to renewables with Snowy Hydro, major utilities operating national grid with 35%+ renewable electricity',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Grid-connected generation 250+ TWh annually, 35%+ renewable and rising',
+      globalContext: 'Rapid transition to renewables, coal exit planned by 2030s in most states',
+      dependencies: ['E_GRID', 'E_RETAIL', 'E_BEHIND_METER'],
+      enables: [],
+      companies: ['M009', 'M010', 'M011'],
+      articlesLinks: ['L006'],
+      icon: '⚡',
+      searchTerms: ['electricity', 'power', 'energy', 'renewables', 'grid'],
+      lastVerified: '12/03/2026'
+    }
   ],
   supplyChains: [
-    { id: 'SOLAR_MAIN_CHAIN', name: 'Primary Solar Panel Supply Chain', description: 'Main path from raw materials to finished solar panel', flow: ['SM_POLY', 'SC_WAFER', 'SC_CELL', 'FP_PANEL'] },
-    { id: 'SOLAR_FRAME_CHAIN', name: 'Frame Supply Chain', description: 'Aluminum processing for panel frames', flow: ['SM_ALUMINUM', 'SC_FRAME', 'FP_PANEL'] },
-    { id: 'SOLAR_GLASS_CHAIN', name: 'Glass Supply Chain', description: 'Glass processing for panel protection', flow: ['SM_GLASS', 'SC_GLASS', 'FP_PANEL'] }
-  ]
-};
-
-export const BATTERIES_TAXONOMY: ProductTaxonomy = {
-  productId: 'P0005',
-  productName: 'Lithium Batteries',
-  items: [
-    { id: 'BM_LITHIUM', name: 'Lithium (Spodumene)', level: 'raw_material', description: 'Hard-rock lithium ore mined from pegmatites', builtInAustralia: 'Y', australianCapacity: "World's largest producer - 47% of global production", globalContext: 'Australia leads in hard-rock lithium mining', dependencies: [], enables: ['BC_LITHIUM_CHEM'], companies: [], articlesLinks: ['L0002'], icon: '⛏️', searchTerms: ['lithium', 'spodumene', 'mining'], lastVerified: '03/11/2025' },
-    { id: 'BM_GRAPHITE', name: 'Graphite', level: 'raw_material', description: 'Carbon material for battery anodes', builtInAustralia: 'MIXED', australianCapacity: 'Limited production, mostly imported', globalContext: 'China dominates graphite processing', dependencies: [], enables: ['BC_ANODE'], companies: [], articlesLinks: [], icon: '⬛', searchTerms: ['graphite', 'carbon', 'anode material'], lastVerified: '03/11/2025' },
-    { id: 'BM_NICKEL', name: 'Nickel', level: 'raw_material', description: 'Metal for high-energy battery cathodes', builtInAustralia: 'Y', australianCapacity: 'Significant nickel mining in WA', globalContext: 'Key material for EV batteries', dependencies: [], enables: ['BC_CATHODE'], companies: [], articlesLinks: [], icon: '🔩', searchTerms: ['nickel', 'metal', 'mining'], lastVerified: '03/11/2025' },
-    { id: 'BM_COBALT', name: 'Cobalt', level: 'raw_material', description: 'Metal for battery cathode stability', builtInAustralia: 'Y', australianCapacity: 'By-product of nickel mining', globalContext: 'DRC dominates, but Australia has reserves', dependencies: [], enables: ['BC_CATHODE'], companies: [], articlesLinks: [], icon: '🔷', searchTerms: ['cobalt', 'metal', 'mining'], lastVerified: '03/11/2025' },
-    { id: 'BC_LITHIUM_CHEM', name: 'Lithium Hydroxide/Carbonate', level: 'component', description: 'Processed lithium chemicals for batteries', builtInAustralia: 'MIXED', australianCapacity: 'Growing processing capacity, historically exported concentrate', globalContext: '98% of spodumene exported for processing', dependencies: ['BM_LITHIUM'], enables: ['BC_CATHODE'], companies: [], articlesLinks: ['L0002'], icon: '⚗️', searchTerms: ['lithium hydroxide', 'lithium carbonate', 'processing'], lastVerified: '03/11/2025' },
-    { id: 'BC_CATHODE', name: 'Cathode Active Material', level: 'component', description: 'NMC or LFP cathode powder', builtInAustralia: 'MIXED', australianCapacity: 'First commercial plants under construction (2025-2026)', globalContext: 'China controls 85% of cathode production', dependencies: ['BC_LITHIUM_CHEM', 'BM_NICKEL', 'BM_COBALT'], enables: ['BC_CELL'], companies: [], articlesLinks: ['L0002'], icon: '➕', searchTerms: ['cathode', 'CAM', 'NMC', 'LFP'], lastVerified: '03/11/2025' },
-    { id: 'BC_ANODE', name: 'Anode Material', level: 'component', description: 'Graphite or LTO anode powder', builtInAustralia: 'MIXED', australianCapacity: 'VSPC now producing LTO anode, graphite mostly imported', globalContext: 'China dominates anode production', dependencies: ['BM_GRAPHITE'], enables: ['BC_CELL'], companies: [], articlesLinks: ['L0002'], icon: '➖', searchTerms: ['anode', 'graphite', 'LTO'], lastVerified: '03/11/2025' },
-    { id: 'BC_CELL', name: 'Battery Cell', level: 'component', description: 'Individual lithium-ion cell', builtInAustralia: 'MIXED', australianCapacity: 'Limited cell production, Energy Renaissance collapsed 2025', globalContext: 'China, Japan, Korea dominate cell manufacturing', dependencies: ['BC_CATHODE', 'BC_ANODE'], enables: ['FP_BATTERY'], companies: ['C0007', 'C0008'], articlesLinks: ['L0002'], icon: '🔋', searchTerms: ['battery cell', 'lithium ion', 'cell'], lastVerified: '03/11/2025' },
-    { id: 'FP_BATTERY', name: 'Battery Pack/Module', level: 'finished_product', description: 'Complete battery system with BMS', builtInAustralia: 'Y', australianCapacity: 'Pack assembly and integration available', globalContext: 'Pack assembly less capital intensive than cells', dependencies: ['BC_CELL'], enables: [], companies: ['C0007', 'C0008'], articlesLinks: ['L0002'], icon: '🔋', searchTerms: ['battery pack', 'battery module', 'energy storage'], lastVerified: '03/11/2025' }
-  ],
-  supplyChains: [
-    { id: 'BATTERY_MAIN', name: 'Lithium Battery Supply Chain', description: 'Full chain from mining to battery pack', flow: ['BM_LITHIUM', 'BC_LITHIUM_CHEM', 'BC_CATHODE', 'BC_CELL', 'FP_BATTERY'] },
-    { id: 'BATTERY_ANODE', name: 'Anode Supply Chain', description: 'Graphite processing to anode', flow: ['BM_GRAPHITE', 'BC_ANODE', 'BC_CELL', 'FP_BATTERY'] }
-  ]
-};
-
-export const SUPERCAPACITOR_TAXONOMY: ProductTaxonomy = {
-  productId: 'P0007',
-  productName: 'Supercapacitors',
-  items: [
-    { id: 'SC_CARBON_RAW', name: 'Activated Carbon', level: 'raw_material', description: 'High-surface-area activated carbon for electrode fabrication', builtInAustralia: 'MIXED', australianCapacity: 'Some carbon processing domestic, high-surface-area activated carbon often imported', globalContext: 'Specialty activated carbon sourced from global chemical suppliers', dependencies: [], enables: ['SC_ELECTRODE_CAP'], companies: [], articlesLinks: [], icon: '⬛', searchTerms: ['activated carbon', 'carbon', 'electrode material', 'high surface area carbon'], lastVerified: '25/11/2025' },
-    { id: 'SC_ELECTROLYTE_RAW', name: 'Electrolyte Solution', level: 'raw_material', description: 'Organic electrolyte for ion transport in supercapacitors', builtInAustralia: 'N', australianCapacity: 'Organic electrolytes imported from chemical suppliers', globalContext: 'Specialty chemical produced by global suppliers', dependencies: [], enables: ['SC_CELL_CAP'], companies: [], articlesLinks: [], icon: '🧪', searchTerms: ['electrolyte', 'organic electrolyte', 'ion transport', 'capacitor electrolyte'], lastVerified: '25/11/2025' },
-    { id: 'SC_ALUMINUM_FOIL', name: 'Aluminium Current Collectors', level: 'raw_material', description: 'Aluminium foil used as current collectors in supercapacitor electrodes', builtInAustralia: 'Y', australianCapacity: 'Domestic aluminium foil production', globalContext: 'Aluminium foil widely available globally', dependencies: [], enables: ['SC_ELECTRODE_CAP'], companies: [], articlesLinks: [], icon: '🔘', searchTerms: ['aluminium foil', 'current collector', 'aluminium', 'conductor foil'], lastVerified: '25/11/2025' },
-    { id: 'SC_ELECTRODE_CAP', name: 'Carbon Electrodes', level: 'component', description: 'Thin-film carbon electrodes for supercapacitor cells', builtInAustralia: 'Y', australianCapacity: 'CAP-XX manufactures thin-film carbon electrodes in Sydney', globalContext: 'Specialty component typically produced by supercapacitor manufacturers', dependencies: ['SC_CARBON_RAW', 'SC_ALUMINUM_FOIL'], enables: ['SC_CELL_CAP'], companies: ['C0009'], articlesLinks: [], icon: '⚡', searchTerms: ['carbon electrode', 'thin-film electrode', 'supercapacitor electrode', 'EDLC electrode'], lastVerified: '25/11/2025' },
-    { id: 'SC_CELL_CAP', name: 'Supercapacitor Cell', level: 'component', description: 'Individual thin prismatic supercapacitor cell', builtInAustralia: 'Y', australianCapacity: 'CAP-XX assembles thin prismatic supercapacitor cells', globalContext: 'Niche market with few global manufacturers of thin-form-factor cells', dependencies: ['SC_ELECTRODE_CAP', 'SC_ELECTROLYTE_RAW'], enables: ['SC_MODULE'], companies: ['C0009'], articlesLinks: [], icon: '🔋', searchTerms: ['supercapacitor cell', 'prismatic cell', 'ultracapacitor cell', 'EDLC cell'], lastVerified: '25/11/2025' },
-    { id: 'SC_MODULE', name: 'Supercapacitor Module', level: 'finished_product', description: 'CAP-XX designs and manufactures ultra-thin supercapacitors in Sydney for IoT, wearables, and industrial applications', builtInAustralia: 'Y', australianCapacity: 'Joint venture with Ionic Industries for graphene-enhanced supercapacitors', globalContext: 'Growing market for energy harvesting and peak power delivery in compact devices', dependencies: ['SC_CELL_CAP'], enables: [], companies: ['C0009'], articlesLinks: ['L0012'], icon: '⚡', searchTerms: ['supercapacitor module', 'ultracapacitor', 'energy storage module', 'CAP-XX', 'graphene supercapacitor'], lastVerified: '25/11/2025' }
-  ],
-  supplyChains: [
-    { id: 'SC_MAIN', name: 'Supercapacitor Supply Chain', description: 'Primary supply chain from activated carbon to finished supercapacitor module', flow: ['SC_CARBON_RAW', 'SC_ELECTRODE_CAP', 'SC_CELL_CAP', 'SC_MODULE'] }
-  ]
-};
-
-export const SAPS_TAXONOMY: ProductTaxonomy = {
-  productId: 'P0039',
-  productName: 'Stand-alone Power Systems',
-  items: [
-    { id: 'SP_STEEL_ENCL', name: 'Steel Enclosures', level: 'raw_material', description: 'Fabricated steel housings for outdoor-rated power system cabinets', builtInAustralia: 'Y', australianCapacity: 'Domestic steel fabrication for outdoor-rated enclosures', globalContext: 'Steel enclosure fabrication available globally', dependencies: [], enables: ['SP_CABINET'], companies: [], articlesLinks: [], icon: '🏗️', searchTerms: ['steel enclosure', 'fabricated steel', 'outdoor enclosure', 'power cabinet housing'], lastVerified: '25/11/2025' },
-    { id: 'SP_BATTERY_CELLS', name: 'Battery Cells', level: 'raw_material', description: 'Lithium battery cells for energy storage in stand-alone systems', builtInAustralia: 'N', australianCapacity: 'Lithium battery cells imported from Asian manufacturers', globalContext: 'China, Japan, Korea dominate lithium cell manufacturing', dependencies: [], enables: ['SP_BATTERY_BANK'], companies: [], articlesLinks: [], icon: '🔋', searchTerms: ['battery cell', 'lithium cell', 'energy storage cell', 'imported battery'], lastVerified: '25/11/2025' },
-    { id: 'SP_CABINET', name: 'Power System Cabinet', level: 'component', description: 'Weatherproof cabinet housing power electronics and battery systems', builtInAustralia: 'Y', australianCapacity: 'Magellan Power designs and builds enclosures at Bibra Lake, WA', globalContext: 'Custom enclosures typically built locally for logistics and customisation', dependencies: ['SP_STEEL_ENCL'], enables: ['SP_SYSTEM'], companies: ['C0035'], articlesLinks: [], icon: '📦', searchTerms: ['power cabinet', 'system enclosure', 'weatherproof cabinet', 'SAPS cabinet'], lastVerified: '25/11/2025' },
-    { id: 'SP_BATTERY_BANK', name: 'Battery Storage Bank', level: 'component', description: 'Integrated battery bank with battery management system for off-grid storage', builtInAustralia: 'MIXED', australianCapacity: 'Battery integration and BMS designed locally, cells imported', globalContext: 'Battery pack integration commonly done by system integrators', dependencies: ['SP_BATTERY_CELLS'], enables: ['SP_SYSTEM'], companies: ['C0035'], articlesLinks: [], icon: '🔋', searchTerms: ['battery bank', 'battery storage', 'BMS', 'energy storage bank', 'off-grid battery'], lastVerified: '25/11/2025' },
-    { id: 'SP_INVERTER', name: 'Inverter & Power Electronics', level: 'component', description: 'Power conversion and inverter systems for AC/DC management', builtInAustralia: 'Y', australianCapacity: 'Magellan Power designs and manufactures inverters and power conversion systems in WA', globalContext: 'Few countries manufacture inverters domestically for off-grid applications', dependencies: [], enables: ['SP_SYSTEM'], companies: ['C0035'], articlesLinks: [], icon: '⚡', searchTerms: ['inverter', 'power electronics', 'power conversion', 'AC DC inverter', 'off-grid inverter'], lastVerified: '25/11/2025' },
-    { id: 'SP_CONTROL', name: 'Control & Monitoring System', level: 'component', description: 'SCADA and remote monitoring software for system management', builtInAustralia: 'Y', australianCapacity: 'SCADA and remote monitoring software developed in-house', globalContext: 'Control software typically developed by system manufacturers', dependencies: [], enables: ['SP_SYSTEM'], companies: ['C0035'], articlesLinks: [], icon: '💻', searchTerms: ['SCADA', 'remote monitoring', 'control system', 'power management software'], lastVerified: '25/11/2025' },
-    { id: 'SP_SYSTEM', name: 'Stand-alone Power System (SAPS)', level: 'finished_product', description: 'Magellan Power builds complete off-grid power systems for mining, remote communities, and utilities across Australia', builtInAustralia: 'Y', australianCapacity: 'Critical for remote Australian communities and mine sites not connected to grid', globalContext: 'Stand-alone power systems essential in countries with remote populations and mining operations', dependencies: ['SP_CABINET', 'SP_BATTERY_BANK', 'SP_INVERTER', 'SP_CONTROL'], enables: [], companies: ['C0035'], articlesLinks: [], icon: '🔋', searchTerms: ['stand-alone power system', 'SAPS', 'off-grid power', 'remote power', 'Magellan Power'], lastVerified: '25/11/2025' }
-  ],
-  supplyChains: [
-    { id: 'SP_MAIN', name: 'SAPS Cabinet Supply Chain', description: 'Steel fabrication to power system cabinet to complete system', flow: ['SP_STEEL_ENCL', 'SP_CABINET', 'SP_SYSTEM'] },
-    { id: 'SP_BATTERY', name: 'SAPS Battery Supply Chain', description: 'Battery cell import to integrated battery bank to complete system', flow: ['SP_BATTERY_CELLS', 'SP_BATTERY_BANK', 'SP_SYSTEM'] }
-  ]
-};
-
-export const VANADIUM_TAXONOMY: ProductTaxonomy = {
-  productId: 'P0051',
-  productName: 'Vanadium Electrolyte',
-  items: [
-    { id: 'VE_VANADIUM', name: 'Vanadium Pentoxide (V2O5)', level: 'raw_material', description: 'High-purity vanadium pentoxide refined from vanadium ore', builtInAustralia: 'Y', australianCapacity: 'Australian Vanadium Ltd mines at Gabanintha, WA. Significant Australian reserves.', globalContext: 'China, Russia, and South Africa are major vanadium producers', dependencies: [], enables: ['VE_DISSOLVED'], companies: [], articlesLinks: [], icon: '⛏️', searchTerms: ['vanadium pentoxide', 'V2O5', 'vanadium', 'vanadium mining', 'Gabanintha'], lastVerified: '25/11/2025' },
-    { id: 'VE_ACID', name: 'Sulfuric Acid', level: 'raw_material', description: 'Industrial-grade sulfuric acid used as electrolyte solvent', builtInAustralia: 'Y', australianCapacity: 'Domestic industrial chemical production', globalContext: 'Sulfuric acid is one of the most widely produced industrial chemicals globally', dependencies: [], enables: ['VE_DISSOLVED'], companies: [], articlesLinks: [], icon: '⚗️', searchTerms: ['sulfuric acid', 'H2SO4', 'industrial acid', 'electrolyte solvent'], lastVerified: '25/11/2025' },
-    { id: 'VE_DISSOLVED', name: 'Dissolved Vanadium Electrolyte', level: 'component', description: 'Vanadium ions dissolved in sulfuric acid solution for redox flow batteries', builtInAustralia: 'Y', australianCapacity: 'VSUN Energy (Australian Vanadium subsidiary) produces vanadium electrolyte in Perth', globalContext: 'Few countries have integrated mine-to-electrolyte vanadium processing', dependencies: ['VE_VANADIUM', 'VE_ACID'], enables: ['VE_PRODUCT'], companies: [], articlesLinks: [], icon: '🧪', searchTerms: ['vanadium electrolyte', 'dissolved vanadium', 'VRFB electrolyte', 'redox electrolyte'], lastVerified: '25/11/2025' },
-    { id: 'VE_QC', name: 'Quality Testing & Stabilization', level: 'component', description: 'Electrolyte quality control and stabilization for long-cycle-life performance', builtInAustralia: 'Y', australianCapacity: 'Electrolyte quality control and stabilization for long-cycle-life performance', globalContext: 'Critical step ensuring electrolyte longevity and consistent battery performance', dependencies: ['VE_DISSOLVED'], enables: ['VE_PRODUCT'], companies: [], articlesLinks: [], icon: '🔬', searchTerms: ['quality control', 'electrolyte testing', 'stabilization', 'QC', 'battery testing'], lastVerified: '25/11/2025' },
-    { id: 'VE_PRODUCT', name: 'Vanadium Redox Flow Battery Electrolyte', level: 'finished_product', description: 'Australia is one of few countries with mine-to-electrolyte vanadium supply chain. VSUN Energy targets grid-scale energy storage market.', builtInAustralia: 'Y', australianCapacity: 'Vanadium flow batteries offer 20+ year lifespan with unlimited cycling - ideal for grid storage', globalContext: 'Growing global demand for long-duration energy storage driving vanadium electrolyte market', dependencies: ['VE_QC'], enables: [], companies: [], articlesLinks: [], icon: '🔋', searchTerms: ['vanadium redox flow battery', 'VRFB', 'flow battery electrolyte', 'grid storage', 'VSUN Energy', 'long-duration storage'], lastVerified: '25/11/2025' }
-  ],
-  supplyChains: [
-    { id: 'VE_MAIN', name: 'Vanadium Electrolyte Supply Chain', description: 'Full chain from vanadium mining to finished battery electrolyte', flow: ['VE_VANADIUM', 'VE_DISSOLVED', 'VE_QC', 'VE_PRODUCT'] }
+    {
+      id: 'ENERGY_SOLAR',
+      name: 'Solar Energy Chain',
+      description: 'Sunlight to solar farms and rooftop to grid',
+      flow: ['E_SUN', 'E_SOLAR_FARM', 'E_ROOFTOP', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_WIND',
+      name: 'Wind Energy Chain',
+      description: 'Wind to wind farms to grid',
+      flow: ['E_WIND', 'E_WIND_FARM', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_HYDRO',
+      name: 'Hydroelectric Chain',
+      description: 'Water to hydro power to grid and storage',
+      flow: ['E_WATER', 'E_HYDRO', 'E_PUMPED', 'E_STORAGE', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_COAL',
+      name: 'Coal Power Chain (Phasing Out)',
+      description: 'Coal mining to power stations to grid',
+      flow: ['E_COAL', 'E_COAL_PLANT', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_GAS',
+      name: 'Gas Power Chain',
+      description: 'Gas to peaking plants to grid',
+      flow: ['E_GAS', 'E_GAS_PLANT', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_STORAGE',
+      name: 'Storage Chain',
+      description: 'Grid batteries and pumped hydro for firming',
+      flow: ['E_BATTERY_GRID', 'E_PUMPED', 'E_STORAGE', 'E_GRID', 'FP_ENERGY']
+    },
+    {
+      id: 'ENERGY_ROOFTOP',
+      name: 'Rooftop Solar Chain',
+      description: 'Distributed generation behind-the-meter',
+      flow: ['E_SUN', 'E_ROOFTOP', 'E_BEHIND_METER', 'FP_ENERGY']
+    }
   ]
 };

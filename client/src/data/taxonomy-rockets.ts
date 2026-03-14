@@ -1,0 +1,207 @@
+import type { ProductTaxonomy } from './taxonomy-types';
+
+export const ROCKETS_TAXONOMY: ProductTaxonomy = {
+  productId: 'P003',
+  productName: 'Rockets',
+  items: [
+    // Raw Materials
+    {
+      id: 'R_ALUMINUM',
+      name: 'Aluminum',
+      level: 'raw_material',
+      description: 'Lightweight structural metal',
+      builtInAustralia: 'Y',
+      australianCapacity: '1.6M tonnes annual production',
+      globalContext: 'Australia 6th largest producer',
+      dependencies: [],
+      enables: ['R_AIRFRAME'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔘',
+      searchTerms: ['aluminum', 'aluminium', 'aerospace metal'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_COMPOSITE',
+      name: 'Carbon Fiber Composites',
+      level: 'raw_material',
+      description: 'Advanced materials for fuel and structures',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Some domestic production, partnerships',
+      globalContext: 'Advanced composites increasingly used',
+      dependencies: [],
+      enables: ['R_FUEL'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🧪',
+      searchTerms: ['composite', 'carbon fiber', 'advanced materials'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_PROPELLANT',
+      name: 'Propellant Chemicals',
+      level: 'raw_material',
+      description: 'Hydrogen peroxide and other oxidizers',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Domestic chemical industry supply',
+      globalContext: 'Industrial chemicals available',
+      dependencies: [],
+      enables: ['R_ENGINE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚗️',
+      searchTerms: ['propellant', 'oxidizer', 'chemicals'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_STEEL',
+      name: 'High-Grade Steel',
+      level: 'raw_material',
+      description: 'Engine components and tanks',
+      builtInAustralia: 'Y',
+      australianCapacity: 'BlueScope supplies aerospace grades',
+      globalContext: 'Quality steel available domestically',
+      dependencies: [],
+      enables: ['R_TANKS', 'R_ENGINE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔩',
+      searchTerms: ['steel', 'alloy', 'engine steel'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_TITANIUM',
+      name: 'Titanium',
+      level: 'raw_material',
+      description: 'High-temperature engine components',
+      builtInAustralia: 'MIXED',
+      australianCapacity: 'Minerals mined, limited processing',
+      globalContext: 'Australia has significant reserves',
+      dependencies: [],
+      enables: ['R_ENGINE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔩',
+      searchTerms: ['titanium', 'aerospace alloy'],
+      lastVerified: '12/03/2026'
+    },
+    // Components
+    {
+      id: 'R_AIRFRAME',
+      name: 'Rocket Airframe',
+      level: 'component',
+      description: 'Structural body and tank assembly',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Gilmour Space and Black Sky manufacture',
+      globalContext: 'Most companies build own airframes',
+      dependencies: ['R_ALUMINUM', 'R_COMPOSITE'],
+      enables: ['R_VEHICLE'],
+      companies: ['M004', 'M005'],
+      articlesLinks: [],
+      icon: '🛢️',
+      searchTerms: ['airframe', 'body', 'structure', 'fuselage'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_TANKS',
+      name: 'Propellant Tanks',
+      level: 'component',
+      description: 'Fuel and oxidizer storage vessels',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Manufactured by rocket companies',
+      globalContext: 'Custom tanks for each design',
+      dependencies: ['R_ALUMINUM', 'R_STEEL'],
+      enables: ['R_VEHICLE'],
+      companies: ['M004', 'M005'],
+      articlesLinks: [],
+      icon: '⛽',
+      searchTerms: ['tanks', 'propellant tanks', 'fuel tanks'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_FUEL',
+      name: '3D-Printed Fuel Grains',
+      level: 'component',
+      description: 'Solid fuel manufactured via 3D printing',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Gilmour Space proprietary technology',
+      globalContext: 'Innovative hybrid approach',
+      dependencies: ['R_COMPOSITE'],
+      enables: ['R_ENGINE'],
+      companies: ['M004'],
+      articlesLinks: [],
+      icon: '⚙️',
+      searchTerms: ['fuel grain', 'solid fuel', '3d printed fuel'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_ENGINE',
+      name: 'Hybrid Rocket Engine',
+      level: 'component',
+      description: 'Sirius hybrid engine - solid fuel + liquid oxidizer',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Designed and built in Queensland',
+      globalContext: 'Hybrid offers safety benefits',
+      dependencies: ['R_FUEL', 'R_PROPELLANT', 'R_STEEL', 'R_TITANIUM'],
+      enables: ['R_VEHICLE'],
+      companies: ['M004', 'M005'],
+      articlesLinks: ['L003'],
+      icon: '🔥',
+      searchTerms: ['rocket engine', 'hybrid engine', 'sirius'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'R_AVIONICS',
+      name: 'Avionics & Guidance',
+      level: 'component',
+      description: 'Flight control and navigation systems',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Australian-designed and built',
+      globalContext: 'Sovereign capability critical',
+      dependencies: [],
+      enables: ['R_VEHICLE'],
+      companies: ['M004', 'M005'],
+      articlesLinks: [],
+      icon: '📡',
+      searchTerms: ['avionics', 'guidance', 'flight control'],
+      lastVerified: '12/03/2026'
+    },
+    // Finished Product
+    {
+      id: 'FP_ROCKET',
+      name: 'Orbital Rocket',
+      level: 'finished_product',
+      description: 'Complete launch vehicle - Gilmour Eris and Black Sky vehicles developed in Queensland for orbital missions',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Multiple companies developing orbital-class rockets',
+      globalContext: 'Growing commercial space launch market',
+      dependencies: ['R_AIRFRAME', 'R_TANKS', 'R_ENGINE', 'R_AVIONICS'],
+      enables: [],
+      companies: ['M004', 'M005'],
+      articlesLinks: ['L003'],
+      icon: '🚀',
+      searchTerms: ['rocket', 'launch vehicle', 'orbital', 'space launch'],
+      lastVerified: '12/03/2026'
+    }
+  ],
+  supplyChains: [
+    {
+      id: 'ROCKET_MAIN',
+      name: 'Primary Rocket Assembly',
+      description: 'Structure to complete launch vehicle',
+      flow: ['R_ALUMINUM', 'R_AIRFRAME', 'R_TANKS', 'R_VEHICLE']
+    },
+    {
+      id: 'ROCKET_ENGINE',
+      name: 'Engine Supply Chain',
+      description: 'Fuel and propulsion to complete rocket',
+      flow: ['R_COMPOSITE', 'R_FUEL', 'R_ENGINE', 'R_VEHICLE']
+    },
+    {
+      id: 'ROCKET_STEEL',
+      name: 'Steel Components Chain',
+      description: 'Steel to tanks and engines',
+      flow: ['R_STEEL', 'R_TANKS', 'R_ENGINE', 'R_VEHICLE']
+    }
+  ]
+};
