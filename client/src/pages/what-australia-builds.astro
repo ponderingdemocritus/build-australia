@@ -1,0 +1,41 @@
+---
+import Contact from "@/components/homepage/Contact.astro";
+import ExploreProjects from "@/components/what-australia-builds/explore-projects.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="What Australia Builds - Build Australia">
+  <section
+    class="grid-lines relative lg:h-[476px] pt-[120px] pb-16 lg:pt-0 lg:pb-0"
+    style="--grid-line-color: #F8F6E880"
+  >
+    <img
+      src="/MOBILE-AQUA-FARM.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover z-0"
+    />
+    <div class="flex flex-col lg:flex-row gap-10 lg:gap-0 z-1 relative h-full text-mist">
+      <div class="lg:w-1/3 flex items-center lg:h-full justify-center pl-5 lg:pl-10 pr-5 lg:pr-5">
+        <div class="text-h3-mobile lg:text-h3">What can Australia build?</div>
+      </div>
+
+      <div class="lg:w-1/3 flex items-center lg:h-full justify-center px-5">
+        <div class="text-paragraphs-mobile lg:text-paragraphs">
+          While many believe the days of our manufacturing prowess are in the
+          rear view, this interactive guide helps you explore the connections
+          between our abundant resources, inventiveness, and production
+          capability.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ExploreProjects/>
+  <Contact
+    heading={["Join the", "Movement"]}
+    paragraphs={[
+      "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
+      "High agency, with high expectations that we can build a better Australia.",
+    ]}
+  />
+</Layout>

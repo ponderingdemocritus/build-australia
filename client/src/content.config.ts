@@ -17,4 +17,12 @@ const essays = defineCollection({
   }),
 });
 
-export const collections = { essays };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string(),
+  }),
+});
+
+export const collections = { essays, pages };

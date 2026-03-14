@@ -6,11 +6,12 @@ export interface TaxonomyItem {
   builtInAustralia: 'Y' | 'N' | 'MIXED';
   australianCapacity?: string;
   globalContext?: string;
-  dependencies: string[]; // IDs of items this depends on
-  enables: string[]; // IDs of items this enables
+  dependencies: string[];
+  enables: string[];
   companies: string[];
   articlesLinks: string[];
   icon?: string;
+  image?: string;
   searchTerms: string[];
   lastVerified: string;
 }
@@ -26,5 +27,5 @@ export interface SupplyChain {
   id: string;
   name: string;
   description: string;
-  flow: string[]; // Array of TaxonomyItem IDs in order from raw material to finished product
+  flow: string[];
 }

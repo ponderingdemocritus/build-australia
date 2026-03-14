@@ -1,54 +1,59 @@
 ---
 import { GetInvolvedForm } from "../react/GetInvolvedForm";
-import { cdnUrl } from '@/lib/cdn';
+import { cdnUrl } from "@/lib/cdn";
 
 interface Props {
   heading: string[];
   paragraphs: string[];
+  parentClass?: string;
+  contentClass?: string;
+  gridLinesOn?: "parent" | "child";
 }
 
-const { heading, paragraphs } = Astro.props;
+const { heading, paragraphs, parentClass, contentClass, gridLinesOn = "parent" } = Astro.props;
 ---
 
 <section
-  class="bg-muted/30 grid-lines relative min-h-[600px] flex flex-col lg:flex-row"
+  class={`${parentClass} bg-muted/30 relative min-h-[600px] ${gridLinesOn === "parent" ? "grid-lines" : ""}`}
   style="--grid-line-color: #F8F6E880;"
 >
   <img
-    src={cdnUrl('/contact-bg.jpg')}
+    src={cdnUrl("/contact-bg.jpg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover hidden lg:block"
   />
   <img
-    src={cdnUrl('/contact-bg-mobile.jpg')}
+    src={cdnUrl("/contact-bg-mobile.jpg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover block lg:hidden"
   />
 
-  <div
-    class="lg:w-2/3 pt-10 pb-5 lg:py-10 z-2 relative px-5 lg:pl-10 flex flex-col gap-6 justify-between"
-  >
-    <h2 class="text-mist text-h3-mobile lg:text-h3 font-bold flex flex-col">
-      {heading.map((line) => <span>{line}</span>)}
-    </h2>
+  <div class={`${contentClass} flex flex-col lg:flex-row ${gridLinesOn === "child" ? "grid-lines" : ""}`} style={gridLinesOn === "child" ? "--grid-line-color: #F8F6E880;" : ""}>
     <div
-      class="lg:max-w-[412px] text-mist text-paragraphs-mobile lg:text-paragraphs flex flex-col gap-8"
+      class="lg:w-2/3 pt-10 pb-5 lg:py-10 z-2 relative px-5 lg:pl-10 flex flex-col gap-6 justify-between"
     >
-      {paragraphs.map((text) => <p>{text}</p>)}
+      <h2 class="text-mist text-h3-mobile lg:text-h3 font-bold flex flex-col">
+        {heading.map((line) => <span>{line}</span>)}
+      </h2>
+      <div
+        class="lg:max-w-[412px] text-mist text-paragraphs-mobile lg:text-paragraphs flex flex-col gap-8"
+      >
+        {paragraphs.map((text) => <p>{text}</p>)}
+      </div>
     </div>
-  </div>
 
-  <!-- Form -->
-  <div class="lg:w-1/3 z-2 relative px-2.5 lg:pr-5 lg:pl-0 flex-1">
-    <div
-      class="px-2.5 lg:px-5 relative py-5 lg:py-10 border-t-[0.5px] border-t-mist/50 lg:border-t-0 h-full"
-    >
-      <img
-        src={cdnUrl('/pattern-bg.png')}
-        alt=""
-        class="absolute inset-0 w-full z-1 h-full"
-      />
-      <GetInvolvedForm client:load />
+    <!-- Form -->
+    <div class="lg:w-1/3 z-2 relative px-2.5 lg:pr-5 lg:pl-0 flex-1">
+      <div
+        class="px-2.5 lg:px-5 relative py-5 lg:py-10 border-t-[0.5px] border-t-mist/50 lg:border-t-0 h-full"
+      >
+        <img
+          src={cdnUrl("/pattern-bg.png")}
+          alt=""
+          class="absolute inset-0 w-full z-1 h-full"
+        />
+        <GetInvolvedForm client:load />
+      </div>
     </div>
   </div>
 </section>

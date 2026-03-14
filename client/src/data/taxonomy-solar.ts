@@ -1,0 +1,185 @@
+import type { ProductTaxonomy } from './taxonomy-types';
+
+export const SOLAR_TAXONOMY: ProductTaxonomy = {
+  productId: 'P002',
+  productName: 'Solar Panels',
+  items: [
+    // Raw Materials
+    {
+      id: 'S_POLY',
+      name: 'Polysilicon',
+      level: 'raw_material',
+      description: 'Ultra-pure silicon for solar cells',
+      builtInAustralia: 'N',
+      australianCapacity: 'No production - fully imported',
+      globalContext: 'China dominates with 80%+ global production',
+      dependencies: [],
+      enables: ['S_WAFER'],
+      companies: [],
+      articlesLinks: [],
+      icon: '⚛️',
+      searchTerms: ['polysilicon', 'silicon', 'semiconductor grade'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_SILVER',
+      name: 'Silver',
+      level: 'raw_material',
+      description: 'Conductive metal for cell contacts',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Major mining production - 1,400+ tonnes annually',
+      globalContext: 'Australia 6th largest global producer',
+      dependencies: [],
+      enables: ['S_CELL'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🥈',
+      searchTerms: ['silver', 'precious metal', 'mining'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_ALUMINUM',
+      name: 'Aluminum',
+      level: 'raw_material',
+      description: 'For frames and electrical contacts',
+      builtInAustralia: 'Y',
+      australianCapacity: '1.6M tonnes annual production',
+      globalContext: 'Australia 6th largest producer',
+      dependencies: [],
+      enables: ['S_FRAME', 'S_CELL'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔘',
+      searchTerms: ['aluminum', 'aluminium', 'metal'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_SILICA',
+      name: 'High-Purity Silica',
+      level: 'raw_material',
+      description: 'For solar glass production',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Abundant high-quality silica deposits',
+      globalContext: 'Quality silica available domestically',
+      dependencies: [],
+      enables: ['S_GLASS'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🏖️',
+      searchTerms: ['silica', 'quartz', 'glass sand'],
+      lastVerified: '12/03/2026'
+    },
+    // Components
+    {
+      id: 'S_WAFER',
+      name: 'Solar Wafers',
+      level: 'component',
+      description: 'Thin silicon discs - base of solar cells',
+      builtInAustralia: 'N',
+      australianCapacity: 'No commercial production',
+      globalContext: 'China 95%+ of global production',
+      dependencies: ['S_POLY'],
+      enables: ['S_CELL'],
+      companies: [],
+      articlesLinks: [],
+      icon: '💿',
+      searchTerms: ['wafer', 'silicon wafer', 'solar wafer'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_CELL',
+      name: 'Solar Cells',
+      level: 'component',
+      description: 'Photovoltaic cells converting sunlight to electricity',
+      builtInAustralia: 'N',
+      australianCapacity: 'No commercial cell production',
+      globalContext: 'China 85%+ of global production',
+      dependencies: ['S_WAFER', 'S_SILVER', 'S_ALUMINUM'],
+      enables: ['S_MODULE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🔋',
+      searchTerms: ['solar cell', 'pv cell', 'photovoltaic'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_GLASS',
+      name: 'Solar Glass',
+      level: 'component',
+      description: 'Tempered low-iron protective glass',
+      builtInAustralia: 'N',
+      australianCapacity: 'No specialized solar glass production',
+      globalContext: 'China 60%+ of global solar glass',
+      dependencies: ['S_SILICA'],
+      enables: ['S_MODULE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🪟',
+      searchTerms: ['solar glass', 'tempered glass', 'low-iron glass'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_FRAME',
+      name: 'Aluminum Frame',
+      level: 'component',
+      description: 'Structural frame for mounting',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Domestic aluminum extrusion available',
+      globalContext: 'Standard component globally',
+      dependencies: ['S_ALUMINUM'],
+      enables: ['S_MODULE'],
+      companies: [],
+      articlesLinks: [],
+      icon: '🖼️',
+      searchTerms: ['frame', 'aluminum frame', 'panel frame'],
+      lastVerified: '12/03/2026'
+    },
+    {
+      id: 'S_MODULE',
+      name: 'Solar Module Assembly',
+      level: 'component',
+      description: 'Cell interconnection and lamination',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Tindo Solar assembles modules in Adelaide',
+      globalContext: 'Module assembly less capital intensive',
+      dependencies: ['S_CELL', 'S_GLASS', 'S_FRAME'],
+      enables: ['FP_SOLAR'],
+      companies: ['M003'],
+      articlesLinks: ['L002'],
+      icon: '☀️',
+      searchTerms: ['module', 'panel assembly', 'lamination'],
+      lastVerified: '12/03/2026'
+    },
+    // Finished Product
+    {
+      id: 'FP_SOLAR',
+      name: 'Solar Panel',
+      level: 'finished_product',
+      description: 'Complete solar panel ready for installation - Tindo Solar manufactures 180MW annually in South Australia',
+      builtInAustralia: 'Y',
+      australianCapacity: 'Tindo Solar: only commercial producer, expanding to 1GW',
+      globalContext: 'China 70%+ of global panel production',
+      dependencies: ['S_MODULE'],
+      enables: [],
+      companies: ['M003'],
+      articlesLinks: ['L002'],
+      icon: '☀️',
+      searchTerms: ['solar panel', 'pv panel', 'photovoltaic panel', 'solar module'],
+      lastVerified: '12/03/2026'
+    }
+  ],
+  supplyChains: [
+    {
+      id: 'SOLAR_MAIN',
+      name: 'Primary Solar Supply Chain',
+      description: 'Silicon to cells to panels - cells imported, assembly domestic',
+      flow: ['S_POLY', 'S_WAFER', 'S_CELL', 'S_MODULE', 'FP_SOLAR']
+    },
+    {
+      id: 'SOLAR_FRAME',
+      name: 'Frame Supply Chain',
+      description: 'Domestic aluminum to frame assembly',
+      flow: ['S_ALUMINUM', 'S_FRAME', 'S_MODULE', 'FP_SOLAR']
+    }
+  ]
+};

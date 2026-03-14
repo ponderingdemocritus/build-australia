@@ -1,0 +1,179 @@
+---
+import Button from "../Button.astro";
+
+const projects = [
+  {
+    title: "What can Australia Build?",
+    description:
+      "A searchable database tool that lets people discover what goods are manufactured in Australia, with manufacturer links and context.",
+    tag: "Data",
+    images: ["/machine.png", "/rocks.png"],
+    features: [
+      "Product search functionality",
+      "Australian manufacturer database",
+      "Built-in-Australia status tracking",
+    ],
+    link: "/projects/what-can-australia-build",
+  },
+  
+];
+
+const uniqueTags = projects
+  .map((p) => p.tag)
+  .filter((tag, i, arr) => arr.indexOf(tag) === i);
+const tags = ["All", ...uniqueTags];
+---
+
+<section
+  class="grid-lines py-20 relative"
+  style="--grid-line-color: #463C2E4D;"
+>
+  <!-- Filter Bar -->
+  <div
+    class="flex gap-10 overflow-x-scroll px-5 lg:px-10 no-scrollbar pb-10"
+    id="project-filters"
+  >
+    {
+      tags.map((tag) => (
+        <button
+          class={`project-tag-btn py-2.5 font-mono text-accents uppercase cursor-pointer text-bark/40 [&.active]:text-bark ${tag === "All" ? "active" : ""}`}
+          data-filter={tag}
+        >
+          {tag}
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Projects Grid -->
+  <div
+    class="grid grid-cols-1 gap-y-5 lg:gap-y-10 lg:grid-cols-[33.33%_33.33%_33.33%] lg:auto-rows-[1fr]"
+    id="project-grid"
+  >
+    {
+      projects.map((project) => (
+        <div class="px-5 project-card" data-tag={project.tag}>
+          <div class="bg-sand p-5 flex flex-col gap-10 rounded-[6px] border-[0.5px] border-bark h-full">
+            <div class="flex flex-col gap-5">
+              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                {project.title}
+              </div>
+              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
+                {project.description}
+              </div>
+            </div>
+            <div class="flex">
+              {project.images.map((img) => (
+                <img
+                  src={img}
+                  alt=""
+                  class="w-1/2 h-auto object-cover mix-blend-darken"
+                />
+              ))}
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="font-mono uppercase text-accents">Features:</div>
+              {project.features.map((feature) => (
+                <div
+                  class="font-mono uppercase text-accents text-bark/40 pb-5"
+                  style="border-bottom: 0.5px solid; border-image: repeating-linear-gradient(to right, #463C2E 0px, #463C2E 2px, transparent 2px, transparent 4px) 1"
+                >
+                  {feature}
+                </div>
+              ))}
+            </div>
+            <a href={project.link} class="mt-auto">
+              <Button class="w-full justify-between" text="Explore project" />
+            </a>
+          </div>
+        </div>
+      ))
+    }
+
+    <!-- More Projects Coming Soon -->
+    <div class="px-5 project-static">
+      <div
+        class="relative p-5 flex items-center justify-center py-[100px] rounded-[6px] border-[0.5px] border-bark h-full"
+      >
+        <img
+          src="/pattern-bg.png"
+          alt=""
+          class="absolute inset-0 w-full h-full z-1"
+        />
+        <div class="flex flex-col gap-5 z-2 text-center">
+          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+            More Projects Coming Soon
+          </div>
+          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
+            We're working on additional data analysis tools and interactive
+            visualizations
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Have a Project Idea? -->
+    <div class="px-5 project-static">
+      <div
+        class="relative px-5 flex flex-col items-center justify-center py-20 lg:py-[100px] rounded-[6px] border-[0.5px] border-bark h-full"
+      >
+        <img
+          src="/pattern-bg.png"
+          alt=""
+          class="absolute inset-0 w-full h-full z-1"
+        />
+        <div class="flex flex-col gap-5 z-2 text-center">
+          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+            Have a Project Idea?
+          </div>
+          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
+            We're always looking for new ways to visualize and analyze data that
+            matters to Australia.
+          </div>
+        </div>
+        <a href="/">
+          <Button
+            class="mt-10 w-full lg:w-auto z-2 lg:absolute lg:bottom-5 lg:left-5 lg:right-5 justify-between relative"
+            text="GET IN TOUCH"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pad = [["lg:pl-10", "lg:pr-5"], [], ["lg:pr-10", "lg:pl-5"]];
+  const allPad = pad.flat();
+  const btns = document.querySelectorAll<HTMLButtonElement>(".project-tag-btn");
+  const cards = [...document.querySelectorAll<HTMLElement>(".project-card")];
+  const statics = [
+    ...document.querySelectorAll<HTMLElement>(".project-static"),
+  ];
+
+  function update(tag: string) {
+    btns.forEach((b) => b.classList.toggle("active", b.dataset.filter === tag));
+    let index = 0;
+
+    cards.forEach((card) => {
+      card.style.display =
+        tag === "All" || card.dataset.tag === tag ? "" : "none";
+      card.classList.remove(...allPad);
+      if (card.style.display !== "none") {
+        pad[index % 3].forEach((p) => card.classList.add(p));
+        index++;
+      }
+    });
+
+    statics.forEach((s) => {
+      s.classList.remove(...allPad);
+      pad[index % 3].forEach((p) => s.classList.add(p));
+      index++;
+    });
+  }
+
+  update("All");
+  btns.forEach((b) =>
+    b.addEventListener("click", () => update(b.dataset.filter!)),
+  );
+</script>

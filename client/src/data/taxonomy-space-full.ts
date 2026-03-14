@@ -81,6 +81,7 @@ export const ROCKETS_TAXONOMY: ProductTaxonomy = {
       companies: ['C0001'],
       articlesLinks: ['L0004'],
       icon: '⚙️',
+      image: '/rocks.png',
       searchTerms: ['fuel grain', 'solid fuel', '3d printed'],
       lastVerified: '03/11/2025'
     },
@@ -113,6 +114,7 @@ export const ROCKETS_TAXONOMY: ProductTaxonomy = {
       companies: ['C0001', 'C0002', 'C0003'],
       articlesLinks: ['L0004', 'L0005', 'L0006'],
       icon: '🚀',
+      image:'/rocks.png',
       searchTerms: ['rocket', 'launch vehicle', 'orbital'],
       lastVerified: '03/11/2025'
     }
