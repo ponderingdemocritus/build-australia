@@ -1,6 +1,6 @@
 ---
 import Button from "./Button.astro";
-import { cdnUrl } from '@/lib/cdn';
+import { cdnUrl } from "@/lib/cdn";
 ---
 
 <footer class="bg-sand relative">
@@ -15,13 +15,13 @@ import { cdnUrl } from '@/lib/cdn';
           class="mt-auto text-paragraphs flex flex-col gap-10 px-2.5 lg:px-5 border-b-[0.5px] border-b-[#463C2E4D] lg:border-b-0 pb-10 lg:pb-0"
         >
           <img
-            src={cdnUrl('/Logo-with-bg.svg')}
+            src={"/flag-horizontal.svg"}
             class="object-contain w-[73px] h-auto"
             alt="Build Australia"
           />
-          <div class="text-paragraphs-mobile lg:text-paragraphs">
+          <!-- <div class="text-paragraphs-mobile lg:text-paragraphs">
             Society for the Enhancement of Australian Prosperity Inc.
-          </div>
+          </div> -->
           <div class="flex gap-2.5">
             <input
               type="text"
@@ -44,7 +44,8 @@ import { cdnUrl } from '@/lib/cdn';
           <a href="/manifesto" class="text-bark">Manifesto</a>
           <a href="/about" class="text-bark">About</a>
           <a href="/projects" class="text-bark">What Australia Builds</a>
-          <a href="https://store.buildaustralia.com/" class="text-bark">Store</a>
+          <a href="https://store.buildaustralia.com/" class="text-bark">Store</a
+          >
         </div>
       </div>
 
@@ -56,9 +57,24 @@ import { cdnUrl } from '@/lib/cdn';
           class="flex flex-col gap-6 pt-10 px-2.5 lg:px-0 border-b-[0.5px] border-b-[#463C2E4D] lg:border-b-0 pb-10 lg:pb-0"
         >
           <div class="text-bark/40">SOCIAL MEDIA</div>
-          <a href="https://x.com/buildaustralia" target="_blank" rel="noopener noreferrer" class="text-bark">X</a>
-          <a href="https://instagram.com/buildaustralia" target="_blank" rel="noopener noreferrer" class="text-bark">Instagram</a>
-          <a href="https://linkedin.com/company/build-australia" target="_blank" rel="noopener noreferrer" class="text-bark">LinkedIn</a>
+          <a
+            href="https://x.com/buildaustralia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-bark">X</a
+          >
+          <a
+            href="https://instagram.com/buildaustralia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-bark">Instagram</a
+          >
+          <a
+            href="https://linkedin.com/company/build-australia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-bark">LinkedIn</a
+          >
         </div>
       </div>
     </div>
@@ -66,7 +82,7 @@ import { cdnUrl } from '@/lib/cdn';
     <!-- Wordmark -->
     <div class="mt-10 px-5 lg:px-10">
       <img
-        src={cdnUrl('/footer-wordmark.svg')}
+        src={cdnUrl("/footer-wordmark.svg")}
         alt="Build Australia"
         class="w-full h-auto object-contain"
       />
@@ -75,16 +91,17 @@ import { cdnUrl } from '@/lib/cdn';
     <!-- Legal -->
     <div class="my-10 flex flex-col lg:flex-row gap-5 px-2.5 lg:px-0">
       <div
-        class="lg:w-1/3 font-mono uppercase text-black text-accents px-2.5 lg:pl-10 lg:pr-0"
+        class="lg:w-1/3 font-mono uppercase text-black text-accents px-2.5 lg:pl-10 lg:pr-5"
       >
-        All rights reserved, Build Australia 2026
+        All rights reserved, Society for the Enhancement of Australian
+        Prosperity Inc.
       </div>
-      <div
+      <a
+        href="/privacy"
         class="lg:w-1/3 font-mono uppercase text-black text-accents px-2.5 lg:pl-5 lg:pr-0"
       >
         Privacy Policy
-      </div>
+      </a>
     </div>
   </div>
 </footer>
-

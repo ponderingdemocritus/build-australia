@@ -341,7 +341,7 @@ code {
 
 @utility text-h3-mobile {
   font-size: 48px;
-  line-height: 120%;
+  line-height: 90%;
   letter-spacing: -0.04em;
 }
 
@@ -361,7 +361,7 @@ code {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-sand text-foreground;
   }
 
   @font-face{

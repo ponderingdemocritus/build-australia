@@ -2,7 +2,7 @@ import type { Link, Product } from '../data/australia-build-database';
 import { toIsoDate } from './date';
 
 export const SITE_URL = 'https://buildaustralia.com';
-export const DEFAULT_OG_IMAGE_PATH = '/build-australia-flag.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/og-build-australia.png';
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 export const DEFAULT_DESCRIPTION =
   'Build Australia is a movement to shake us out of stagnation and reignite Australian industry, excellence, and ambition.';

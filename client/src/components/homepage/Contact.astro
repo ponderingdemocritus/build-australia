@@ -10,7 +10,13 @@ interface Props {
   gridLinesOn?: "parent" | "child";
 }
 
-const { heading, paragraphs, parentClass, contentClass, gridLinesOn = "parent" } = Astro.props;
+const {
+  heading,
+  paragraphs,
+  parentClass,
+  contentClass,
+  gridLinesOn = "parent",
+} = Astro.props;
 ---
 
 <section
@@ -18,17 +24,21 @@ const { heading, paragraphs, parentClass, contentClass, gridLinesOn = "parent" }
   style="--grid-line-color: #F8F6E880;"
 >
   <img
-    src={cdnUrl("/contact-bg.jpg")}
+    src={cdnUrl("/seaside_city.jpeg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover hidden lg:block"
   />
   <img
-    src={cdnUrl("/contact-bg-mobile.jpg")}
+    src={cdnUrl("/seaside_city.jpeg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover block lg:hidden"
   />
+  <div class="absolute inset-0 bg-black/30"></div>
 
-  <div class={`${contentClass} flex flex-col lg:flex-row ${gridLinesOn === "child" ? "grid-lines" : ""}`} style={gridLinesOn === "child" ? "--grid-line-color: #F8F6E880;" : ""}>
+  <div
+    class={`${contentClass} flex flex-col lg:flex-row ${gridLinesOn === "child" ? "grid-lines" : ""}`}
+    style={gridLinesOn === "child" ? "--grid-line-color: #F8F6E880;" : ""}
+  >
     <div
       class="lg:w-2/3 pt-10 pb-5 lg:py-10 z-2 relative px-5 lg:pl-10 flex flex-col gap-6 justify-between"
     >

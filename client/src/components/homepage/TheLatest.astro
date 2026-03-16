@@ -1,0 +1,183 @@
+---
+import { getCollection } from "astro:content";
+import { cdnUrl } from "@/lib/cdn";
+import Button from "../Button.astro";
+
+interface Props {
+  description: string;
+  product: {
+    name: string;
+    description: string;
+    image: string;
+    link: string;
+  };
+  essay?: {
+    title: string;
+    description: string;
+    image: string;
+    link: string;
+  };
+}
+
+const { description, product, essay } = Astro.props;
+
+let essayCard = essay;
+if (!essayCard) {
+  const essays = await getCollection("essays");
+  const latest = essays.sort(
+    (a: { data: { date: string } }, b: { data: { date: string } }) =>
+      new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  )[0];
+  if (latest) {
+    essayCard = {
+      title: latest.data.title,
+      description: latest.data.description,
+      image: latest.data.image,
+      link: `/essays/${latest.id}`,
+    };
+  }
+}
+---
+
+<section
+  class="bg-mist grid-lines-overview relative flex flex-col lg:flex-row border-t-[0.5px] border-t-bark/40"
+  style="--grid-line-color: #463c2e4d;"
+>
+  <div class="w-full lg:w-1/3 px-2.5 lg:pl-5 lg:pr-0">
+    <div class="relative w-full h-full">
+      <img
+        src={cdnUrl("/pattern-bg.png")}
+        alt=""
+        class="absolute inset-0 w-full h-full z-1"
+      />
+    </div>
+  </div>
+  <div class="pl-2.5 pt-10 lg:hidden">
+    <div
+      class="border-l-[0.5px] border-l-clay font-mono text-accents uppercase pl-2.5"
+    >
+      The latest
+    </div>
+  </div>
+  <div
+    class="w-full lg:w-2/3 flex-1 flex flex-col gap-10 lg:gap-16 pt-10 lg:pt-20 px-5 lg:pl-5 lg:pr-5 pb-10 lg:pb-25"
+  >
+    <div class="text-paragraphs-mobile lg:text-paragraphs">
+      {description}
+    </div>
+    <div class="flex flex-col lg:flex-row w-full gap-5 lg:pr-5">
+      <!-- Product card -->
+      <div class="text-bark text-paragraphs-mobile lg:text-paragraphs flex-1">
+        <div class="w-full flex gap-5">
+          <div
+            class="border border-[0.5px] border-bark rounded-[6px] bg-[#E4DECC] overflow-hidden"
+          >
+            <img
+              src={cdnUrl(product.image)}
+              alt={product.name}
+              class="w-full h-[200px] object-cover"
+            />
+            <div class="p-5 flex flex-col gap-5">
+              <div
+                class="flex flex-col gap-2.5 text-paragraphs-mobile lg:text-paragraphs"
+              >
+                <div>{product.name}</div>
+                <div class="text-bark/60">
+                  {product.description}
+                </div>
+              </div>
+
+              <div
+                class="w-full mt-auto"
+                style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+              >
+              </div>
+              <a href={product.link}>
+                <Button
+                  class="px-2.5! py-2.5! h-fit text-accents w-full justify-between"
+                  text="Explore Product"
+                  bgColor="bg-coast"
+                  textColor="text-mist"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest essay card -->
+      {
+        essayCard && (
+          <div class="text-bark text-paragraphs-mobile lg:text-paragraphs flex-1 h-full">
+            <div class="w-full flex gap-5 h-full">
+              <div class="border border-[0.5px] border-bark rounded-[6px] bg-[#E4DECC] overflow-hidden flex flex-col">
+                <img
+                  src={cdnUrl(essayCard.image)}
+                  alt={essayCard.title}
+                  class="w-full h-[200px] object-cover"
+                />
+                <div class="p-5 flex flex-col gap-5 flex-1">
+                  <div class="flex flex-col gap-2.5 text-paragraphs-mobile lg:text-paragraphs">
+                    <div>{essayCard.title}</div>
+                    <div class="text-bark/60">{essayCard.description}</div>
+                  </div>
+
+                  <div class="mt-auto flex flex-col gap-5">
+                    <div
+                      class="w-full"
+                      style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                    />
+                    <a href={essayCard.link}>
+                      <Button
+                        class="px-2.5! py-2.5! h-fit text-accents w-full justify-between"
+                        text="Read Essay"
+                        bgColor="bg-coast"
+                        textColor="text-mist"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-lines-overview {
+    --grid-line-color: #463c2e4d;
+  }
+
+  .grid-lines-overview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+
+    --edge-mobile: 10px;
+    --edge: 20px;
+    --inner: 33.333%;
+
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color))
+        var(--inner) 0 / 0.5px 100% no-repeat;
+  }
+
+  @media (max-width: 900px) {
+    .grid-lines-overview::before {
+      background:
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+        linear-gradient(var(--grid-line-color), var(--grid-line-color))
+          calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat;
+    }
+  }
+</style>

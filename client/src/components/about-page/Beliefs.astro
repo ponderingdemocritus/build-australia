@@ -1,5 +1,5 @@
 ---
-import { cdnUrl } from '@/lib/cdn';
+import { cdnUrl } from "@/lib/cdn";
 
 interface Belief {
   title: string;
@@ -14,24 +14,36 @@ interface Props {
 const { beliefs, image } = Astro.props;
 ---
 
-<section class="grid-lines relative" style="--grid-line-color: #fff;">
-  <img src={cdnUrl(image)} class="absolute object-cover h-full w-full inset-0 px-2.5 lg:px-5 z-0" />
+<section id="beliefs" class="relative" style="--grid-line-color: #fff;">
+  <img
+    src={cdnUrl(image)}
+    class="absolute object-cover h-full w-full inset-0 px-2.5 lg:pr-5 lg:pl-0 z-0"
+  />
   <div class="flex flex-col gap-10 z-5 relative py-10">
-    <h2 class="text-accents uppercase text-mist px-[30px] lg:px-10 font-mono">Our founding beliefs</h2>
-    <div class="grid grid-cols-1 lg:grid-cols-[33.33%_33.33%_33.33%] gap-y-5">
+    <h2
+      class="text-accents uppercase text-mist px-[30px] lg:px-10 font-mono lg:hidden"
+    >
+      Our founding beliefs
+    </h2>
+    <div class="grid grid-cols-1 lg:grid-cols-[50%_50%] gap-y-5">
       {
         beliefs.map((belief, i) => (
           <div
             class={
-              i % 3 === 0 ? "lg:pl-10 lg:pr-5 px-[30px]" : i % 3 === 2 ? "lg:pl-5 lg:pr-10 px-[30px]" : "px-[30px] lg:px-5"
+              i % 2 === 0
+                ? "lg:pl-10 lg:pr-5 px-[30px]"
+                : "px-[30px] lg:px-5 lg:pr-10"
             }
           >
             <div class="flex flex-col gap-5 bg-mist border-[0.5px] border-bark text-bark rounded-[6px] p-5 h-full min-h-[220px]">
               <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
                 {belief.title}
               </div>
-              <div class="w-full" style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;" />
-              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
+              <div
+                class="w-full"
+                style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+              />
+              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/60">
                 {belief.description}
               </div>
             </div>

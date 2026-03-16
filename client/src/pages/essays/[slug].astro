@@ -34,7 +34,8 @@ const formattedDate = new Date(date).toLocaleDateString("en-AU", {
 });
 
 const tocHeadings = headings.filter(
-  (heading: { depth: number; slug: string; text: string }) => heading.depth === 2,
+  (heading: { depth: number; slug: string; text: string }) =>
+    heading.depth === 2,
 );
 ---
 
@@ -51,7 +52,9 @@ const tocHeadings = headings.filter(
   )}
 >
   <div class="min-h-screen bg-background">
-    <section class="grid-lines grid-lines--no-right-inner relative pt-16 lg:pt-20">
+    <section
+      class="grid-lines grid-lines--no-right-inner relative pt-16 lg:pt-20"
+    >
       <!-- sticky sidebar + content -->
       <div class="grid grid-cols-1 lg:grid-cols-[33.33%_1fr]">
         <!-- Left: Sticky Sidebar -->
@@ -261,7 +264,7 @@ const tocHeadings = headings.filter(
 <style is:global>
   .essay-content p {
     font-size: 20px;
-    line-height: 120%;
+    line-height: 140%;
     letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
   }
