@@ -167,14 +167,14 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
       </div>
 
       {/* Main Content: two-column */}
-      <div className="grid-lines grid-lines--no-left-inner relative flex" style={{ '--grid-line-color': '#463C2E4D' } as React.CSSProperties}>
+      <div className="grid-lines grid-lines--no-left-inner relative flex flex-col-reverse lg:flex-row" style={{ '--grid-line-color': '#463C2E4D' } as React.CSSProperties}>
         {/* LEFT: Supply Chain Visualization */}
         <div className="flex-1 ">
           {taxonomy ? (
-            <div className="px-5 lg:px-[55px] py-10">
+            <div className="px-2.5 lg:px-[55px] py-10 border-t-[0.5px] border-t-bark/40 lg:border-t-0 mx-2.5 lg:mx-0">
               {/* FINAL PRODUCT section */}
               <div className="">
-                <p className="font-mono text-accents text-bark uppercase text-center mb-6">
+                <p className="font-mono text-[10px] lg:text-accents text-bark uppercase text-center mb-5 lg:mb-6">
                   FINAL PRODUCT
                 </p>
                 <div className="flex flex-wrap gap-5 lg:gap-[55px]  justify-center">
@@ -190,11 +190,11 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
               </div>
 
               {/* Arrow + dashed line separator */}
-              <SectionDivider label="COMPONENTES" />
+              <SectionDivider label="COMPONENTS" />
 
               {/* COMPONENTS section */}
               <div className="">
-                <div className="flex flex-wrap gap-5 lg:gap-[55px] justify-center">
+                <div className="flex flex-wrap gap-[14px] lg:gap-[55px] justify-center">
                   {filteredComponents.map(item => (
                     <SupplyChainCard
                       key={item.id}
@@ -211,7 +211,7 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 
               {/* RAW MATERIALS section */}
               <div className="mb-10">
-                <div className="flex flex-wrap gap-5 lg:gap-[55px] justify-center">
+                <div className="flex flex-wrap gap-[14px] lg:gap-[55px] justify-center">
                   {filteredRawMaterials.map(item => (
                     <SupplyChainCard
                       key={item.id}
@@ -224,36 +224,36 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
               </div>
 
               {/* Bottom Toolbar */}
-              <div className="flex items-center gap-4 flex-wrap justify-center">
-                <div className="flex items-center gap-5 justify-center lg:gap-10 border-[0.5px] border-bark bg-mist pl-7 pr-4 py-2.5 flex-wrap">
+              <div className="sticky bottom-0 z-10 flex items-center gap-4 flex-wrap justify-center py-4 bg-transparent">
+                <div className=" flex items-center gap-4 justify-center lg:gap-10 border-[0.5px] border-bark bg-mist pl-2.5 pr-2.5 lg:pl-7 lg:pr-4 py-2.5 flex-wrap">
                   <div className='flex items-center gap-4'>
-                    <span className="font-mono text-accents text-bark">VIEW</span>
+                    <span className="font-mono text-accents-mobile lg:text-accents text-bark">VIEW</span>
                     <div className='flex items-center gap-1'>
                       <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ZoomInSVG className="w-[13.125px]] h-[13.125px]] text-bark" />
+                        <ZoomInSVG className="w-[13.125px] h-[13.125px] text-bark" />
                       </button>
                       <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ZoomOutSVG className="w-[13.125px]] h-[13.125px]] text-bark" />
+                        <ZoomOutSVG className="w-[13.125px] h-[13.125px] text-bark" />
                       </button>
                       <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ExpandSVG className="w-[13.125px]] h-[13.125px]] text-bark" />
+                        <ExpandSVG className="w-[13.125px] h-[13.125px] text-bark" />
                       </button>
                       <button
                         className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark"
                       >
-                        <ResetSVG className="w-[13.125px]] h-[13.125px]] text-bark" />
+                        <ResetSVG className="w-[13.125px] h-[13.125px] text-bark" />
                       </button>
                     </div>
 
                   </div>
                   <div className='flex items-center gap-4'>
-                    <span className="font-mono text-accents text-bark">FILTER</span>
+                    <span className="font-mono text-accents-mobile lg:text-accents text-bark">FILTER</span>
                     <div className='flex items-center gap-1'>
                       {(['all', 'Y', 'N', 'MIXED'] as const).map((status) => (
                         <button
                           key={status}
                           onClick={() => setStatusFilter(status)}
-                          className={`px-3 py-1.5 font-mono text-accents transition-colors ${statusFilter === status
+                          className={`px-3 py-1.5 font-mono text-accents-mobile lg:text-accents transition-colors ${statusFilter === status
                             ? 'bg-sand text-bark'
                             : 'text-bark/50 hover:text-bark'
                             }`}
@@ -309,14 +309,14 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
         </div>
 
         {/* RIGHT: Sidebar */}
-        <div className="hidden lg:block w-[33.33%] shrink-0">
-          <div className="sticky top-0 px-10 py-10 max-h-screen overflow-y-auto">
-            <h3 className="text-paragraphs-mobile lg:text-paragraphs mb-5 text-center">Supply Chain</h3>
+        <div className=" lg:w-[33.33%] shrink-0">
+          <div className="sticky top-0 pl-5 pr-5 lg:px-10 py-10 pb-5 max-h-screen overflow-y-auto">
+            <h3 className="text-paragraphs mb-5 text-center">Supply Chain</h3>
 
             {/* Stacked flow diagram */}
-            <div className="space-y-0 mb-8">
+            <div className="space-y-0 mb-5 lg:mb-10">
               <div className="border-[0.5px] border-bark/30 py-3 text-center rounded-[4px] ">
-                <span className="font-mono text-accents text-bark uppercase ">FINAL PRODUCT</span>
+                <span className="font-mono text-accents-mobile lg:text-accents text-bark uppercase ">FINAL PRODUCT</span>
               </div>
               <div className="text-center py-3 flex items-center w-full justify-center">
                 <svg width="9" height="10" viewBox="0 0 9 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -325,7 +325,7 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 
               </div>
               <div className="border-[0.5px] border-bark/30 py-3 text-center rounded-[4px] ">
-                <span className="font-mono text-accents text-bark uppercase ">COMPONENTS</span>
+                <span className="font-mono text-accents-mobile lg:text-accents text-bark uppercase ">COMPONENTS</span>
               </div>
               <div className="text-center py-3 flex items-center w-full justify-center">
                 <svg width="9" height="10" viewBox="0 0 9 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -334,11 +334,11 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 
               </div>
               <div className="border-[0.5px] border-bark/30 py-3 text-center rounded-[4px] ">
-                <span className="font-mono text-accents text-bark uppercase ">RAW MATERIALS</span>
+                <span className="font-mono text-accents-mobile lg:text-accents text-bark uppercase ">RAW MATERIALS</span>
               </div>
             </div>
 
-            <p onClick={onShowSupplyChainGraph} className=" cursor-pointer font-mono text-accents text-bark/40 uppercase text-center mt-10 mb-10">
+            <p onClick={onShowSupplyChainGraph} className=" cursor-pointer font-mono text-accents-mobile lg:text-accents text-bark/40 uppercase text-center my-5 mb-5  lg:my-10">
               CLICK NODE TO TRACE PATH
             </p>
 
@@ -407,12 +407,12 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 // Dashed separator with arrow between supply chain sections
 function SectionDivider({ label }: { label: string }) {
   return (
-    <div className="py-6 flex flex-col items-center gap-0">
-      <svg className='mb-2.5' width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div className="py-5 lg:py-6 flex flex-col items-center gap-0">
+      <svg className='mb-2.5 w-[8.33px] lg:w-auto h-auto' width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0.942605 7.60667L6.00261 2.55333L6.0026 16L7.33594 16L7.33594 2.55333L12.3959 7.60667L13.3359 6.66667L6.66927 -5.82819e-07L0.0026053 6.66667L0.942605 7.60667Z" fill="#463C2E" />
       </svg>
 
-      <div className="w-full flex items-center gap-12">
+      <div className="w-full flex items-center gap-2.5 lg:gap-12">
         <div
           className="w-full"
           style={{
@@ -422,7 +422,7 @@ function SectionDivider({ label }: { label: string }) {
             borderImage: 'repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1',
           }}
         />
-        <span className="font-mono text-accents text-bark uppercase shrink-0">{label}</span>
+        <span className="font-mono text-[10px] lg:text-accents text-bark uppercase shrink-0">{label}</span>
         <div
           className="w-full"
           style={{
@@ -453,25 +453,25 @@ function SupplyChainCard({
   return (
     <div
       onClick={onClick}
-      className={`relative bg-sand border border-gumleaf rounded-[6px] p-5 ${item.image ? 'pr-0' : 'pr-5'}  text-left transition-all duration-200 cursor-pointer flex items-center gap-5  w-[240px] min-h-[120px] overflow-hidden ${isSelected
+      className={`relative bg-sand border border-gumleaf rounded-[6px] p-[6px] pt-6 lg:p-5 ${item.image ? 'pr-0' : 'lg:pr-5'}  text-left transition-all duration-200 cursor-pointer flex flex-col-reverse lg:flex-row lg:items-center gap-[10px] lg:gap-5 w-[102px] h-auto lg:w-[240px] lg:min-h-[120px] overflow-hidden ${isSelected
         ? 'shadow-md'
         : ' '
         }`}
     >
       {/* Checkmark badge */}
-      <div className="absolute top-0 left-5">
+      <div className="absolute top-0 left-[6px] lg:left-5">
         {isBuilt ? (
-          <svg width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg className='w-[15px] lg:w-auto h-auto' width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="31.0078" height="20.0316" transform="matrix(0 -1 1 0 0 31.0078)" fill="#C3BF92" />
             <path d="M5.35156 16.1709L8.01823 18.8376L14.6849 12.1709" stroke="#463C2E" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         ) : isMixed ? (
-          <svg width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg className='w-[15px] lg:w-auto h-auto' width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="31.0078" height="20.0316" transform="matrix(0 -1 1 0 0 31.0078)" fill="#DFCB5A" />
             <path d="M5.35156 16.1709L8.01823 18.8376L14.6849 12.1709" stroke="#463C2E" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         ) : (
-          <svg width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg className='w-[15px] lg:w-auto h-auto' width="21" height="31" viewBox="0 0 21 31" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="31.0078" height="20.0316" transform="matrix(0 -1 1 0 0 31.0078)" fill="#F45142" />
             <path d="M13.749 11.4531C13.8585 11.4531 13.9269 11.4855 13.9805 11.5391C14.0341 11.5927 14.0664 11.661 14.0664 11.7705C14.0663 11.8797 14.034 11.9474 13.9805 12.001L10.7139 15.2676L10.4785 15.5039L13.9805 19.0059C14.034 19.0594 14.0663 19.1271 14.0664 19.2363C14.0664 19.3458 14.0341 19.4142 13.9805 19.4678C13.9269 19.5214 13.8585 19.5537 13.749 19.5537C13.6398 19.5536 13.5721 19.5213 13.5186 19.4678L10.0166 15.9658L9.78027 16.2012L6.51367 19.4678C6.46014 19.5213 6.39244 19.5536 6.2832 19.5537C6.17369 19.5537 6.10536 19.5214 6.05176 19.4678C5.99818 19.4142 5.96582 19.3458 5.96582 19.2363C5.96591 19.1271 5.99827 19.0594 6.05176 19.0059L9.31836 15.7393L9.55469 15.5039L6.05176 12.001C5.99828 11.9475 5.9659 11.8797 5.96582 11.7705C5.96582 11.661 5.99816 11.5927 6.05176 11.5391C6.10536 11.4855 6.17369 11.4531 6.2832 11.4531C6.39242 11.4532 6.46015 11.4856 6.51367 11.5391L10.0166 15.042L10.252 14.8057L13.5186 11.5391C13.5721 11.4856 13.6398 11.4532 13.749 11.4531Z" stroke="white" strokeWidth="0.666667" />
           </svg>
@@ -480,19 +480,19 @@ function SupplyChainCard({
 
       {/* Name */}
       <div className="flex-1">
-        <h4 className="font-mono text-[12px] leading-[130%] tracking-[-0.06em] text-bark uppercase py-4">
+        <h4 className="font-mono text-[6px]  lg:text-[12px] leading-[130%] tracking-[-0.06em] text-bark uppercase lg:py-4">
           {item.name}
         </h4>
       </div>
 
       {/* Icon/Image */}
-      <div className={`${item.image ? 'w-[120px]' : 'w-20'} h-full flex items-center justify-center shrink-0`}>
+      <div className={`${item.image ? 'w-[120px]' : 'h-[40px] lg:h-auto w-[60px] lg:w-20'} h-full flex items-center lg:justify-center `}>
         {item.image ? (
           <img src={cdnUrl(item.image)} alt="" className="w-full h-full object-cover mix-blend-darken" />
         )
 
           : item.icon ? (
-            <span className="text-4xl mix-blend-darken">{item.icon}</span>
+            <span className="text-2xl lg:text-4xl mix-blend-darken">{item.icon}</span>
           ) : (
             <div className="w-16 h-16 bg-mist rounded" />
           )}
