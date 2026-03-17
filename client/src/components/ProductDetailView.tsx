@@ -16,30 +16,6 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [statusFilter, setStatusFilter] = useState<'all' | 'Y' | 'N' | 'MIXED'>('all')
 
-  const ZoomInSVG = ({ className }: { className?: string }) => (
-    <svg className={className} width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4.09896 6.28255H6.28646M6.28646 6.28255H8.47396M6.28646 6.28255V4.09505M6.28646 6.28255V8.47005M10.6615 10.6576L13.5781 13.5742M0.453125 6.28255C0.453125 7.82965 1.06771 9.31338 2.16167 10.4073C3.25563 11.5013 4.73936 12.1159 6.28646 12.1159C7.83355 12.1159 9.31729 11.5013 10.4112 10.4073C11.5052 9.31338 12.1198 7.82965 12.1198 6.28255C12.1198 4.73546 11.5052 3.25172 10.4112 2.15776C9.31729 1.0638 7.83355 0.449219 6.28646 0.449219C4.73936 0.449219 3.25563 1.0638 2.16167 2.15776C1.06771 3.25172 0.453125 4.73546 0.453125 6.28255Z" stroke="#463C2E" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-
-  const ZoomOutSVG = ({ className }: { className?: string }) => (
-    <svg className={className} width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10.6615 10.6576L13.5781 13.5742M4.09896 6.28255H8.47396M0.453125 6.28255C0.453125 7.82965 1.06771 9.31338 2.16167 10.4073C3.25563 11.5013 4.73936 12.1159 6.28646 12.1159C7.83355 12.1159 9.31729 11.5013 10.4112 10.4073C11.5052 9.31338 12.1198 7.82965 12.1198 6.28255C12.1198 4.73546 11.5052 3.25172 10.4112 2.15776C9.31729 1.0638 7.83355 0.449219 6.28646 0.449219C4.73936 0.449219 3.25563 1.0638 2.16167 2.15776C1.06771 3.25172 0.453125 4.73546 0.453125 6.28255Z" stroke="#463C2E" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-
-  const ExpandSVG = ({ className }: { className?: string }) => (
-    <svg className={className} width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10.2969 0.449219H13.5781M13.5781 0.449219V3.73047M13.5781 0.449219L8.65625 5.37109M3.73438 13.5742H0.453125M0.453125 13.5742V10.293M0.453125 13.5742L5.375 8.65234" stroke="#463C2E" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-
-  const ResetSVG = ({ className }: { className?: string }) => (
-    <svg className={className} width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M15 6.91427C15.0002 8.73145 14.2847 10.4756 13.0085 11.7692C11.7322 13.0627 9.99789 13.8017 8.18088 13.826H8.08824C6.32381 13.8297 4.62561 13.1544 3.34559 11.94C3.30207 11.9006 3.26686 11.8529 3.24202 11.7997C3.21718 11.7465 3.20321 11.6888 3.20093 11.6302C3.19865 11.5715 3.2081 11.5129 3.22874 11.458C3.24938 11.403 3.28078 11.3527 3.32111 11.31C3.36144 11.2673 3.40988 11.2331 3.4636 11.2094C3.51732 11.1857 3.57523 11.173 3.63394 11.1719C3.69265 11.1709 3.75097 11.1816 3.8055 11.2034C3.86003 11.2252 3.90965 11.2576 3.95147 11.2988C4.81365 12.1118 5.89628 12.6527 7.06409 12.8539C8.23191 13.0551 9.43312 12.9078 10.5177 12.4302C11.6022 11.9527 12.522 11.1661 13.1621 10.1689C13.8022 9.17157 14.1342 8.00778 14.1167 6.82289C14.0991 5.638 13.7328 4.48454 13.0635 3.50663C12.3942 2.52871 11.4516 1.76972 10.3534 1.32446C9.2552 0.879197 8.05014 0.767422 6.88879 1.0031C5.72744 1.23877 4.66128 1.81144 3.82353 2.64957L3.80956 2.66354L1.57647 4.70839H3.97059C4.0876 4.70839 4.19981 4.75487 4.28255 4.83761C4.36528 4.92035 4.41177 5.03256 4.41177 5.14957C4.41177 5.26657 4.36528 5.37879 4.28255 5.46153C4.19981 5.54426 4.0876 5.59074 3.97059 5.59074H0.441176C0.324169 5.59074 0.211954 5.54426 0.129218 5.46153C0.0464809 5.37879 0 5.26657 0 5.14957V1.62016C0 1.50315 0.0464809 1.39093 0.129218 1.3082C0.211954 1.22546 0.324169 1.17898 0.441176 1.17898C0.558184 1.17898 0.670399 1.22546 0.753135 1.3082C0.835872 1.39093 0.882353 1.50315 0.882353 1.62016V4.14516L3.20809 2.01722C4.17568 1.05247 5.4075 0.396164 6.74793 0.131203C8.08835 -0.133759 9.47724 0.00451758 10.7391 0.528561C12.001 1.0526 13.0792 1.9389 13.8376 3.07548C14.596 4.21205 15.0005 5.54791 15 6.91427Z" fill="#463C2E" />
-    </svg>
-  )
-
   // Disable sticky header
   useEffect(() => {
     const header = document.querySelector('header')
@@ -138,23 +114,23 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
           <div className="flex items-center gap-2.5">
             {product.builtInAustralia === 'N' ? (
               <span className="px-3 py-1.5 bg-[#F45142] text-white font-mono text-accents">
-                NOT BUILT HERE
+                NOT MADE HERE
               </span>
             ) : (
               <>
                 {stats.yes > 0 && (
                   <span className="px-3 py-1.5 bg-gumleaf text-bark font-mono text-accents">
-                    {stats.yes} BUILT
+                    {stats.yes} MADE HERE
                   </span>
                 )}
                 {stats.no > 0 && (
                   <span className="px-3 py-1.5 bg-[#F45142] text-white font-mono text-accents">
-                    {stats.no} NOT BUILT
+                    {stats.no} NOT MADE HERE
                   </span>
                 )}
                 {stats.mixed > 0 && (
                   <span className="px-3 py-1.5 bg-wattle text-bark font-mono text-accents">
-                    {stats.mixed} MIXED
+                    {stats.mixed} PARTIALLY
                   </span>
                 )}
                 <span className="text-bark font-mono text-accents ml-2.5">
@@ -227,26 +203,6 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
               <div className="sticky bottom-0 z-10 flex items-center gap-4 flex-wrap justify-center py-4 bg-transparent">
                 <div className=" flex items-center gap-4 justify-center lg:gap-10 border-[0.5px] border-bark bg-mist pl-2.5 pr-2.5 lg:pl-7 lg:pr-4 py-2.5 flex-wrap">
                   <div className='flex items-center gap-4'>
-                    <span className="font-mono text-accents-mobile lg:text-accents text-bark">VIEW</span>
-                    <div className='flex items-center gap-1'>
-                      <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ZoomInSVG className="w-[13.125px] h-[13.125px] text-bark" />
-                      </button>
-                      <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ZoomOutSVG className="w-[13.125px] h-[13.125px] text-bark" />
-                      </button>
-                      <button className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark">
-                        <ExpandSVG className="w-[13.125px] h-[13.125px] text-bark" />
-                      </button>
-                      <button
-                        className="p-2 hover:bg-sand transition-colors border-[0.47px] border-bark"
-                      >
-                        <ResetSVG className="w-[13.125px] h-[13.125px] text-bark" />
-                      </button>
-                    </div>
-
-                  </div>
-                  <div className='flex items-center gap-4'>
                     <span className="font-mono text-accents-mobile lg:text-accents text-bark">FILTER</span>
                     <div className='flex items-center gap-1'>
                       {(['all', 'Y', 'N', 'MIXED'] as const).map((status) => (
@@ -258,12 +214,11 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
                             : 'text-bark/50 hover:text-bark'
                             }`}
                         >
-                          {status === 'all' ? 'ALL' : status === 'Y' ? 'YES' : status === 'N' ? 'NO' : 'MIX'}
+                          {status === 'all' ? 'ALL' : status === 'Y' ? 'MADE HERE' : status === 'N' ? 'NOT MADE' : 'PARTIAL'}
                         </button>
                       ))}
                     </div>
                   </div>
-
                 </div>
               </div>
             </div>
@@ -275,7 +230,7 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
                   <div>
                     <h2 className="text-2xl font-bold text-bark mb-2">{product.name}</h2>
                     <span className="inline-block px-3 py-1 bg-[#F45142] text-white font-mono text-accents tracking-wider mb-4">
-                      NOT BUILT IN AUSTRALIA
+                      NOT MADE IN AUSTRALIA
                     </span>
                     {product.whyNot && (
                       <p className="text-bark/70 leading-relaxed mt-3">{product.whyNot}</p>
@@ -364,14 +319,14 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
                 </div>
 
                 <div className="mb-4">
-                  <p className="font-mono text-accents uppercase mb-1">Built in Australia?</p>
+                  <p className="font-mono text-accents uppercase mb-1">Made in Australia?</p>
                   <span className={`inline-block px-2.5 py-1 font-mono text-accents ${selectedItem.builtInAustralia === 'Y'
                     ? 'bg-[#67D24D] text-bark'
                     : selectedItem.builtInAustralia === 'N'
                       ? 'bg-[#F45142] text-white'
                       : 'bg-wattle text-bark'
                     }`}>
-                    {selectedItem.builtInAustralia === 'Y' ? 'YES' : selectedItem.builtInAustralia === 'N' ? 'NO' : 'MIXED'}
+                    {selectedItem.builtInAustralia === 'Y' ? 'MADE HERE' : selectedItem.builtInAustralia === 'N' ? 'NOT MADE HERE' : 'PARTIALLY'}
                   </span>
                 </div>
 

@@ -10,9 +10,9 @@ interface ProductGridBrowserProps {
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'ALL' },
-  { value: 'Y', label: 'BUILT' },
-  { value: 'N', label: 'NOT BUILT' },
-  { value: 'MIXED', label: 'MIXED' },
+  { value: 'Y', label: 'MADE HERE' },
+  { value: 'N', label: 'NOT MADE HERE' },
+  { value: 'MIXED', label: 'PARTIALLY' },
 ] as const
 
 export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps) {
@@ -156,7 +156,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
 
       <div className="py-5 pt-7">
         <button onClick={() => setStatusOpen(!statusOpen)} className="flex items-center justify-between w-full">
-          <span className="font-mono text-accents uppercase text-bark">Status</span>
+          <span className="font-mono text-accents uppercase text-bark">Made in Australia</span>
           <ChevronDown className={`w-4 h-4 text-bark/40 transition-transform ${statusOpen ? '' : '-rotate-90'}`} />
         </button>
         {statusOpen && (
@@ -257,14 +257,14 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
 
             <div className="flex items-center gap-2.5 shrink-0 px-2.5 lg:px-0 flex-wrap gap-y-5">
               <span className="px-3 py-1.5 bg-[#67D24D] text-bark text-accents font-mono">
-                {stats.yes} BUILT
+                {stats.yes} MADE HERE
               </span>
               <span className="px-3 py-1.5 bg-[#F45142] text-white text-accents font-mono">
-                {stats.no} NOT BUILT
+                {stats.no} NOT MADE HERE
               </span>
               {stats.mixed > 0 && (
                 <span className="px-3 py-1.5 bg-[#F5A623] text-bark text-accents font-mono">
-                  {stats.mixed} MIXED
+                  {stats.mixed} PARTIALLY
                 </span>
               )}
               <span className="text-bark text-accents font-mono ml-5">
