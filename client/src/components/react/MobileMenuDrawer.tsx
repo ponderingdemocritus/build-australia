@@ -4,9 +4,9 @@ import { cdnUrl } from '@/lib/cdn';
 
 const navLinks = [
   { label: 'About', href: '/about' },
-  { label: 'What Australia Builds', href: '/projects/what-can-australia-build' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Essays', href: '/essays' },
-  { label: 'Store', href: 'https://store.buildaustralia.com/' },
+  { label: 'Store', href: '/store' },
 ];
 
 function MenuOpenIcon() {

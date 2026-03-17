@@ -3,6 +3,10 @@ pages_build_output_dir = "client/dist"
 compatibility_date = "2024-11-19"
 compatibility_flags = ["nodejs_compat"]
 
+[vars]
+PUBLIC_SHOPIFY_SHOP = "buildaustralia.myshopify.com"
+PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN = "0739599bb0a71f17594f7ed77341d211"
+
 [[r2_buckets]]
 bucket_name = "build-australia-images"
 binding = "build_australia_images"

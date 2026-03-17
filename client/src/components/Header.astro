@@ -7,7 +7,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isHeaderFixed =
   pathname === "/" ||
   pathname === "/what-australia-builds" ||
-  pathname === "/get-involved";
+  pathname === "/get-involved" || pathname === "/projects";
 ---
 
 <header
@@ -42,7 +42,7 @@ const isHeaderFixed =
     <a
       class="nav-link py-[10.5px] text-nowrap font-mono text-[12px] leading-[140%] tracking-[-0.06em] px-6 uppercase text-mist before:h-[1px] before:bg-current before:bottom-0 before:transition-transform before:duration-300 relative before:absolute before:bottom-[10.5px] before:left-6 before:right-6 before:origin-left before:scale-x-0 hover:before:scale-x-100 transition-colors duration-300
              group-[.header-active]:text-bark"
-      href="/projects/what-can-australia-build">Projects</a
+      href="/projects">Projects</a
     >
     <a
       class="nav-link py-[10.5px] text-nowrap font-mono text-[12px] leading-[140%] tracking-[-0.06em] px-6 uppercase text-mist before:h-[1px] before:bg-current before:bottom-0 before:transition-transform before:duration-300 relative before:absolute before:bottom-[10.5px] before:left-6 before:right-6 before:origin-left before:scale-x-0 hover:before:scale-x-100 transition-colors duration-300
@@ -52,9 +52,7 @@ const isHeaderFixed =
     <a
       class="nav-link py-[10.5px] text-nowrap font-mono text-[12px] leading-[140%] tracking-[-0.06em] px-6 uppercase text-mist before:h-[1px] before:bg-current before:bottom-0 before:transition-transform before:duration-300 relative before:absolute before:bottom-[10.5px] before:left-6 before:right-6 before:origin-left before:scale-x-0 hover:before:scale-x-100 transition-colors duration-300
              group-[.header-active]:text-bark"
-      href="https://store.buildaustralia.com/"
-      target="_blank"
-      rel="noopener noreferrer">Store</a
+      href="/store">Store</a
     >
   </div>
   <div class="lg:w-1/3 flex gap-2.5 justify-end pr-5 lg:pr-10">
