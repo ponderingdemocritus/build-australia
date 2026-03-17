@@ -1,8 +1,7 @@
 ---
 const items = [
-  { label: "About", href: "#about" },
+  { label: "Goal", href: "#about" },
   { label: "Our Founding Beliefs", href: "#beliefs" },
-  { label: "Our goal", href: "#goals" },
   { label: "faqs", href: "#faqs" },
 ];
 ---
@@ -34,7 +33,7 @@ const items = [
   if (nav) {
     const navItems =
       nav.querySelectorAll<HTMLAnchorElement>(".sidebar-nav-item");
-    const sectionIds = ["about", "beliefs", "goals", "faqs"];
+    const sectionIds = ["about", "beliefs", "faqs"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];

@@ -1,0 +1,43 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { ShopProductDetail } from '../../../components/react/shop/ShopProductDetail';
+import { shopifyFetch, normalizeProducts, PRODUCTS_QUERY, formatPrice } from '../../../lib/shopify';
+import type { ShopifyProduct } from '../../../lib/shopify/types';
+import type { ShopifyConnection } from '../../../lib/shopify/types';
+
+interface ProductsResponse {
+  products: ShopifyConnection<any>;
+}
+
+export async function getStaticPaths() {
+  let products: ShopifyProduct[] = [];
+  try {
+    const data = await shopifyFetch<ProductsResponse>(PRODUCTS_QUERY);
+    products = normalizeProducts(data.products);
+  } catch {
+    return [];
+  }
+
+  return products.map((product) => ({
+    params: { handle: product.handle },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: ShopifyProduct };
+const title = `${product.title} - Store - Build Australia`;
+const description = product.description?.slice(0, 160) || `Shop ${product.title} at Build Australia.`;
+const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogType="product"
+  ogImage={product.featuredImage?.url}
+>
+  <div class="min-h-screen bg-mist pt-20">
+    <ShopProductDetail initialProduct={product} client:load />
+  </div>
+</Layout>

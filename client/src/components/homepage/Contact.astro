@@ -20,23 +20,23 @@ const {
 ---
 
 <section
-  class={`${parentClass} bg-muted/30 relative min-h-[600px] ${gridLinesOn === "parent" ? "grid-lines" : ""}`}
+  class={`${parentClass} bg-muted/30 relative min-h-[600px] flex flex-col lg:flex-row w-full ${gridLinesOn === "parent" ? "grid-lines" : ""}`}
   style="--grid-line-color: #F8F6E880;"
 >
   <img
-    src={cdnUrl("/seaside_city.jpeg")}
+    src={("/seaside_city.jpeg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover hidden lg:block"
   />
   <img
-    src={cdnUrl("/seaside_city.jpeg")}
+    src={("/seaside_city.jpeg")}
     alt=""
     class="absolute inset-0 w-full h-full object-cover block lg:hidden"
   />
   <div class="absolute inset-0 bg-black/30"></div>
 
   <div
-    class={`${contentClass} flex flex-col lg:flex-row ${gridLinesOn === "child" ? "grid-lines" : ""}`}
+    class={`${contentClass} flex flex-col lg:flex-row w-full ${gridLinesOn === "child" ? "grid-lines" : ""}`}
     style={gridLinesOn === "child" ? "--grid-line-color: #F8F6E880;" : ""}
   >
     <div
