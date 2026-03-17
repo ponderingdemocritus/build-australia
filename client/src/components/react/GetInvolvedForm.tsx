@@ -11,7 +11,7 @@ export function GetInvolvedForm() {
     firstName: '',
     surname: '',
     email: '',
-    state: '',
+    location: '',
     vocation: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -43,7 +43,7 @@ export function GetInvolvedForm() {
     !formData.firstName ||
     !formData.surname ||
     !formData.email ||
-    !formData.state ||
+    !formData.location ||
     !formData.vocation;
 
   return (
@@ -79,11 +79,11 @@ export function GetInvolvedForm() {
         />
         <select
           className={selectClasses}
-          value={formData.state}
-          onChange={(e) => handleInputChange('state', e.target.value)}
+          value={formData.location}
+          onChange={(e) => handleInputChange('location', e.target.value)}
           required
         >
-          <option value="" disabled>State</option>
+          <option value="" disabled>Location</option>
           <option value="nsw">New South Wales</option>
           <option value="vic">Victoria</option>
           <option value="qld">Queensland</option>
@@ -92,6 +92,7 @@ export function GetInvolvedForm() {
           <option value="tas">Tasmania</option>
           <option value="act">Australian Capital Territory</option>
           <option value="nt">Northern Territory</option>
+          <option value="offshore">Offshore</option>
         </select>
         <input
           type="text"

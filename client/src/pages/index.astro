@@ -6,7 +6,8 @@ import OverviewWithImage from "@/components/homepage/OverviewWithImage.astro";
 import TextWithTextures from "@/components/homepage/TextWithTextures.astro";
 import BuildParallax from "@/components/homepage/BuildParallax.astro";
 import { createWebPageSchema } from "@/lib/seo";
-import { cdnUrl } from '@/lib/cdn';
+import { cdnUrl } from "@/lib/cdn";
+import TheLatest from "@/components/homepage/TheLatest.astro";
 
 const pageTitle = "Build Australia - Tracking Progress";
 const pageDescription =
@@ -30,7 +31,7 @@ const canonicalUrl = "https://buildaustralia.com/";
       <!-- Background Image -->
       <div class="absolute inset-0 z-0">
         <img
-          src={cdnUrl('/rocket-landscape.jpg')}
+          src={cdnUrl("/rocket-landscape.jpg")}
           alt="Rocket landscape representing Australia's ambitious future"
           class="w-full h-full object-cover"
         />
@@ -42,12 +43,12 @@ const canonicalUrl = "https://buildaustralia.com/";
       >
         <!-- Main Heading Wordmark -->
         <img
-          src={cdnUrl('/wordmark.svg')}
+          src={cdnUrl("/wordmark.svg")}
           alt="Build Australia"
           class="hidden lg:block w-full h-auto object-contain"
         />
         <img
-          src={cdnUrl('/header-wordmark-mobile.svg')}
+          src={cdnUrl("/header-wordmark-mobile.svg")}
           alt="Build Australia"
           class="block lg:hidden w-full h-auto object-contain"
         />
@@ -70,7 +71,9 @@ const canonicalUrl = "https://buildaustralia.com/";
     <OverviewWithImage
       title="THE PROBLEM"
       images={["/rocks.png"]}
-      imageAlts={["Raw materials and commodity dependence represented by extracted rocks"]}
+      imageAlts={[
+        "Raw materials and commodity dependence represented by extracted rocks",
+      ]}
     >
       <span>
         We have traded the hard yakka of building for the easy comfort of
@@ -86,13 +89,15 @@ const canonicalUrl = "https://buildaustralia.com/";
       textColor="text-mist"
       textPosition="bottom"
       gridLineColor="#F8F6E880"
-      text={["We aren't here to tinker.", "We're here to terraform."]}
+      text={["Building is how ordinary people get ahead"]}
     />
 
     <OverviewWithImage
       title="THE SOLUTION"
       images={["/machine.png"]}
-      imageAlts={["Industrial machinery representing domestic manufacturing capability"]}
+      imageAlts={[
+        "Industrial machinery representing domestic manufacturing capability",
+      ]}
     >
       <span>
         We believe the best way to raise living standards is to build. A shift
@@ -100,16 +105,18 @@ const canonicalUrl = "https://buildaustralia.com/";
       </span>
       <br /><br />
       <span>
-        We need capital flowing into productive industry - companies, factories,
-        infrastructure, and abundant energy - not just investment properties.
+        We need capital flowing into productive and creative industries -
+        companies, factories, infrastructure, culture, and abundant energy - not
+        just investment properties.
       </span>
     </OverviewWithImage>
 
     <TextWithImage
-      image="/satdish.jpg"
+      image="/inner_city_red_plaza.png"
       textColor="text-mist"
       textPosition="bottom"
       gridLineColor="#F8F6E880"
+      overlay
       text={["This is how we  ", "restore the 'Fair Go'"]}
     />
 
@@ -125,53 +132,37 @@ const canonicalUrl = "https://buildaustralia.com/";
         Industry at scale creates the high-wage jobs and lower costs that allow
         Australian families to thrive, rather than just survive. It ensures our
         children inherit a nation of opportunity, not just a housing market they
-        can't afford.
+        can’t afford.
       </span>
       <br />
       <br />
       <span>
         We have the land, the potential energy, and the talent. Now we need the
-        courage.
+        courage. Let’s make Australia a nation that creates things again.
       </span>
     </OverviewWithImage>
 
     <TextWithImage
-      image="/steel-foundry-manufacturing.jpg"
+      image="/rail_station.jpg"
       textColor="text-mist"
       textPosition="center"
       gridLineColor="#F8F6E880"
-      text={["Let's make Australia a nation ", "that makes stuff again."]}
+      overlay
+      text={["Let's make Australia a nation that makes stuff again."]}
     />
 
-    <TextWithImage
-      text={["What are you doing to ", "manifest Hyperaustralia?"]}
-    />
+    <!-- <TextWithImage text={["What can Australia build?"]} /> -->
 
-    <section class="bg-mist text-bark px-5 lg:px-10 py-16 border-t border-b border-bark/20">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-heading mb-8">Quick Facts</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm lg:text-base">
-          <article class="bg-khaki/50 p-5 rounded-lg">
-            <h3 class="font-semibold mb-2">What is Build Australia?</h3>
-            <p>
-              A non-partisan movement focused on productivity, industrial capability, and long-term national prosperity.
-            </p>
-          </article>
-          <article class="bg-khaki/50 p-5 rounded-lg">
-            <h3 class="font-semibold mb-2">What does the project track?</h3>
-            <p>
-              Data-driven pages and tools that map what Australia currently manufactures and where capability gaps exist.
-            </p>
-          </article>
-          <article class="bg-khaki/50 p-5 rounded-lg">
-            <h3 class="font-semibold mb-2">Why does this matter?</h3>
-            <p>
-              Strong domestic industry supports higher wages, stronger supply chains, and greater strategic resilience.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <TheLatest
+      description="Lorem ipsum in porta scelerisque ultrices molestie lectus egestas donec ipsum mattis risus porta gravida lacus est enim eu pellentesque posuere ligula nulla viverra volutpat vitae pellentesque duis ac tempus adipiscing tellus."
+      product={{
+        name: "What can Australia build?",
+        description:
+          "This interactive guide helps you explore the connections between our abundant resources, inventiveness, and production capability, prompting the question: why not us?",
+        image: "/satdish.jpg",
+        link: "/projects/what-can-australia-build",
+      }}
+    />
 
     <Contact
       heading={["Join the", "Movement"]}

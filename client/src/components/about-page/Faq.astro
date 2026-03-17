@@ -15,7 +15,7 @@ const { sidebarLabel, heading, faqs } = Astro.props;
 
 <section
   id="faqs"
-  class="scroll-mt-20 flex flex-col gap-10 pb-10 lg:pb-20 pt-16 lg:pt-20 relative"
+  class="scroll-mt-20 flex flex-col gap-10 pb-10 lg:pb-20 pt-16 lg:pt-20 relative border-t-[0.5px] border-t-bark/40"
 >
   <div class="pl-2.5 lg:hidden">
     <div
@@ -57,7 +57,10 @@ const { sidebarLabel, heading, faqs } = Astro.props;
             </svg>
           </div>
           <div class="text-paragraphs-mobile lg:text-paragraphs grid grid-rows-[0fr] transition-all duration-300 [.accordion[open]_&]:py-5 [.accordion[open]_&]:grid-rows-[1fr]">
-            <div class="overflow-hidden whitespace-pre-line">{faq.answer}</div>
+            <div
+              class="overflow-hidden whitespace-pre-line [&_a]:underline"
+              set:html={faq.answer}
+            />
           </div>
         </div>
       ))

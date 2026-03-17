@@ -40,107 +40,151 @@ const beliefs = [
 ];
 
 const members = [
-  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
-  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
-  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
-  { name: "Franko Ali", role: "Lorem ipsum leo", linkedIn: "https://www.linkedin.com/in/franko-ali/" },
+  {
+    name: "Franko Ali",
+    role: "Lorem ipsum leo",
+    linkedIn: "https://www.linkedin.com/in/franko-ali/",
+  },
+  {
+    name: "Franko Ali",
+    role: "Lorem ipsum leo",
+    linkedIn: "https://www.linkedin.com/in/franko-ali/",
+  },
+  {
+    name: "Franko Ali",
+    role: "Lorem ipsum leo",
+    linkedIn: "https://www.linkedin.com/in/franko-ali/",
+  },
+  {
+    name: "Franko Ali",
+    role: "Lorem ipsum leo",
+    linkedIn: "https://www.linkedin.com/in/franko-ali/",
+  },
 ];
 
 const faqs = [
   {
-    question: "Is Build Australia a thinktank or politically-affiliated?",
+    question: "Is Build Australia politically-affiliated?",
     answer:
-      "No. We are explicitly non-partisan, and do not have affiliations with any political party. We welcome all members and supporters who share our belief that Australia is the best country in the world, and can be even better. We believe Australia has underperformed as a nation in recent memory, and a shift in mindset is needed.",
+      "No. Build Australia is explicitly non-partisan. We are not aligned with any political party, faction or candidate. We are not a thinktank nor formal lobbying organisation. We are a movement for all who believe Australia can be better, and that a stronger future will come from building more of what matters: companies, industries, infrastructure, culture and capability.\n\nWe care about outcomes. If a good idea helps Australia become more productive, ambitious and prosperous, we are interested in it.",
   },
   {
-    question: "What is Build Australia?",
+    question: "How are donations used?",
     answer:
-      "Build Australia is a (not-for-profit) movement and a mindset. Our mission is to inspire Australians to adopt a new narrative of ambition, creativity and productivity. We aim to empower our nation's builders with belief, while pushing for an Australia where innovation and entrepreneurship can flourish.\n\nOur manifesto details why we exist and what we believe.",
+      "Build Australia (Society for the Enhancement of Australian Prosperity Inc.) is a registered not-for-profit and charitable organisation. 100% of donations help us build and run the movement from digital infrastructure, to community activities, operations and more.\n\nAs Build Australia grows, we will be clear about how support is used and to direct resources toward work that expands our impact and helps more Australians get involved.",
   },
-
   {
     question: "What does Build Australia do?",
     answer:
-      "Build Australia is at the beginning of its journey. We will be hosting events, speaking to builders, launching our own projects and initiatives, and sharing our stories. If you'd like to follow along and learn about activities as they come up, you can sign up to our newsletter, or get involved.",
+      'Build Australia is at the beginning of its journey. We will be hosting events, publishing essays and content, empowering builders, and launching our own projects and initiatives. Sign up to our newsletter for updates or let us know if you\'re keen to <a href="/get-involved">get involved</a>.',
   },
   {
     question: "Who is behind the project?",
     answer:
-      "Build Australia is a collective of passionate volunteers and supporters, with a small team guiding its direction.",
+      'Build Australia is a collective of passionate volunteers and supporters, with a <a href="http://linkedin.com/company/buildaustralia/" target="_blank" rel="noopener noreferrer">small team</a> guiding its direction.',
   },
   {
     question: "How are you funded?",
     answer:
-      "Build Australia is funded by donations and our merchandise. If you would like to support us, please donate here or head to our store.",
+      'Build Australia is funded by donations, merchandise, and supporters who proudly display the Build Australia flag. If you would like to support us, please donate here or head to <a href="https://store.buildaustralia.com/" target="_blank" rel="noopener noreferrer">our store</a>.',
   },
   {
-    question: "What is your ultimate goal?",
+    question: "What is your goal?",
     answer:
-      "Our goal is to affect change and inspire all Australians to build. That will take many forms, from inspiring young Australians to start companies, restoring national pride and advocating for actions that lead to structural change.",
+      "Our initial goals are to plant a flag around this much-needed change in mindset, and to get Australians discussing openly and earnestly the need to build. This building must take many forms — we need more people starting companies, restoring national pride, and advocating for actions that lead to structural change.",
   },
   {
     question: "How do I join the movement?",
     answer:
-      "Anyone who wants to be a part of Build Australia is welcome!\n\nWe'll be hosting a wide range of activities, many of which will present opportunities for people of all skills and backgrounds to get directly involved.\n\nPlease complete our form to stay up to date on all relevant opportunities to get involved.",
+      'Anyone who wants to be a part of Build Australia is welcome! We acknowledge that patriotism has different meanings for each Australian, but are optimistic we can build a more unified and capable country, together.\n\nWe\'ll be hosting a wide range of activities, many of which will present opportunities for people of all skills and backgrounds to get directly involved.\n\nPlease complete our form to stay up to date on all relevant opportunities to get involved. Follow us on <a href="http://linkedin.com/company/buildaustralia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://x.com/build_aus" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://instagram.com/build_aus" target="_blank" rel="noopener noreferrer">Instagram</a>.',
   },
 ];
 ---
 
 <Layout title="About - Build Australia">
-  <div class="">
-    <section
-      class="grid-lines bg-mist flex flex-col lg:flex-row gap-10 lg:gap-0 py-10 lg:py-20 px-2.5 lg:px-0"
-    >
-      <div
-        class="text-h3-mobile lg:text-h3 text-coast font-heading lg:w-1/3 px-2.5 lg:pl-10 lg:pr-0"
-      >
-        What is Build Australia?
-      </div>
-      <div
-        class="text-paragraphs-mobile lg:text-paragraphs lg:w-1/3 px-2.5 lg:px-5"
-      >
-        <span>
-          Build Australia is a (not-for-profit) movement and a mindset. Our
-          mission is to inspire Australians to adopt a new narrative of
-          ambition, creativity and productivity.
-        </span>
-        <br />
-        <br />
-        <span>
-          We aim to empower our nation's builders with belief, while pushing for
-          an Australia where innovation and entrepreneurship can flourish.
-        </span>
-      </div>
-      <!-- <div class="w-1/3"></div> -->
-    </section>
+  <div class="relative">
+    <div class="grid-lines bg-mist relative">
+      <div class="flex flex-col lg:flex-row">
+        <div class=" lg:w-1/3">
+          <div class="pt-10 lg:py-20 px-2.5 lg:px-0 lg:pr-5">
+            <div
+              class="text-h3-mobile lg:text-h3 text-coast font-heading px-2.5 lg:pl-10 lg:pr-0"
+            >
+              What is Build Australia?
+            </div>
+          </div>
+          <div class="hidden lg:block sticky top-20">
+            <SidebarNav />
+          </div>
+        </div>
+        <div class="w-full lg:w-2/3">
+          <section
+            id="about"
+            class="flex flex-col lg:flex-row gap-10 lg:gap-0 py-10 lg:py-20 px-2.5 lg:px-0"
+          >
+            <div
+              class="text-paragraphs-mobile lg:text-paragraphs lg:w-1/2 px-2.5 lg:px-5"
+            >
+              <span>
+                Build Australia is a movement and mindset shift to shake this
+                country out of stagnation. Our mission is to reignite Australian
+                industry, creativity, and ambition.
+              </span>
+            </div>
+            <div
+              class="lg:w-1/2 text-paragraphs-mobile lg:text-paragraphs px-2.5 lg:px-5 lg:pr-10"
+            >
+              <div class="text-h3-mobile font-heading">Our vision</div>
+              <br />
+              <span>
+                The new Australian dream must be bigger: a nation that makes
+                things, that exports ideas, not just resources, that builds
+                companies and culture the world admires, and that leaves future
+                generations with greater prosperity.
+              </span>
+              <br />
+              <br />
+              <div class="text-h3-mobile font-heading">Our goal</div>
+              <br />
 
-    <Beliefs beliefs={beliefs} image="/production-plant.jpg" />
+              <span>
+                We acknowledge our growth engine has stalled, and our culture is
+                divided. Our goal is for Australia to achieve
+                <ul class="list-disc pl-10 py-5">
+                  <li>New businesses</li>
+                  <li>GDP per capita growth</li>
+                  <li>Share of investment into productive assets</li>
+                </ul>
+                We aim to achieve this through a new platform for inspirational stories,
+                transparent data, and a community with an air of optimism and high
+                agency.
+              </span>
+            </div>
+          </section>
 
-    <div class="grid-lines relative flex flex-col lg:flex-row">
-      <div class="w-full lg:w-1/3">
-        <SidebarNav />
-      </div>
-      <div class="lg:w-2/3">
-        <Goals
-          sidebarLabel="Our goal"
-          paragraphs={[
-            "Our initial goals are to plant a flag around this much-needed change in mindset, and to get Australians discussing openly and earnestly the need to build.",
-            "This building must take many forms — we need more people starting companies, restoring national pride, and advocating for actions that lead to structural change.",
-          ]}
-          buttonText="GET INVOLVED"
-          image="/satdish.jpg"
-          imageAlt="Satellite dish"
-        />
-        <Team
+          <Beliefs beliefs={beliefs} image="/production-plant.jpg" />
+
+          <Goals
+            sidebarLabel="Our goal"
+            paragraphs={[
+              "Our initial goals are to plant a flag around this much-needed change in mindset, and to get Australians discussing openly and earnestly the need to build.",
+              "This building must take many forms — we need more people starting companies, restoring national pride, and advocating for actions that lead to structural change.",
+            ]}
+            buttonText="GET INVOLVED"
+            image="/satdish.jpg"
+            imageAlt="Satellite dish"
+          />
+          <!-- <Team
           sidebarLabel="The team behind the project"
           description="Build Australia is a collective of passionate volunteers and supporters, with a small team guiding its direction"
           members={members}
-        />
-        <Faq
-          sidebarLabel="FAQs"
-          heading="Lorem ipsum dolor sit amet consectetur. Lacus ornare elementum pellentesque porta sed non diam dictumst."
-          faqs={faqs}
-        />
+        /> -->
+          <Faq
+            sidebarLabel="FAQs"
+            heading="Lorem ipsum dolor sit amet consectetur. Lacus ornare elementum pellentesque porta sed non diam dictumst."
+            faqs={faqs}
+          />
+        </div>
       </div>
     </div>
     <Contact

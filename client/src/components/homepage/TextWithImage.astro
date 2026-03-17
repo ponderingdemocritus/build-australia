@@ -1,5 +1,5 @@
 ---
-import { cdnUrl } from '@/lib/cdn';
+import { cdnUrl } from "@/lib/cdn";
 
 interface Props {
   text: string | string[];
@@ -9,6 +9,7 @@ interface Props {
   textPosition?: "center" | "bottom" | "top";
   italic?: boolean;
   gridLineColor?: string;
+  overlay?: boolean;
 }
 
 const {
@@ -18,6 +19,7 @@ const {
   textColor = "text-coast",
   textPosition = "center",
   gridLineColor = "#463c2e4d",
+  overlay = false,
 } = Astro.props;
 
 const positionClasses: Record<string, string> = {
@@ -37,12 +39,13 @@ const positionClasses: Record<string, string> = {
   {
     image && (
       <img
-        src={cdnUrl(image!)}
+        src={image!}
         alt=""
         class="absolute inset-0 w-full h-full object-cover"
       />
     )
   }
+  {overlay && <div class="absolute inset-0 bg-black/30" />}
 
   <div
     class:list={[
@@ -53,7 +56,7 @@ const positionClasses: Record<string, string> = {
   >
     <h2
       class:list={[
-        "text-h3-mobile lg:text-h2 font-heading flex flex-col",
+        "text-h2-mobile lg:text-h2 font-heading flex flex-col",
         textColor,
       ]}
     >
