@@ -195,7 +195,8 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
           <div className="grid grid-cols-1 gap-10 lg:gap-0 lg:grid-cols-[33.33%_33.33%_33.33%] items-center">
             <div className="lg:pl-10 lg:pr-5 px-5">
               <h1 className="text-h3-mobile lg:text-h3 font-bold">
-                What is Build<br />Australia?
+                What is<br /> 
+                 Build Australia?
               </h1>
             </div>
             <div className="px-5">
@@ -286,7 +287,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
             </div>
           </div>
           {/* Product grid */}
-          <div className="py-6 px-2.5 lg:px-5">
+          <div className="pt-5 pb-16 lg:py-10 px-2.5 lg:px-5">
             {filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredProducts.map(product => (
