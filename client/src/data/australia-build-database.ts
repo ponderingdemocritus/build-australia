@@ -210,6 +210,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M002')!
     ],
     icon: '🏠',
+    image: '/house.png',
     searchTerms: ['houses', 'homes', 'residential construction', 'housing', 'dwellings']
   },
   {
@@ -225,6 +226,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M003')!
     ],
     icon: '☀️',
+    image: '/solar.png',
     searchTerms: ['solar panels', 'photovoltaic', 'pv', 'solar modules']
   },
   {
@@ -241,6 +243,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M005')!
     ],
     icon: '🚀',
+    image: '/satellite.png',
     searchTerms: ['rockets', 'launch vehicles', 'spacecraft', 'orbital rockets']
   },
   {
@@ -257,6 +260,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M006')!
     ],
     icon: '🔋',
+    image: '/battery.png',
     searchTerms: ['batteries', 'lithium batteries', 'energy storage', 'battery packs']
   },
   {
@@ -273,6 +277,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M008')!
     ],
     icon: '🏗️',
+    image: '/steel.png',
     searchTerms: ['steel', 'steel products', 'metal', 'iron']
   },
   {
@@ -290,6 +295,7 @@ export const PRODUCTS: Product[] = [
       MANUFACTURERS.find(m => m.id === 'M011')!
     ],
     icon: '⚡',
+    image: '/energy.png',
     searchTerms: ['energy', 'electricity', 'power', 'renewables', 'generation']
   }
 ];
