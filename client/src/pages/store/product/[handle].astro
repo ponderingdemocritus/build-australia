@@ -1,12 +1,16 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { ShopProductDetail } from '../../../components/react/shop/ShopProductDetail';
-import { shopifyFetch, normalizeProducts, PRODUCTS_QUERY, formatPrice } from '../../../lib/shopify';
+import { shopifyFetch, normalizeProducts, normalizeProduct, PRODUCTS_QUERY, PRODUCT_RECOMMENDATIONS_QUERY } from '../../../lib/shopify';
 import type { ShopifyProduct } from '../../../lib/shopify/types';
 import type { ShopifyConnection } from '../../../lib/shopify/types';
 
 interface ProductsResponse {
   products: ShopifyConnection<any>;
+}
+
+interface RecommendationsResponse {
+  productRecommendations: any[];
 }
 
 export async function getStaticPaths() {
@@ -18,13 +22,33 @@ export async function getStaticPaths() {
     return [];
   }
 
-  return products.map((product) => ({
-    params: { handle: product.handle },
-    props: { product },
-  }));
+  const paths = await Promise.all(
+    products.map(async (product) => {
+      let recommendations: ShopifyProduct[] = [];
+      try {
+        const recData = await shopifyFetch<RecommendationsResponse>(
+          PRODUCT_RECOMMENDATIONS_QUERY,
+          { productId: product.id },
+        );
+        recommendations = (recData.productRecommendations || [])
+          .map(normalizeProduct)
+          .slice(0, 4);
+      } catch {}
+
+      return {
+        params: { handle: product.handle },
+        props: { product, recommendations },
+      };
+    }),
+  );
+
+  return paths;
 }
 
-const { product } = Astro.props as { product: ShopifyProduct };
+const { product, recommendations } = Astro.props as {
+  product: ShopifyProduct;
+  recommendations: ShopifyProduct[];
+};
 const title = `${product.title} - Store - Build Australia`;
 const description = product.description?.slice(0, 160) || `Shop ${product.title} at Build Australia.`;
 const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}`;
@@ -37,7 +61,7 @@ const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}
   ogType="product"
   ogImage={product.featuredImage?.url}
 >
-  <div class="min-h-screen bg-mist pt-20">
-    <ShopProductDetail initialProduct={product} client:load />
+  <div class="min-h-screen bg-mist grid-lines grid-lines--no-left-inner grid-lines--no-right-inner ">
+    <ShopProductDetail initialProduct={product} recommendations={recommendations} client:load />
   </div>
 </Layout>

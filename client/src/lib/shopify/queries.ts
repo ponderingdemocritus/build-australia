@@ -61,6 +61,20 @@ const PRODUCT_FIELDS = `
       currencyCode
     }
   }
+  metafield(namespace: "custom", key: "accordion") {
+    references(first: 10) {
+      edges {
+        node {
+          ... on Metaobject {
+            fields {
+              key
+              value
+            }
+          }
+        }
+      }
+    }
+  }
 `;
 
 export const PRODUCTS_QUERY = `
@@ -107,6 +121,14 @@ export const COLLECTIONS_QUERY = `
           }
         }
       }
+    }
+  }
+`;
+
+export const PRODUCT_RECOMMENDATIONS_QUERY = `
+  query ProductRecommendations($productId: ID!) {
+    productRecommendations(productId: $productId) {
+      ${PRODUCT_FIELDS}
     }
   }
 `;

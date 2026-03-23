@@ -12,10 +12,10 @@ export function ShopProductCard({ product }: Props) {
   return (
     <a
       href={`/store/product/${product.handle}`}
-      className="group block border border-bark/10 bg-mist hover:bg-sand transition-colors duration-300"
+      className="group block border-[0.5px] rounded-[6px] overflow-hidden bg-mist border-bark transition-colors duration-300"
     >
       {image && (
-        <div className="aspect-square overflow-hidden bg-sand">
+        <div className="aspect-square overflow-hidden bg-sand/30">
           <img
             src={image.url}
             alt={image.altText || product.title}
@@ -26,12 +26,12 @@ export function ShopProductCard({ product }: Props) {
           />
         </div>
       )}
-      <div className="p-5">
+      <div className="pl-10 py-10 bg-sand">
         <h3 className="font-mono text-accents uppercase text-bark tracking-[-0.06em]">
           {product.title}
         </h3>
         <div className="mt-2 flex items-center justify-between">
-          <span className="font-mono text-accents text-bark/70">
+          <span className="font-mono text-accents text-bark/60">
             {formatPrice(price)}
           </span>
           {!product.availableForSale && (

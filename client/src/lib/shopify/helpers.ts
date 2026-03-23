@@ -4,11 +4,26 @@ import type {
   ShopifyPrice,
   ShopifyConnection,
   ShopifyImage,
+  AccordionItem,
 } from './types';
 
 /** Flatten Shopify edges/nodes into a plain array */
 export function flattenEdges<T>(connection: ShopifyConnection<T> | undefined): T[] {
   return connection?.edges?.map((edge) => edge.node) ?? [];
+}
+
+/** Extract accordion items from the custom.accordion metafield */
+function extractAccordion(raw: any): AccordionItem[] {
+  const refs = raw?.metafield?.references;
+  if (!refs) return [];
+  return flattenEdges<any>(refs)
+    .map((node: any) => {
+      const fields = node.fields || [];
+      const title = fields.find((f: any) => f.key === 'title')?.value || '';
+      const description = fields.find((f: any) => f.key === 'description')?.value || '';
+      return { title, description };
+    })
+    .filter((item: AccordionItem) => item.title || item.description);
 }
 
 /** Normalize a raw Shopify product response (flatten edges/nodes on images and variants) */
@@ -17,6 +32,7 @@ export function normalizeProduct(raw: any): ShopifyProduct {
     ...raw,
     images: flattenEdges<ShopifyImage>(raw.images),
     variants: flattenEdges<ShopifyProductVariant>(raw.variants),
+    accordion: extractAccordion(raw),
   };
 }
 
