@@ -4,6 +4,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.pan-zoom-hover {
+  transition: transform 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+  will-change: transform;
+}
+
+@media (hover: none) {
+  @keyframes pan-lr {
+    0%   { transform: scale(1.06) translateX(-2%); }
+    50%  { transform: scale(1.06) translateX(2%); }
+    100% { transform: scale(1.06) translateX(-2%); }
+  }
+
+  .pan-zoom-hover {
+    animation: pan-lr 12s ease-in-out infinite;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pan-zoom-hover {
+    animation: none;
+    transition: none;
+  }
+}
+
 body {
   @apply m-0;
 
