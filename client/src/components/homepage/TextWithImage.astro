@@ -10,6 +10,7 @@ interface Props {
   italic?: boolean;
   gridLineColor?: string;
   overlay?: boolean;
+  class?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   textPosition = "center",
   gridLineColor = "#463c2e4d",
   overlay = false,
+  class: className = "",
 } = Astro.props;
 
 const positionClasses: Record<string, string> = {
@@ -31,8 +33,9 @@ const positionClasses: Record<string, string> = {
 
 <section
   class:list={[
-    "grid-lines relative z-10 min-h-screen flex flex-col px-5 lg:px-10 py-20 ",
+    "grid-lines relative z-10 min-h-screen flex flex-col px-5 lg:px-10 py-20",
     !image && bgColor,
+    className,
   ]}
   style={`--grid-line-color: ${gridLineColor};`}
 >
@@ -41,7 +44,9 @@ const positionClasses: Record<string, string> = {
       <img
         src={image!}
         alt=""
-        class="absolute inset-0 w-full h-full object-cover"
+        class:list={[
+          "absolute inset-0 w-full h-full object-cover image-class "
+        ]}
       />
     )
   }
