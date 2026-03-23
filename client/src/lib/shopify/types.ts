@@ -20,6 +20,11 @@ export interface ShopifyProductVariant {
   image: ShopifyImage | null;
 }
 
+export interface AccordionItem {
+  title: string;
+  description: string;
+}
+
 export interface ShopifyProduct {
   id: string;
   handle: string;
@@ -37,6 +42,7 @@ export interface ShopifyProduct {
     minVariantPrice: ShopifyPrice;
     maxVariantPrice: ShopifyPrice;
   };
+  accordion: AccordionItem[];
 }
 
 export interface ShopifyCollection {

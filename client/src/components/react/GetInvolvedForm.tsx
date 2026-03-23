@@ -15,11 +15,68 @@ export function GetInvolvedForm() {
     vocation: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement actual form submission
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setError('');
+
+    const params = new URLSearchParams({
+      u: '69BBAF95A2FE2',
+      f: '1',
+      s: '',
+      c: '0',
+      m: '0',
+      act: 'sub',
+      v: '2',
+      or: '79d099fc-8b2b-4622-88c0-b0e7f6b8109a',
+      firstname: formData.firstName,
+      lastname: formData.surname,
+      email: formData.email,
+      'field[2]': formData.location,
+      'field[3]': formData.vocation,
+      jsonp: 'true',
+    });
+
+    // Use JSONP via script tag to bypass CORS and get a real response
+    // AC's proc.php always calls _show_thank_you as its callback
+    const script = document.createElement('script');
+    const win = window as unknown as Record<string, unknown>;
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('Request timed out'));
+        }, 10000);
+
+        const cleanup = () => {
+          clearTimeout(timeout);
+          delete win._show_thank_you;
+          script.remove();
+        };
+
+        win._show_thank_you = () => {
+          cleanup();
+          resolve();
+        };
+
+        script.src = `https://build-australia.activehosted.com/proc.php?${params.toString()}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('Failed to submit'));
+        };
+        document.body.appendChild(script);
+      });
+
+      setIsSubmitted(true);
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (field: string, value: string) => {
@@ -103,12 +160,15 @@ export function GetInvolvedForm() {
           required
         />
       </div>
+      {error && (
+        <p className="text-red-600 font-mono text-sm mt-4">{error}</p>
+      )}
       <button
         type="submit"
-        disabled={isDisabled}
+        disabled={isDisabled || isSubmitting}
         className="uppercase font-mono leading-none flex gap-2 px-4 py-3.5 items-center cursor-pointer transition-all duration-300 hover:opacity-80 bg-bark text-mist w-full justify-between mt-10 disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <span>Join the movement</span>
+        <span>{isSubmitting ? 'Submitting...' : 'Join the movement'}</span>
         <svg
           width="12"
           height="10"

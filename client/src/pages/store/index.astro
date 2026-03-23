@@ -1,8 +1,12 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { ShopProductGrid } from '../../components/react/shop/ShopProductGrid';
-import { shopifyFetch, normalizeProducts, PRODUCTS_QUERY } from '../../lib/shopify';
-import type { ShopifyConnection } from '../../lib/shopify/types';
+import Layout from "../../layouts/Layout.astro";
+import { ShopProductGrid } from "../../components/react/shop/ShopProductGrid";
+import {
+  shopifyFetch,
+  normalizeProducts,
+  PRODUCTS_QUERY,
+} from "../../lib/shopify";
+import type { ShopifyConnection } from "../../lib/shopify/types";
 
 interface ProductsResponse {
   products: ShopifyConnection<any>;
@@ -18,34 +22,39 @@ try {
   fetchError = err.message;
 }
 
-const title = 'Store - Build Australia';
-const description = 'Shop Build Australia merchandise and support Australian manufacturing.';
+const title = "Store - Build Australia";
+const description =
+  "Shop Build Australia merchandise and support Australian manufacturing.";
 ---
 
 <Layout title={title} description={description}>
   <div class="min-h-screen bg-mist">
-    <div class="max-w-6xl mx-auto px-5 lg:px-10 pt-32 pb-20">
-      <div class="mb-16">
-        <h1 class="font-heading text-h2-mobile lg:text-h2 text-bark">Store</h1>
-        <p class="mt-6 text-paragraphs-mobile lg:text-paragraphs text-bark/60 max-w-xl">
-          Support the movement. Every purchase helps fund research and advocacy for Australian manufacturing.
-        </p>
+    <section
+      class="grid-lines relative flex flex-col lg:flex-row gap-10 lg:gap-0 py-16 lg:py-20 border-b-[0.5px] border-b-bark/40 "
+    >
+      <div class="lg:w-1/3 lg:pl-10 px-5 text-h3-mobile lg:text-h3 font-bold">Store</div>
+      <div class="lg:w-1/3 px-5 text-paragraphs-mobile lg:text-paragraphs">
+        Support the movement. 100% of every purchase goes directly toward Build
+        Australia's mission.
       </div>
-
-      {fetchError ? (
-        <div class="border border-clay/30 bg-clay/5 p-8">
-          <p class="font-mono text-accents uppercase text-clay tracking-[-0.06em]">
-            Unable to load products
+    </section>
+    <div class="relative grid-lines grid-lines--no-right-inner">
+      {
+        fetchError ? (
+          <div class="border border-clay/30 bg-clay/5 p-8">
+            <p class="font-mono text-accents uppercase text-clay tracking-[-0.06em]">
+              Unable to load products
+            </p>
+            <p class="mt-2 font-mono text-[11px] text-bark/40">{fetchError}</p>
+          </div>
+        ) : products.length === 0 ? (
+          <p class="font-mono text-accents uppercase text-bark/40 tracking-[-0.06em] text-center py-20">
+            No products available yet
           </p>
-          <p class="mt-2 font-mono text-[11px] text-bark/40">{fetchError}</p>
-        </div>
-      ) : products.length === 0 ? (
-        <p class="font-mono text-accents uppercase text-bark/40 tracking-[-0.06em] text-center py-20">
-          No products available yet
-        </p>
-      ) : (
-        <ShopProductGrid products={products} client:load />
-      )}
+        ) : (
+          <ShopProductGrid products={products} client:load />
+        )
+      }
     </div>
   </div>
 </Layout>
