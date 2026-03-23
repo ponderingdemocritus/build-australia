@@ -303,7 +303,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
                         </svg>
                       </div>
                       {product.image ? (
-                        <img src={cdnUrl(product.image)} alt="" className="w-full h-full object-cover mix-blend-darken" />
+                        <img src={cdnUrl(product.image)} alt="" className="w-full h-full object-contain mix-blend-darken" />
                       ) : product.icon ? (
                         <span className="text-6xl">{product.icon}</span>
                       ) : (
