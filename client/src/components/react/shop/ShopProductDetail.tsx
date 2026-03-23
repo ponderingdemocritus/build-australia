@@ -205,12 +205,12 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
             {/* Action buttons */}
             {variant && product.availableForSale && (
               <div className="mb-8 space-y-5">
-                <a
+                {/* <a
                   href={getCheckoutUrl(domain, variant.id, quantity)}
                   className="block w-full text-center py-3 border-[0.5px] border-bark font-mono text-accents uppercase hover:border-bark/60 transition-colors duration-200"
                 >
                   Add to Cart
-                </a>
+                </a> */}
                 <a
                   href={getCheckoutUrl(domain, variant.id, quantity)}
                   className="block w-full text-center py-3 bg-bark font-mono text-accents uppercase tracking-[-0.06em] text-mist hover:bg-bark/90 transition-colors duration-200"
