@@ -1,5 +1,5 @@
 ---
-import Button from "./Button.astro";
+import { FooterSubscribeForm } from "./react/FooterSubscribeForm";
 import { cdnUrl } from "@/lib/cdn";
 ---
 
@@ -22,14 +22,7 @@ import { cdnUrl } from "@/lib/cdn";
           <!-- <div class="text-paragraphs-mobile lg:text-paragraphs">
             Society for the Enhancement of Australian Prosperity Inc.
           </div> -->
-          <div class="flex gap-2.5">
-            <input
-              type="text"
-              placeholder="Enter your email"
-              class="w-full font-mono text-accents uppercase outline-none py-2.5 border-b border-dashed border-[#463C2E]"
-            />
-            <Button text="SUBSCRIBE" />
-          </div>
+          <FooterSubscribeForm client:load />
         </div>
       </div>
 
