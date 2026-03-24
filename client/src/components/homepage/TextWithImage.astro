@@ -41,13 +41,15 @@ const positionClasses: Record<string, string> = {
 >
   {
     image && (
-      <img
-        src={image!}
-        alt=""
-        class:list={[
-          "absolute inset-0 w-full h-full object-cover image-class "
-        ]}
-      />
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src={image!}
+          alt=""
+          class:list={[
+            "w-full h-full object-cover ken-burns image-class"
+          ]}
+        />
+      </div>
     )
   }
   {overlay && <div class="absolute inset-0 bg-black/30" />}
