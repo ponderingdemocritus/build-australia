@@ -24,14 +24,14 @@ export function GetInvolvedForm() {
     setError('');
 
     const params = new URLSearchParams({
-      u: '69BBAF95A2FE2',
+      u: '1',
       f: '1',
       s: '',
       c: '0',
       m: '0',
       act: 'sub',
       v: '2',
-      or: '79d099fc-8b2b-4622-88c0-b0e7f6b8109a',
+      or: 'f5a429ca-bc80-4e6c-9ee0-8d068857a752',
       firstname: formData.firstName,
       lastname: formData.surname,
       email: formData.email,
@@ -40,22 +40,35 @@ export function GetInvolvedForm() {
       jsonp: 'true',
     });
 
-    // Use JSONP via script tag to bypass CORS and get a real response
-    // AC's proc.php always calls _show_thank_you as its callback
-    const script = document.createElement('script');
+    // AC's proc.php JSONP response calls _load_script, _show_thank_you, or _show_error
     const win = window as unknown as Record<string, unknown>;
 
     try {
       await new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.charset = 'utf-8';
+
         const timeout = setTimeout(() => {
           cleanup();
           reject(new Error('Request timed out'));
-        }, 10000);
+        }, 15000);
 
         const cleanup = () => {
           clearTimeout(timeout);
           delete win._show_thank_you;
-          script.remove();
+          delete win._show_error;
+          delete win._load_script;
+          if (script.parentNode) script.remove();
+        };
+
+        // AC calls _load_script for site tracking before the success/error callback
+        win._load_script = (url: string, callback?: () => void) => {
+          if (url) {
+            const trackScript = document.createElement('script');
+            trackScript.src = url;
+            document.head.appendChild(trackScript);
+          }
+          if (callback) callback();
         };
 
         win._show_thank_you = () => {
@@ -63,17 +76,22 @@ export function GetInvolvedForm() {
           resolve();
         };
 
+        win._show_error = (_id: string, message: string) => {
+          cleanup();
+          reject(new Error(message || 'Submission failed'));
+        };
+
         script.src = `https://build-australia.activehosted.com/proc.php?${params.toString()}`;
         script.onerror = () => {
           cleanup();
-          reject(new Error('Failed to submit'));
+          reject(new Error('Failed to connect to server'));
         };
-        document.body.appendChild(script);
+        document.head.appendChild(script);
       });
 
       setIsSubmitted(true);
-    } catch {
-      setError('Something went wrong. Please try again.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }

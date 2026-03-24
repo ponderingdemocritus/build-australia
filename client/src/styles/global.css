@@ -4,28 +4,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
-.pan-zoom-hover {
-  transition: transform 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0%, 0%); }
+  33%  { transform: scale(1.05) translate(-1%, -0.5%); }
+  66%  { transform: scale(1.05) translate(1%, 0.5%); }
+  100% { transform: scale(1) translate(0%, 0%); }
+}
+
+@keyframes pan-lr {
+  0%   { transform: scale(1.06) translateX(-2%); }
+  50%  { transform: scale(1.06) translateX(2%); }
+  100% { transform: scale(1.06) translateX(-2%); }
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease-in-out infinite;
   will-change: transform;
 }
 
 @media (hover: none) {
-  @keyframes pan-lr {
-    0%   { transform: scale(1.06) translateX(-2%); }
-    50%  { transform: scale(1.06) translateX(2%); }
-    100% { transform: scale(1.06) translateX(-2%); }
-  }
-
-  .pan-zoom-hover {
+  .ken-burns {
     animation: pan-lr 12s ease-in-out infinite;
-    transition: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pan-zoom-hover {
+  .ken-burns {
     animation: none;
-    transition: none;
   }
 }
 

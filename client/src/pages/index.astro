@@ -25,7 +25,7 @@ const canonicalUrl = "https://buildaustralia.com/";
     <h1 class="sr-only">Build Australia</h1>
     <!-- Hero Section -->
     <section
-      class="relative h-screen w-full overflow-hidden grid-lines pan-zoom-parent"
+      class="relative h-screen w-full overflow-hidden grid-lines"
       style="--grid-line-color: #F8F6E880;"
     >
       <!-- Background Image -->
@@ -33,7 +33,7 @@ const canonicalUrl = "https://buildaustralia.com/";
         <img
           src={cdnUrl("/rocket-landscape.jpg")}
           alt="Rocket landscape representing Australia's ambitious future"
-          class="w-full h-full object-cover origin-center pan-zoom-hover"
+          class="w-full h-full object-cover origin-center ken-burns"
         />
         <div class="absolute inset-0 bg-black/20"></div>
       </div>
@@ -155,7 +155,7 @@ const canonicalUrl = "https://buildaustralia.com/";
     <!-- <TextWithImage text={["What can Australia build?"]} /> -->
 
     <TheLatest
-      description="Lorem ipsum in porta scelerisque ultrices molestie lectus egestas donec ipsum mattis risus porta gravida lacus est enim eu pellentesque posuere ligula nulla viverra volutpat vitae pellentesque duis ac tempus adipiscing tellus."
+      description='See our most recent featured projects and essays below. To submit an idea, <a href="mailto:gday@buildaustralia.com" class="underline">get in touch</a>.'
       product={{
         name: "What can Australia build?",
         description:
@@ -175,30 +175,3 @@ const canonicalUrl = "https://buildaustralia.com/";
   </div>
 </Layout>
 
-<script>
-  const section = document.querySelector<HTMLElement>('.pan-zoom-parent');
-  const img = section?.querySelector<HTMLElement>('.pan-zoom-hover');
-
-  if (section && img) {
-    const MAX_X = 1.5;
-    const MAX_Y = 1.5;
-
-    section.addEventListener('mouseenter', () => {
-      img.style.transition = 'transform 3s cubic-bezier(0.215, 0.61, 0.355, 1)';
-      img.style.transform = `scale(1.03) translate(0%, 0%)`;
-    });
-
-    section.addEventListener('mousemove', (e) => {
-      const rect = section.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      img.style.transition = 'transform 1.4s cubic-bezier(0.215, 0.61, 0.355, 1)';
-      img.style.transform = `scale(1.03) translate(${x * MAX_X * 2}%, ${y * MAX_Y * 2}%)`;
-    });
-
-    section.addEventListener('mouseleave', () => {
-      img.style.transition = 'transform 2s cubic-bezier(0.215, 0.61, 0.355, 1)';
-      img.style.transform = `scale(1) translate(0%, 0%)`;
-    });
-  }
-</script>

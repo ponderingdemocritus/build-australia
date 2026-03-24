@@ -5,11 +5,9 @@ date: "2025-12-01"
 
 ## Who we are
 
-Build Australia (ABN) collects and uses personal information in Australia.
+Build Australia (trading as the 'Society for the Enhancement of Australian Prosperity Inc.' ABN 11428411602) collects and uses personal information in Australia.
 
-This policy explains how we handle your personal information when you use our website, sign up to our mailing list, attend our events or otherwise interact with us.
-
-Contact: [privacy@buildaustralia.com](mailto:privacy@buildaustralia.com)
+Contact: [gday@buildaustralia.com](mailto:gday@buildaustralia.com)
 
 ## What information we collect
 
@@ -50,7 +48,7 @@ We only collect information that we reasonably need for these purposes.
 
 We may use your email, name, state and profession to send: Newsletters and articles, Event invitations, Research requests, surveys or feedback forms, Updates about our services or activities
 
-You can opt out at any time by clicking the "unsubscribe" link in any marketing email or emailing us at [privacy@buildaustralia.com](mailto:privacy@buildaustralia.com) asking to be removed from our lists.
+You can opt out at any time by clicking the "unsubscribe" link in any marketing email or emailing us at [gday@buildaustralia.com](mailto:gday@buildaustralia.com) asking to be removed from our lists.
 
 If you opt out, we may still contact you about non-marketing matters (for example, event logistics for something you have already registered for).
 
@@ -94,7 +92,7 @@ When we no longer need personal information for our purposes, and we are not req
 
 You can request access to the personal information we hold about you, or ask us to correct it if it is inaccurate, out of date or incomplete.
 
-To do this, contact us at [privacy@buildaustralia.com](mailto:privacy@buildaustralia.com) and tell us what information you are seeking access to, or explain what needs to be corrected and why.
+To do this, contact us at [gday@buildaustralia.com](mailto:gday@buildaustralia.com) and tell us what information you are seeking access to, or explain what needs to be corrected and why.
 
 We may need to verify your identity before providing access or making changes. If we cannot provide access, we will explain why, where we are able to do so.
 
@@ -120,7 +118,7 @@ We may update this policy from time to time. The latest version will be posted o
 
 If you have any questions, or if you wish to make a complaint about how we have handled your personal information, contact:
 
-Email: [privacy@buildaustralia.com](mailto:privacy@buildaustralia.com)
+Email: [gday@buildaustralia.com](mailto:gday@buildaustralia.com)
 
 Please include your name, contact details and a description of your concern.
 
