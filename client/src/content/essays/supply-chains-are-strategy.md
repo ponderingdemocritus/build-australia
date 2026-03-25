@@ -1,5 +1,5 @@
 ---
-title: "Supply Chains Are Strategy"
+title: "[PLACEHOLDER] Supply Chains Are Strategy"
 description: "Why mapping what we make and where it goes is the first step to industrial policy."
 author: "Franko Ali"
 date: "2026-02-21"

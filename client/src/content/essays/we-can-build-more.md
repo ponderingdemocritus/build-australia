@@ -1,5 +1,5 @@
 ---
-title: "We Can Build More Than We Think"
+title: "[PLACEHOLDER] We Can Build More Than We Think"
 description: "What the database reveals about Australian manufacturing capability—and why we should use it."
 author: "Franko Ali"
 date: "2026-01-24"

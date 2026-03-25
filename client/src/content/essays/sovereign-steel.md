@@ -1,5 +1,5 @@
 ---
-title: "Sovereign Steel and Why It Matters"
+title: "[PLACEHOLDER] Sovereign Steel and Why It Matters"
 description: "How domestic steel production underpins national resilience and what losing it would cost."
 author: "Franko Ali"
 date: "2026-02-07"

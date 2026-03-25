@@ -1,5 +1,5 @@
 ---
-title: "The Forgotten Factories"
+title: "[PLACEHOLDER] The Forgotten Factories"
 description: "Inside the regional manufacturers keeping Australia running—without anyone noticing."
 author: "Franko Ali"
 date: "2026-03-05"
