@@ -8,6 +8,7 @@ import {
   createWebsiteSchema,
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE_URL,
+  SITE_URL,
   toAbsoluteUrl,
   type JsonLdNode,
 } from '../lib/seo';
@@ -64,6 +65,7 @@ const schemaList = [
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content="Build Australia" />
+    <meta property="og:logo" content={`${SITE_URL}/api/images/Logo-dark-navbar.svg`} />
     <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />

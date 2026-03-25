@@ -17,6 +17,25 @@ To build this application for production:
 npm run build
 ```
 
+## Deploying to Cloudflare Pages
+
+This project is hosted on Cloudflare Pages. The **production branch is `master`** (not `main`).
+
+To deploy to production:
+
+```bash
+# Build from project root
+npm run build --prefix client
+
+# Deploy from client/ directory (important for Pages Functions)
+cd client
+wrangler pages deploy dist --project-name=build-australia --branch=master
+```
+
+Important notes:
+- `--branch=master` is required for production. Any other branch (including `main`) creates a **preview** deployment only.
+- The deploy command **must run from `client/`** so wrangler picks up `client/functions/` (Pages Functions that serve images from R2). Running from the root will NOT include the functions bundle and images will break.
+
 ## Testing
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
