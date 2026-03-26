@@ -105,50 +105,62 @@ const faqs = [
 <Layout title="About - Build Australia">
   <div class="relative">
     <div class="grid-lines bg-mist relative">
-      <div class="flex flex-col lg:flex-row">
-        <div class=" lg:w-1/3">
-          <div class="pt-10 lg:py-20 px-2.5 lg:px-0 lg:pr-5">
-            <div
-              class="text-h3-mobile lg:text-h3 text-coast font-heading px-2.5 lg:pl-10 lg:pr-0"
-            >
-              What is Build Australia?
-            </div>
+      <section
+        id="about"
+        class="flex flex-col lg:flex-row py-10 lg:py-20 px-2.5 lg:px-0"
+      >
+        <div class="lg:w-1/3 px-2.5 lg:px-0 lg:pr-5">
+          <div
+            class="text-h3-mobile lg:text-h3 text-coast font-heading px-2.5 lg:pl-10 lg:pr-0"
+          >
+            What is Build Australia?
           </div>
-          <div class="hidden lg:block sticky top-20">
+        </div>
+        <div
+          class="w-full lg:w-1/3 text-paragraphs-mobile lg:text-paragraphs px-2.5 lg:px-5"
+        >
+          <span>
+            Build Australia is a movement and mindset shift to shake this
+            country out of stagnation. Our mission is to reignite Australian
+            industry, creativity, and ambition.
+          </span>
+          <br/>
+          <br/>
+          <span>
+            We aim to empower our nation's builders with belief, while
+            pushing for an Australia where innovation and entrepreneurship
+            can flourish.
+          </span>
+        </div>
+      </section>
+
+      <div class="flex flex-col lg:flex-row">
+        <div class="lg:w-1/3">
+          <div
+            class="hidden lg:block sticky top-0 border-t-[0.5px] border-t-bark/40"
+          >
             <SidebarNav />
           </div>
         </div>
         <div class="w-full lg:w-2/3">
           <section
-            id="about"
-            class="flex flex-col lg:flex-row gap-10 lg:gap-0 py-10 lg:py-20 px-2.5 lg:px-0"
+            class="flex flex-col lg:flex-row py-10 gap-10 lg:gap-0 lg:py-20 border-t-[0.5px] border-t-bark/40"
           >
-            <div
-              class="text-paragraphs-mobile lg:text-paragraphs lg:w-1/2 px-2.5 lg:px-5"
-            >
-              <span>
-                Build Australia is a movement and mindset shift to shake this
-                country out of stagnation. Our mission is to reignite Australian
-                industry, creativity, and ambition.
-              </span>
-            </div>
-            <div
-              class="lg:w-1/2 text-paragraphs-mobile lg:text-paragraphs px-2.5 lg:px-5 lg:pr-10"
-            >
+            <div class="lg:w-1/2 flex flex-col gap-10 px-5">
               <div class="text-h3-mobile font-heading">Our vision</div>
-              <br />
-              <span>
+
+              <span class="text-paragraphs-mobile lg:text-paragraphs">
                 The new Australian dream must be bigger: a nation that makes
                 things, that exports ideas, not just resources, that builds
                 companies and culture the world admires, and that leaves future
                 generations with greater prosperity.
               </span>
-              <br />
-              <br />
-              <div class="text-h3-mobile font-heading">Our goal</div>
-              <br />
+            </div>
 
-              <span>
+            <div class="lg:w-1/2 flex flex-col gap-10 px-5 lg:pr-10">
+              <div class="text-h3-mobile font-heading">Our goal</div>
+
+              <span class="text-paragraphs-mobile lg:text-paragraphs">
                 We acknowledge our growth engine has stalled, and our culture is
                 divided. Our goal is for Australia to achieve
                 <ul class="list-disc pl-10 py-5">
@@ -156,9 +168,9 @@ const faqs = [
                   <li>GDP per capita growth</li>
                   <li>Share of investment into productive assets</li>
                 </ul>
-                We aim to achieve this through a new platform for inspirational stories,
+                <!-- We aim to achieve this through a new platform for inspirational stories,
                 transparent data, and a community with an air of optimism and high
-                agency.
+                agency. -->
               </span>
             </div>
           </section>
@@ -180,11 +192,7 @@ const faqs = [
           description="Build Australia is a collective of passionate volunteers and supporters, with a small team guiding its direction"
           members={members}
         /> -->
-          <Faq
-            sidebarLabel="FAQs"
-            heading="FAQs"
-            faqs={faqs}
-          />
+          <Faq sidebarLabel="FAQs" heading="FAQs" faqs={faqs} />
         </div>
       </div>
     </div>
