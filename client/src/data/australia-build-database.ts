@@ -231,8 +231,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'P003',
-    slug: 'rockets',
-    name: 'Rockets',
+    slug: 'rockets-and-satellites',
+    name: 'Rockets and Satellites',
     category: 'Space',
     builtInAustralia: 'Y',
     companies: ['M004', 'M005'],
