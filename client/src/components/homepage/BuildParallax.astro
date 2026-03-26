@@ -1,5 +1,7 @@
 ---
-import { cdnUrl } from "@/lib/cdn";
+import WebGLFlag from "@/components/WebGLFlag";
+
+const flagSrc = ("/Flag-horizontal.jpg");
 ---
 
 <section
@@ -8,12 +10,16 @@ import { cdnUrl } from "@/lib/cdn";
   style="--grid-line-color:#463C2E4D;"
 >
   <div
-    class="flex flex-col justify-center items-center max-w-[310px] lg:max-w-[400px]"
+    class="w-[310px] lg:w-[500px] aspect-[800/517] mb-[-50px] "
   >
-    <img
-      src={cdnUrl("/flag-horizontal.svg")}
-      alt=""
-      class="h-full object-cover"
+    <WebGLFlag
+      client:only="react"
+      src={flagSrc}
+      width="100%"
+      height="100%"
+      waveSpeed={1.2}
+      waveIntensity={1.2}
+      shadowStrength={0.3}
     />
   </div>
 
