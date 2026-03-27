@@ -3,16 +3,17 @@ import { formatPrice } from '@/lib/shopify/helpers';
 
 interface Props {
   product: ShopifyProduct;
+  className?: string;
 }
 
-export function ShopProductCard({ product }: Props) {
+export function ShopProductCard({ product, className = '' }: Props) {
   const price = product.priceRange.minVariantPrice;
   const image = product.featuredImage;
 
   return (
     <a
       href={`/store/product/${product.handle}`}
-      className="group block border-[0.5px] rounded-[6px] overflow-hidden bg-mist border-bark transition-colors duration-300"
+      className={`group block border-[0.5px] rounded-[6px] overflow-hidden bg-mist border-bark transition-colors duration-300 ${className}`}
     >
       {image && (
         <div className="aspect-square overflow-hidden bg-sand/30">

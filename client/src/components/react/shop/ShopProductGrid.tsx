@@ -387,12 +387,12 @@ export function ShopProductGrid({ products }: Props) {
       </aside>
 
       {/* Sidebar - desktop */}
-      <aside className="hidden lg:block w-1/3 shrink-0 pl-5 pt-10 ">
-        {/* {sidebar} */}
-      </aside>
+      {/* <aside className="hidden lg:block w-1/3 shrink-0 pl-5 pt-10 ">
+        {sidebar}
+      </aside> */}
 
       {/* Main content */}
-      <div className="w-full lg:w-2/3 px-2.5 lg:pl-10 pb-16 lg:pb-20 lg:pr-10 pt-5 lg:pt-10">
+      <div className="w-full  px-2.5 lg:pl-0 pb-16 lg:pb-20 lg:pr-0 pt-5 lg:pt-10">
         {/* Mobile filter button */}
         {/* <div className="border-b border-bark/10 pb-5 mb-5 lg:hidden px-2.5">
           <button
@@ -457,10 +457,17 @@ export function ShopProductGrid({ products }: Props) {
         </div> */}
 
         {/* Product grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 px-2.5">
-          {filtered.map((product) => (
-            <ShopProductCard key={product.id} product={product} />
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-3 px-2.5 lg:px-0">
+          {filtered.map((product, index) => {
+            const pos = index % 3;
+            const marginClass =
+              pos === 0 ? 'sm:ml-10 sm:mr-5' :
+              pos === 1 ? 'sm:mx-5' :
+              'sm:mr-10 sm:ml-5';
+            return (
+              <ShopProductCard key={product.id} product={product} className={marginClass} />
+            );
+          })}
         </div>
 
         {filtered.length === 0 && (
