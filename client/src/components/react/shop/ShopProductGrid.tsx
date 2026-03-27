@@ -388,13 +388,13 @@ export function ShopProductGrid({ products }: Props) {
 
       {/* Sidebar - desktop */}
       <aside className="hidden lg:block w-1/3 shrink-0 pl-5 pt-10 ">
-        {sidebar}
+        {/* {sidebar} */}
       </aside>
 
       {/* Main content */}
       <div className="w-full lg:w-2/3 px-2.5 lg:pl-10 pb-16 lg:pb-20 lg:pr-10 pt-5 lg:pt-10">
         {/* Mobile filter button */}
-        <div className="border-b border-bark/10 pb-5 mb-5 lg:hidden px-2.5">
+        {/* <div className="border-b border-bark/10 pb-5 mb-5 lg:hidden px-2.5">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
@@ -405,10 +405,10 @@ export function ShopProductGrid({ products }: Props) {
             </svg>
             <span className="text-paragraphs-mobile">Filters</span>
           </button>
-        </div>
+        </div> */}
 
         {/* Top bar: active filter tags + sort */}
-        <div className="flex items-start justify-between mb-5 lg:mb-6 min-h-8 px-2.5">
+        {/* <div className="flex items-start justify-between mb-5 lg:mb-6 min-h-8 px-2.5">
           <div className="flex flex-wrap gap-2">
             {activeFilters.map((f) => (
               <button
@@ -454,7 +454,7 @@ export function ShopProductGrid({ products }: Props) {
               </div>
             )}
           </div>
-        </div>
+        </div> */}
 
         {/* Product grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 px-2.5">
