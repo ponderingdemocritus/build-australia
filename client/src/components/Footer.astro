@@ -3,7 +3,7 @@ import { FooterSubscribeForm } from "./react/FooterSubscribeForm";
 import { cdnUrl } from "@/lib/cdn";
 ---
 
-<footer class="bg-sand relative">
+<footer class="bg-khaki relative">
   <div class="mx-auto grid-lines" style="--grid-line-color: #463C2E4D">
     <!-- Main columns -->
     <div
@@ -16,7 +16,7 @@ import { cdnUrl } from "@/lib/cdn";
         >
           <img
             src={"/flag-horizontal.svg"}
-            class="object-contain w-[73px] h-auto"
+            class="object-contain w-[73px] h-auto border-l-[3px] border-l-sand shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
             alt="Build Australia"
           />
           <!-- <div class="text-paragraphs-mobile lg:text-paragraphs">
@@ -42,17 +42,17 @@ import { cdnUrl } from "@/lib/cdn";
           <a
             href="/projects"
             class="w-fit text-bark relative before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[1px] before:bg-current before:origin-left before:scale-x-0 hover:before:scale-x-100 before:transition-transform before:duration-300"
-            >What Australia Builds</a
-          >
-          <a
-            href="/store"
-            class="w-fit text-bark relative before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[1px] before:bg-current before:origin-left before:scale-x-0 hover:before:scale-x-100 before:transition-transform before:duration-300"
-            >Store</a
+            >Projects</a
           >
           <a
             href="/essays"
             class="w-fit text-bark relative before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[1px] before:bg-current before:origin-left before:scale-x-0 hover:before:scale-x-100 before:transition-transform before:duration-300"
             >Essays</a
+          >
+          <a
+            href="/store"
+            class="w-fit text-bark relative before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[1px] before:bg-current before:origin-left before:scale-x-0 hover:before:scale-x-100 before:transition-transform before:duration-300"
+            >Store</a
           >
         </div>
       </div>
@@ -114,12 +114,18 @@ import { cdnUrl } from "@/lib/cdn";
         All rights reserved, Society for the Enhancement of Australian
         Prosperity Inc.
       </div>
-      <div class="px-2.5 lg:pl-5 lg:pr-0">
+      <div class="px-2.5 flex gap-10 lg:pl-5 lg:pr-0">
         <a
           href="/privacy"
-          class="lg:w-fit font-mono uppercase text-black text-accents transition-all duration-300 hover:opacity-60 "
+          class="lg:w-fit font-mono uppercase text-black text-accents transition-all duration-300 hover:opacity-60"
         >
           Privacy Policy
+        </a>
+        <a
+          href="/get-involved"
+          class="lg:w-fit font-mono uppercase text-black text-accents transition-all duration-300 hover:opacity-60"
+        >
+          Get Involved
         </a>
       </div>
     </div>

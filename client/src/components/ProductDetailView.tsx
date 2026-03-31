@@ -293,7 +293,7 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
               </div>
             </div>
 
-            <p onClick={onShowSupplyChainGraph} className=" cursor-pointer font-mono text-accents-mobile lg:text-accents text-bark/40 uppercase text-center my-5 mb-5  lg:my-10">
+            <p  className=" font-mono text-accents-mobile lg:text-accents text-bark/40 uppercase text-center my-5 mb-5  lg:my-10">
               CLICK NODE TO TRACE PATH
             </p>
 

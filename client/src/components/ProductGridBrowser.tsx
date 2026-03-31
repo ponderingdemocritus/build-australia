@@ -195,13 +195,13 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
           <div className="grid grid-cols-1 gap-10 lg:gap-0 lg:grid-cols-[33.33%_33.33%_33.33%] items-center">
             <div className="lg:pl-10 lg:pr-5 px-5">
               <h1 className="text-h3-mobile lg:text-h3 font-bold">
-                What is<br /> 
+                What can<br /> 
                  Build Australia?
               </h1>
             </div>
             <div className="px-5">
               <p className="text-paragraphs-mobile lg:text-paragraphs">
-                While many believe the days of our manufacturing prowess are in the rear view, this interactive guide helps you explore the connections between our abundant resources, inventiveness, and production capability.
+                While many believe Australia’s manufacturing days are over, this interactive guide helps you explore the connections between our abundant resources, inventiveness, and production capability.
               </p>
             </div>
           </div>

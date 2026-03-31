@@ -143,7 +143,7 @@ export function MobileMenuDrawer() {
             </nav>
 
             <a
-              href="/"
+              href="/get-involved"
               onClick={closeDrawer}
               className="bg-bark text-mist py-3.5 px-4 font-mono uppercase text-accents flex items-center justify-between hover:opacity-80 transition-opacity duration-300"
             >
