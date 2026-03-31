@@ -1,11 +1,10 @@
 ---
 import Beliefs from "@/components/about-page/Beliefs.astro";
 import Layout from "../layouts/Layout.astro";
-import Goals from "@/components/about-page/goals.astro";
-import Team from "@/components/about-page/Team.astro";
 import Faq from "@/components/about-page/Faq.astro";
 import SidebarNav from "@/components/about-page/SidebarNav.astro";
 import Contact from "@/components/homepage/Contact.astro";
+import { cdnUrl } from "@/lib/cdn";
 
 const beliefs = [
   {
@@ -104,36 +103,40 @@ const faqs = [
 
 <Layout title="About - Build Australia">
   <div class="relative">
-    <div class="grid-lines bg-mist relative">
-      <section
-        id="about"
-        class="flex flex-col lg:flex-row py-10 lg:py-20 px-2.5 lg:px-0"
+    <section
+      class="grid-lines relative lg:h-[476px] pt-[120px] pb-16 lg:pt-0 lg:pb-0"
+      style="--grid-line-color: #F8F6E880"
+    >
+      <img
+        src={cdnUrl("/steel-foundry-manufacturing.jpg")}
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover z-0"
+      />
+      <div class="absolute inset-0 bg-black/50 z-0"></div>
+      <div
+        class="flex flex-col lg:flex-row gap-10 lg:gap-0 z-1 relative h-full text-mist"
       >
-        <div class="lg:w-1/3 px-2.5 lg:px-0 lg:pr-5">
-          <div
-            class="text-h3-mobile lg:text-h3 text-coast font-heading px-2.5 lg:pl-10 lg:pr-0"
-          >
-            What is Build Australia?
+        <div
+          class="lg:w-1/3 flex items-center lg:h-full pl-5 lg:pl-10 pr-5 lg:pr-5"
+        >
+          <div class="text-h3-mobile lg:text-h3 text-left">
+            What is <br /> Build Australia?
           </div>
         </div>
-        <div
-          class="w-full lg:w-1/3 text-paragraphs-mobile lg:text-paragraphs px-2.5 lg:px-5"
-        >
-          <span>
+
+        <div class="lg:w-1/3 flex items-center lg:h-full justify-center px-5">
+          <div class="text-paragraphs-mobile lg:text-paragraphs">
             Build Australia is a movement and mindset shift to shake this
             country out of stagnation. Our mission is to reignite Australian
-            industry, creativity, and ambition.
-          </span>
-          <br/>
-          <br/>
-          <span>
-            We aim to empower our nation's builders with belief, while
-            pushing for an Australia where innovation and entrepreneurship
-            can flourish.
-          </span>
+            industry, creativity, and ambition. We aim to empower our nation's
+            builders with belief, while pushing for an Australia where
+            innovation and entrepreneurship can flourish.
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
+    <div class="grid-lines bg-mist relative">
       <div class="flex flex-col lg:flex-row">
         <div class="lg:w-1/3">
           <div
@@ -164,9 +167,8 @@ const faqs = [
                 We acknowledge our growth engine has stalled, and our culture is
                 divided. Our goal is for Australia to achieve
                 <ul class="list-disc pl-10 py-5">
-                  <li>New businesses</li>
-                  <li>GDP per capita growth</li>
-                  <li>Share of investment into productive assets</li>
+                  <li>5% real GPD per capita growth by 2035</li>
+                  <li>Increase number of businesses created</li>
                 </ul>
                 <!-- We aim to achieve this through a new platform for inspirational stories,
                 transparent data, and a community with an air of optimism and high
