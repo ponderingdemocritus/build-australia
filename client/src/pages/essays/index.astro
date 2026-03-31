@@ -58,10 +58,15 @@ const canonicalUrl = "https://buildaustralia.com/essays";
         <div
           class="z-3 relative p-2.5 lg:p-5 lg:pt-10 flex flex-col justify-between h-full"
         >
-          <div
-            class="pl-5 border-l border-l-clay text-accents font-mono text-mist uppercase"
-          >
-            Featured essay
+          <div class="flex flex-col gap-2">
+            <div class="text-paragraphs-mobile lg:text-paragraphs text-mist">
+              {featured.title}
+            </div>
+            <div
+              class="pl-5 border-l border-l-clay text-accents font-mono text-mist uppercase"
+            >
+              Featured essay
+            </div>
           </div>
           <div
             class="bg-mist rounded-[6px] p-5 border border-bark flex flex-col gap-5 max-w-[421px]"
