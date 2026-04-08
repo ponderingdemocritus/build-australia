@@ -72,8 +72,9 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
   }, [finishedProducts, statusFilter])
 
   const companies = useMemo(() => {
-    return MANUFACTURERS.filter(m => product.companies.includes(m.id))
-  }, [product])
+    if (!selectedItem) return []
+    return MANUFACTURERS.filter(m => selectedItem.companies.includes(m.id))
+  }, [selectedItem])
 
 
 
@@ -208,7 +209,7 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
                       {(['all', 'Y', 'N', 'MIXED'] as const).map((status) => (
                         <button
                           key={status}
-                          onClick={() => setStatusFilter(status)}
+                          onClick={() => { setStatusFilter(status); window.scrollTo(0, 0) }}
                           className={`px-3 py-1.5 font-mono text-accents-mobile lg:text-accents transition-colors ${statusFilter === status
                             ? 'bg-sand text-bark'
                             : 'text-bark/50 hover:text-bark'
