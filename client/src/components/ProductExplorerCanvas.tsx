@@ -328,6 +328,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     // Update URL to reflect selected product
     const productUrl = `${PRODUCT_BASE_URL}/product/${product.slug}`
     window.history.pushState({ productSlug: product.slug }, '', productUrl)
+    window.scrollTo(0, 0)
   }
 
   const handleBack = () => {
@@ -344,6 +345,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     setSearchQuery('')
     setStatusFilter('all')
     setLevelFilter('all')
+    window.scrollTo(0, 0)
   }
 
   // Listen for browser back/forward navigation
@@ -357,6 +359,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
           setViewMode('detail')
           setSelectedItem(null)
           clearHighlightedPath()
+          window.scrollTo(0, 0)
           return
         }
       }
@@ -365,6 +368,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
       setSelectedProduct(null)
       setSelectedItem(null)
       clearHighlightedPath()
+      window.scrollTo(0, 0)
     }
 
     window.addEventListener('popstate', handlePopState)

@@ -111,7 +111,7 @@ export const MANUFACTURERS: Manufacturer[] = [
   {
     id: 'M008',
     name: 'Whyalla Steelworks',
-    website: 'https://www.whyalla.com',
+    website: 'https://onesteelmanufacturing.com.au',
     relatedProductId: 'P005',
     location: 'South Australia',
     dateOfAccess: '12/03/2026'
