@@ -139,6 +139,158 @@ export const MANUFACTURERS: Manufacturer[] = [
     relatedProductId: 'P006',
     location: 'National',
     dateOfAccess: '12/03/2026'
+  },
+  {
+    id: 'M012',
+    name: 'BHP',
+    website: 'https://www.bhp.com',
+    relatedProductId: 'P005',
+    location: 'National',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M013',
+    name: 'Rio Tinto',
+    website: 'https://www.riotinto.com',
+    relatedProductId: 'P005',
+    location: 'National',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M014',
+    name: 'Fortescue',
+    website: 'https://www.fortescue.com',
+    relatedProductId: 'P005',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M015',
+    name: 'Boral',
+    website: 'https://www.boral.com.au',
+    relatedProductId: 'P001',
+    location: 'National',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M016',
+    name: 'CSR',
+    website: 'https://www.csr.com.au',
+    relatedProductId: 'P001',
+    location: 'National',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M017',
+    name: 'Brickworks',
+    website: 'https://www.brickworks.com.au',
+    relatedProductId: 'P001',
+    location: 'New South Wales',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M018',
+    name: 'Adbri',
+    website: 'https://www.adbri.com.au',
+    relatedProductId: 'P001',
+    location: 'South Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M019',
+    name: 'Pilbara Minerals',
+    website: 'https://www.pilbaraminerals.com.au',
+    relatedProductId: 'P004',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M020',
+    name: 'Woodside Energy',
+    website: 'https://www.woodside.com',
+    relatedProductId: 'P006',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M021',
+    name: 'Santos',
+    website: 'https://www.santos.com',
+    relatedProductId: 'P006',
+    location: 'South Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M022',
+    name: 'Alcoa of Australia',
+    website: 'https://www.alcoa.com',
+    relatedProductId: 'P001',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M023',
+    name: 'Sims Limited',
+    website: 'https://www.simsltd.com',
+    relatedProductId: 'P005',
+    location: 'New South Wales',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M024',
+    name: 'Rheem Australia',
+    website: 'https://www.rheem.com.au',
+    relatedProductId: 'P001',
+    location: 'New South Wales',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M025',
+    name: 'South32',
+    website: 'https://www.south32.net',
+    relatedProductId: 'P005',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M026',
+    name: 'Capral',
+    website: 'https://www.capral.com.au',
+    relatedProductId: 'P001',
+    location: 'New South Wales',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M027',
+    name: 'Hyne Timber',
+    website: 'https://www.hynetimber.com.au',
+    relatedProductId: 'P001',
+    location: 'Queensland',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M028',
+    name: 'Caroma',
+    website: 'https://www.caroma.com.au',
+    relatedProductId: 'P001',
+    location: 'National',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M029',
+    name: 'IGO Limited',
+    website: 'https://www.igo.com.au',
+    relatedProductId: 'P004',
+    location: 'Western Australia',
+    dateOfAccess: '08/04/2026'
+  },
+  {
+    id: 'M030',
+    name: 'Whitehaven Coal',
+    website: 'https://www.whitehavencoal.com.au',
+    relatedProductId: 'P006',
+    location: 'New South Wales',
+    dateOfAccess: '08/04/2026'
   }
 ];
 
