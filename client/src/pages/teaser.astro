@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import WebGLFlag from "@/components/WebGLFlag";
+
+const pageTitle = "Build Australia - Coming Soon";
+const pageDescription =
+  "Build Australia is a movement and mindset shift to shake this country out of stagnation. Our mission is to reignite Australian industry, creativity, and ambition.";
+const flagSrc = "/Flag-horizontal.jpg";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content="/rocket-launch-night-kangaroos.jpg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="m-0 bg-mist text-foreground">
+    <section
+      class="grid-lines bg-mist flex flex-col items-center justify-center min-h-screen relative"
+      style="--grid-line-color:#463C2E4D;"
+    >
+      <div class="w-[310px] lg:w-[500px] aspect-[800/517] mb-[-50px]">
+        <WebGLFlag
+          client:only="react"
+          src={flagSrc}
+          width="100%"
+          height="100%"
+          waveSpeed={1.2}
+          waveIntensity={1.2}
+          shadowStrength={0.3}
+        />
+      </div>
+
+      <div class="flex flex-col items-center justify-center gap-8 px-5 lg:px-10">
+        <div
+          class="text-h1-mobile lg:text-h1 font-heading text-coast flex flex-col text-center"
+        >
+          <span>It's time</span>
+          <span>to Build.</span>
+        </div>
+        <div
+          class="text-bark text-paragraphs-mobile lg:text-paragraphs max-w-[700px] text-center"
+        >
+          Build Australia is a movement and mindset shift to shake this country
+          out of stagnation. Our mission is to reignite Australian industry,
+          creativity, and ambition.
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
