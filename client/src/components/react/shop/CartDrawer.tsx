@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatPrice } from '@/lib/shopify/helpers';
 import { useShopCart } from './cart-store';
 import { CartLineItem } from './CartLineItem';
+
+const CART_DRAWER_TRANSITION_MS = 300;
 
 interface Props {
   open: boolean;
@@ -17,8 +19,55 @@ export function CartDrawer({
   const { cart, loading, mutating, error, updateLine, removeLine, checkout } = useShopCart();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [rendered, setRendered] = useState(open);
+  const [visible, setVisible] = useState(open);
+  const closeTimerRef = useRef<number | null>(null);
 
-  if (!open) return null;
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+
+    if (open) {
+      setRendered(true);
+      const frame = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    setVisible(false);
+    closeTimerRef.current = window.setTimeout(() => {
+      setRendered(false);
+      closeTimerRef.current = null;
+    }, CART_DRAWER_TRANSITION_MS);
+
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
+  }, [open]);
+
+  const requestClose = () => {
+    if (closeTimerRef.current !== null) return;
+
+    setVisible(false);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      onClose();
+    }, CART_DRAWER_TRANSITION_MS);
+  };
+
+  if (!rendered) return null;
 
   const lines = cart?.lines ?? [];
   const isBusy = loading || mutating || checkoutLoading;
@@ -42,16 +91,22 @@ export function CartDrawer({
       <button
         type="button"
         aria-label="Close cart"
-        onClick={onClose}
-        className="absolute inset-0 h-full w-full bg-black/30"
+        onClick={requestClose}
+        className={`absolute inset-0 h-full w-full bg-black/30 transition-opacity duration-300 ${
+          visible ? 'opacity-100' : 'opacity-0'
+        }`}
       />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-mist shadow-xl">
+      <aside
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-mist shadow-xl transition-all duration-300 ease-out ${
+          visible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
+        }`}
+      >
         <div className="flex items-center justify-between border-b border-bark/20 px-5 py-5">
           <h2 className="text-paragraphs">Cart</h2>
           <button
             type="button"
             aria-label="Close cart"
-            onClick={onClose}
+            onClick={requestClose}
             className="h-10 w-10 font-mono text-xl"
           >
             x

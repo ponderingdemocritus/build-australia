@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ShopifyCart } from '../src/lib/shopify/types';
 
 const cartState = {
@@ -63,6 +63,7 @@ const filledCart = (): ShopifyCart => ({
 
 describe('CartDrawer', () => {
   beforeEach(() => {
+    vi.useRealTimers();
     cartState.cart = null;
     cartState.loading = false;
     cartState.mutating = false;
@@ -72,6 +73,10 @@ describe('CartDrawer', () => {
     cartState.updateLine.mockReset();
     cartState.removeLine.mockReset();
     cartState.checkout.mockReset();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   test('renders an empty cart state with a store link', () => {
@@ -112,6 +117,22 @@ describe('CartDrawer', () => {
     await user.click(screen.getByRole('button', { name: /remove build australia tee/i }));
 
     expect(cartState.removeLine).toHaveBeenCalledWith('gid://shopify/CartLine/line-id');
+  });
+
+  test('animates out before closing', async () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+
+    render(<CartDrawer open onClose={onClose} />);
+    fireEvent.click(screen.getAllByRole('button', { name: /close cart/i })[0]!);
+
+    expect(screen.getByRole('dialog', { name: /shopping cart/i })).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   test('does not leak rejected line mutations from event handlers', async () => {
