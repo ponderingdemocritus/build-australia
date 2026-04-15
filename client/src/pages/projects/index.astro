@@ -1,6 +1,7 @@
 ---
 import Contact from "@/components/homepage/Contact.astro";
 import ExploreProjects from "@/components/what-australia-builds/explore-projects.astro";
+import { PROJECTS_COPY, SHARED_CONTACT_COPY } from "@/data/site-copy";
 import Layout from "@/layouts/Layout.astro";
 ---
 
@@ -27,10 +28,7 @@ import Layout from "@/layouts/Layout.astro";
 
       <div class="lg:w-1/3 flex items-center lg:h-full justify-center px-5">
         <div class="text-paragraphs-mobile lg:text-paragraphs">
-          While many believe the days of our manufacturing prowess are in the
-          rear view, this interactive guide helps you explore the connections
-          between our abundant resources, inventiveness, and production
-          capability.
+          {PROJECTS_COPY.description}
         </div>
       </div>
     </div>
@@ -38,10 +36,7 @@ import Layout from "@/layouts/Layout.astro";
 
   <ExploreProjects />
   <Contact
-    heading={["Join the", "Movement"]}
-    paragraphs={[
-      "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
-      "High agency, with high expectations that we can build a better Australia.",
-    ]}
+    heading={SHARED_CONTACT_COPY.heading}
+    paragraphs={SHARED_CONTACT_COPY.paragraphs}
   />
 </Layout>

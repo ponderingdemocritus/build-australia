@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] The Skills Gap Myth"
+title: "The Skills Gap Myth"
 description: "We don't have a skills shortage—we have a coordination failure. Here's how to fix it."
 author: "Franko Ali"
 date: "2026-03-07"

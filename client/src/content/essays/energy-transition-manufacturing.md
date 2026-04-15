@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] Manufacturing the Energy Transition"
+title: "Manufacturing the Energy Transition"
 description: "You can't decarbonise with imports—the case for making clean energy components locally."
 author: "Franko Ali"
 date: "2026-03-01"

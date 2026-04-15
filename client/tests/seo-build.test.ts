@@ -49,7 +49,7 @@ describe('SEO + GEO build contract', () => {
       'index.html',
       'projects/index.html',
       'projects/what-can-australia-build/index.html',
-      'projects/what-can-australia-build/product/P0001/index.html',
+      'projects/what-can-australia-build/product/houses/index.html',
       'essays/we-can-build-more/index.html',
     ];
 
@@ -81,8 +81,38 @@ describe('SEO + GEO build contract', () => {
 
   test('robots includes sitemap and sitemap index file exists', () => {
     const robotsText = readFileSync(path.join(DIST_DIR, 'robots.txt'), 'utf8');
-    expect(robotsText).toContain('Sitemap: https://buildaustralia.com/sitemap-index.xml');
+    expect(robotsText).toContain('Sitemap: https://build-australia.pages.dev/sitemap-index.xml');
     expect(existsSync(path.join(DIST_DIR, 'sitemap-index.xml'))).toBe(true);
+  });
+
+  test('generated LLM files expose a clean index and full-site markdown context', () => {
+    const llmsPath = path.join(DIST_DIR, 'llms.txt');
+    const llmsFullPath = path.join(DIST_DIR, 'llms-full.txt');
+
+    expect(existsSync(llmsPath)).toBe(true);
+    expect(existsSync(llmsFullPath)).toBe(true);
+
+    const llmsText = readFileSync(llmsPath, 'utf8');
+    const llmsFullText = readFileSync(llmsFullPath, 'utf8');
+
+    expect(llmsText.startsWith('# Build Australia')).toBe(true);
+    expect(llmsText).toContain('[Full site Markdown](https://build-australia.pages.dev/llms-full.txt)');
+    expect(llmsText).toContain('## Core Pages');
+    expect(llmsText).toContain('## Projects');
+    expect(llmsText).toContain('## Essays');
+    expect(llmsText).toContain('## Data');
+    expect(llmsText).toContain('## Optional');
+    expect(llmsText.length).toBeLessThan(12000);
+    expect(llmsText).not.toContain('https://buildaustralia.com');
+
+    expect(llmsFullText).toContain('The database reveals something important');
+    expect(llmsFullText).toContain('## Product: Batteries');
+    expect(llmsFullText).toContain('Status: Mixed / partly built in Australia');
+    expect(llmsFullText).toContain('Metricon');
+    expect(llmsFullText).toContain('Australian Housing Construction Statistics');
+    expect(llmsFullText).toContain('A call to Build Australia');
+    expect(llmsFullText).not.toMatch(/\[object Object\]|Invalid Date|\[PLACEHOLDER\]|<[^>]+>/);
+    expect(llmsFullText).not.toContain('https://buildaustralia.com');
   });
 
   test('/ has exactly one logical h1', () => {
@@ -91,7 +121,7 @@ describe('SEO + GEO build contract', () => {
   });
 
   test('sample product page has product-specific description and Product JSON-LD', () => {
-    const html = readHtml('projects/what-can-australia-build/product/P0001/index.html');
+    const html = readHtml('projects/what-can-australia-build/product/houses/index.html');
     const $ = load(html);
     const description = $('meta[name="description"]').attr('content')?.trim() ?? '';
 

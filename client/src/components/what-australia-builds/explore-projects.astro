@@ -1,5 +1,6 @@
 ---
 import Button from "../Button.astro";
+import { PROJECTS_COPY } from "@/data/site-copy";
 
 const projects = [
   {
@@ -105,8 +106,7 @@ const tags = ["All", ...uniqueTags];
             More Projects Coming Soon
           </div>
           <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
-            We're working on additional data analysis tools and interactive
-            visualizations
+            {PROJECTS_COPY.comingSoon}
           </div>
         </div>
       </div>
@@ -127,8 +127,7 @@ const tags = ["All", ...uniqueTags];
             Have a Project Idea?
           </div>
           <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40">
-            We're always looking for new ways to visualize and analyze data that
-            matters to Australia.
+            {PROJECTS_COPY.idea}
           </div>
         </div>
         <a href="/get-involved">

@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] What Korea Did Right"
+title: "What Korea Did Right"
 description: "Lessons from a country that turned industrial policy into a national superpower."
 author: "Franko Ali"
 date: "2026-03-09"

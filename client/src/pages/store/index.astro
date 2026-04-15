@@ -7,6 +7,7 @@ import {
   PRODUCTS_QUERY,
 } from "../../lib/shopify";
 import type { ShopifyConnection } from "../../lib/shopify/types";
+import { STORE_COPY } from "../../data/site-copy";
 
 interface ProductsResponse {
   products: ShopifyConnection<any>;
@@ -22,9 +23,8 @@ try {
   fetchError = err.message;
 }
 
-const title = "Store - Build Australia";
-const description =
-  "Shop Build Australia merchandise and support Australian manufacturing.";
+const title = `${STORE_COPY.title} - Build Australia`;
+const description = STORE_COPY.description;
 ---
 
 <Layout title={title} description={description}>
@@ -34,8 +34,7 @@ const description =
     >
       <div class="lg:w-1/3 lg:pl-10 px-5 text-h3-mobile lg:text-h3 font-bold">Store</div>
       <div class="lg:w-1/3 px-5 text-paragraphs-mobile lg:text-paragraphs">
-        Support the movement. 100% of every purchase goes directly toward Build
-        Australia's mission.
+        {STORE_COPY.description}
       </div>
     </section>
     <div class="relative ">

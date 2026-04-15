@@ -5,6 +5,7 @@ import Faq from "@/components/about-page/Faq.astro";
 import SidebarNav from "@/components/about-page/SidebarNav.astro";
 import Contact from "@/components/homepage/Contact.astro";
 import { cdnUrl } from "@/lib/cdn";
+import { ABOUT_COPY, SHARED_CONTACT_COPY } from "@/data/site-copy";
 
 const beliefs = [
   {
@@ -126,11 +127,7 @@ const faqs = [
 
         <div class="lg:w-1/3 flex items-center lg:h-full justify-center px-5">
           <div class="text-paragraphs-mobile lg:text-paragraphs">
-            Build Australia is a movement and mindset shift to shake this
-            country out of stagnation. Our mission is to reignite Australian
-            industry, creativity, and ambition. We aim to empower our nation's
-            builders with belief, while pushing for an Australia where
-            innovation and entrepreneurship can flourish.
+            {ABOUT_COPY.description}
           </div>
         </div>
       </div>
@@ -153,10 +150,7 @@ const faqs = [
               <div class="text-h3-mobile font-heading">Our vision</div>
 
               <span class="text-paragraphs-mobile lg:text-paragraphs">
-                The new Australian dream must be bigger: a nation that makes
-                things, that exports ideas, not just resources, that builds
-                companies and culture the world admires, and that leaves future
-                generations with greater prosperity.
+                {ABOUT_COPY.vision}
               </span>
             </div>
 
@@ -177,7 +171,7 @@ const faqs = [
             </div>
           </section>
 
-          <Beliefs beliefs={beliefs} image="/production-plant.jpg" />
+          <Beliefs beliefs={ABOUT_COPY.beliefs} image="/production-plant.jpg" />
 
           <!-- <Goals
             sidebarLabel="Our goal"
@@ -194,16 +188,13 @@ const faqs = [
           description="Build Australia is a collective of passionate volunteers and supporters, with a small team guiding its direction"
           members={members}
         /> -->
-          <Faq sidebarLabel="FAQs" heading="FAQs" faqs={faqs} />
+          <Faq sidebarLabel="FAQs" heading="FAQs" faqs={ABOUT_COPY.faqs} />
         </div>
       </div>
     </div>
     <Contact
       heading={["What are you doing to ", "manifest Hyperaustralia?"]}
-      paragraphs={[
-        "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
-        "High agency, with high expectations that we can build a better Australia.",
-      ]}
+      paragraphs={SHARED_CONTACT_COPY.paragraphs}
     />
   </div>
 </Layout>

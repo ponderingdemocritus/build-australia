@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] Rebuilding the Defence Industrial Base"
+title: "Rebuilding the Defence Industrial Base"
 description: "What AUKUS demands of Australian manufacturing and whether we're ready to deliver."
 author: "Franko Ali"
 date: "2026-02-28"

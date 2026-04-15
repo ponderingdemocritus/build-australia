@@ -3,6 +3,7 @@ import Layout from '../../../../layouts/Layout.astro';
 import { ProductExplorerCanvas } from '../../../../components/ProductExplorerCanvas';
 import { getLinksByProductId, getProductBySlug, PRODUCTS } from '../../../../data/australia-build-database';
 import { buildProductDescription, createProductSchema, createWebPageSchema } from '../../../../lib/seo';
+import { siteUrl } from '../../../../lib/site';
 
 export function getStaticPaths() {
   return PRODUCTS.map((product) => ({
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const product = getProductBySlug(slug);
 const title = product ? `${product.name} - What can Australia Build?` : 'Product Not Found';
-const canonicalUrl = `https://buildaustralia.com/projects/what-can-australia-build/product/${slug}`;
+const canonicalUrl = siteUrl(`/projects/what-can-australia-build/product/${slug}`);
 const productLinks = product ? getLinksByProductId(product.id) : [];
 const description = product
   ? buildProductDescription(product, productLinks)

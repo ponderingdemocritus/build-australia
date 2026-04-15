@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] Procurement as Industrial Policy"
+title: "Procurement as Industrial Policy"
 description: "Government buys billions in goods each year. What if that spending built capability?"
 author: "Franko Ali"
 date: "2026-03-03"

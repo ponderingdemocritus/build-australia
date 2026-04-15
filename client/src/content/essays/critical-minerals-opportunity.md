@@ -1,5 +1,5 @@
 ---
-title: "[PLACEHOLDER] The Critical Minerals Opportunity"
+title: "The Critical Minerals Opportunity"
 description: "Australia sits on the resources the world needs—here's how we turn rocks into leverage."
 author: "Franko Ali"
 date: "2026-02-14"
