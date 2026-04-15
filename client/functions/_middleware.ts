@@ -20,6 +20,15 @@ export async function onRequest(context: { request: Request; next: () => Promise
     return context.next();
   }
 
+  // Allow the public merchandise store while the rest of the site remains gated.
+  if (
+    url.pathname === "/store" ||
+    url.pathname === "/store/" ||
+    url.pathname.startsWith("/store/product/")
+  ) {
+    return context.next();
+  }
+
   // Redirect everything else to teaser
   return Response.redirect(`${url.origin}/teaser`, 302);
 }

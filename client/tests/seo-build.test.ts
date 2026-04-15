@@ -49,8 +49,10 @@ describe('SEO + GEO build contract', () => {
       'index.html',
       'projects/index.html',
       'projects/what-can-australia-build/index.html',
-      'projects/what-can-australia-build/product/P0001/index.html',
+      'projects/what-can-australia-build/product/steel/index.html',
       'essays/we-can-build-more/index.html',
+      'store/index.html',
+      'store/product/build-australia-tee/index.html',
     ];
 
     const descriptions = new Map<string, string>();
@@ -91,7 +93,7 @@ describe('SEO + GEO build contract', () => {
   });
 
   test('sample product page has product-specific description and Product JSON-LD', () => {
-    const html = readHtml('projects/what-can-australia-build/product/P0001/index.html');
+    const html = readHtml('projects/what-can-australia-build/product/steel/index.html');
     const $ = load(html);
     const description = $('meta[name="description"]').attr('content')?.trim() ?? '';
 
@@ -111,6 +113,31 @@ describe('SEO + GEO build contract', () => {
       flattened.some((entry) => entry['@type'] === 'Product'),
       'Product JSON-LD is missing on product page',
     ).toBe(true);
+  });
+
+  test('sample store product page has Product JSON-LD with offers', () => {
+    const html = readHtml('store/product/build-australia-tee/index.html');
+    const $ = load(html);
+
+    const jsonLdScripts = $('script[type="application/ld+json"]')
+      .toArray()
+      .map((el) => $(el).text())
+      .filter(Boolean);
+
+    const flattened = jsonLdScripts.flatMap((raw) => {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [parsed];
+    });
+
+    const storeProduct = flattened.find((entry) => entry['@type'] === 'Product');
+
+    expect(storeProduct, 'Store Product JSON-LD is missing').toBeTruthy();
+    expect(storeProduct?.offers).toMatchObject({
+      '@type': 'Offer',
+      price: expect.any(String),
+      priceCurrency: 'AUD',
+      availability: expect.stringContaining('InStock'),
+    });
   });
 
   test('no generated HTML contains "Invalid Date"', () => {

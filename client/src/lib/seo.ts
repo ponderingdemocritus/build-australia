@@ -1,4 +1,5 @@
 import type { Link, Product } from '../data/australia-build-database';
+import type { ShopifyProduct } from './shopify/types';
 import { toIsoDate } from './date';
 
 export const SITE_URL = 'https://build-australia.pages.dev';
@@ -110,6 +111,41 @@ export const createProductSchema = (
       url: link.url,
     })),
     dateModified: isoDate ?? undefined,
+  };
+};
+
+const shopifyNumericId = (gid: string) => gid.split('/').pop() || gid;
+
+export const createShopifyProductSchema = (
+  product: ShopifyProduct,
+  canonicalUrl: string,
+): JsonLdNode => {
+  const firstVariant = product.variants[0];
+  const offerPrice = firstVariant?.price ?? product.priceRange.minVariantPrice;
+  const images = product.images.length > 0 ? product.images : product.featuredImage ? [product.featuredImage] : [];
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description,
+    image: images.map((image) => image.url),
+    sku: firstVariant ? shopifyNumericId(firstVariant.id) : shopifyNumericId(product.id),
+    brand: {
+      '@type': 'Brand',
+      name: 'Build Australia',
+    },
+    category: product.productType || product.tags[0] || undefined,
+    url: canonicalUrl,
+    offers: {
+      '@type': 'Offer',
+      price: offerPrice.amount,
+      priceCurrency: offerPrice.currencyCode,
+      availability: product.availableForSale
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+      url: canonicalUrl,
+    },
   };
 };
 

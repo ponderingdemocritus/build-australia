@@ -4,6 +4,7 @@ import { ShopProductDetail } from '../../../components/react/shop/ShopProductDet
 import { shopifyFetch, normalizeProducts, normalizeProduct, PRODUCTS_QUERY, PRODUCT_RECOMMENDATIONS_QUERY } from '../../../lib/shopify';
 import type { ShopifyProduct } from '../../../lib/shopify/types';
 import type { ShopifyConnection } from '../../../lib/shopify/types';
+import { createShopifyProductSchema } from '../../../lib/seo';
 
 interface ProductsResponse {
   products: ShopifyConnection<any>;
@@ -14,13 +15,8 @@ interface RecommendationsResponse {
 }
 
 export async function getStaticPaths() {
-  let products: ShopifyProduct[] = [];
-  try {
-    const data = await shopifyFetch<ProductsResponse>(PRODUCTS_QUERY);
-    products = normalizeProducts(data.products);
-  } catch {
-    return [];
-  }
+  const data = await shopifyFetch<ProductsResponse>(PRODUCTS_QUERY);
+  const products = normalizeProducts(data.products);
 
   const paths = await Promise.all(
     products.map(async (product) => {
@@ -52,6 +48,7 @@ const { product, recommendations } = Astro.props as {
 const title = `${product.title} - Store - Build Australia`;
 const description = product.description?.slice(0, 160) || `Shop ${product.title} at Build Australia.`;
 const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}`;
+const jsonLd = createShopifyProductSchema(product, canonicalUrl);
 ---
 
 <Layout
@@ -60,6 +57,7 @@ const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}
   canonicalUrl={canonicalUrl}
   ogType="product"
   ogImage={product.featuredImage?.url}
+  jsonLd={jsonLd}
 >
   <div class="min-h-screen bg-mist grid-lines grid-lines--no-left-inner grid-lines--no-right-inner ">
     <ShopProductDetail initialProduct={product} recommendations={recommendations} client:load />

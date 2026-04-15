@@ -2,18 +2,18 @@ import { useState, useEffect } from 'react';
 import type { ShopifyProduct } from '@/lib/shopify/types';
 import { normalizeProduct } from '@/lib/shopify/helpers';
 import { PRODUCT_BY_HANDLE_QUERY } from '@/lib/shopify/queries';
-
-const SHOPIFY_DOMAIN = (import.meta as any).env?.PUBLIC_SHOPIFY_SHOP || '';
-const STOREFRONT_TOKEN = (import.meta as any).env?.PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN || '';
-const API_VERSION = '2025-01';
+import { getShopifyConfig } from '@/lib/shopify/config';
 
 async function clientFetch(handle: string): Promise<ShopifyProduct | null> {
-  const endpoint = `https://${SHOPIFY_DOMAIN}/api/${API_VERSION}/graphql.json`;
+  const { endpoint, storefrontToken } = getShopifyConfig();
+
+  if (!storefrontToken) return null;
+
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN,
+      'X-Shopify-Storefront-Access-Token': storefrontToken,
     },
     body: JSON.stringify({
       query: PRODUCT_BY_HANDLE_QUERY,
