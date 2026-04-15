@@ -22,16 +22,25 @@ export function CartDrawer({
   const [rendered, setRendered] = useState(open);
   const [visible, setVisible] = useState(open);
   const closeTimerRef = useRef<number | null>(null);
+  const openFrameRefs = useRef<number[]>([]);
+
+  const cancelOpenFrames = () => {
+    openFrameRefs.current.forEach((frame) => window.cancelAnimationFrame(frame));
+    openFrameRefs.current = [];
+  };
 
   useEffect(() => {
     return () => {
       if (closeTimerRef.current !== null) {
         window.clearTimeout(closeTimerRef.current);
       }
+      cancelOpenFrames();
     };
   }, []);
 
   useEffect(() => {
+    cancelOpenFrames();
+
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -39,8 +48,21 @@ export function CartDrawer({
 
     if (open) {
       setRendered(true);
-      const frame = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(frame);
+      if (!rendered) {
+        setVisible(false);
+        const firstFrame = window.requestAnimationFrame(() => {
+          const secondFrame = window.requestAnimationFrame(() => {
+            setVisible(true);
+            openFrameRefs.current = [];
+          });
+          openFrameRefs.current = [secondFrame];
+        });
+        openFrameRefs.current = [firstFrame];
+        return cancelOpenFrames;
+      }
+
+      setVisible(true);
+      return undefined;
     }
 
     setVisible(false);
