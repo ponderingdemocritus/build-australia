@@ -69,7 +69,7 @@ export const COMPANIES: TrackerCompany[] = [
   { ticker: 'DRO', name: 'DroneShield', sector: 'defence', desc: 'AI-driven counter-drone hardware and electronic warfare systems. Global leader in drone detection and defeat.' },
   { ticker: 'EOS', name: 'Electro Optic Systems', sector: 'defence', desc: 'Advanced laser technology, remote weapon systems, and space domain awareness for defence and space.' },
   { ticker: 'BIS', name: 'Bisalloy Steel Group', sector: 'defence', desc: "Australia's only manufacturer of high-tensile, armour-grade performance steel for naval and defence." },
-  { ticker: 'HCG', name: 'HighCom Limited', sector: 'defence', desc: 'Manufacturers of advanced ballistic armour, helmets, and tactical unmanned systems.', delisted: true },
+  { ticker: 'QHL', name: 'Quickstep Holdings', sector: 'defence', desc: "Australia's largest independent aerospace composites manufacturer — producing advanced carbon fibre structural components for the F-35 Joint Strike Fighter program." },
   { ticker: 'OEC', name: 'Orbital Corporation', sector: 'defence', desc: 'Heavy-fuel propulsion systems for tactical unmanned aerial vehicles (UAVs).' },
   { ticker: 'AR9', name: 'archTIS', sector: 'defence', desc: 'Zero-trust data-centric security SaaS for defence and intelligence agencies.' },
   { ticker: 'AVA', name: 'AVA Risk Group', sector: 'defence', desc: 'Fibre-optic perimeter intrusion detection and advanced security hardware.' },
@@ -109,7 +109,7 @@ export const COMPANIES: TrackerCompany[] = [
   { ticker: 'AMN', name: 'Agrimin', sector: 'agtech', desc: 'Massive onshore Sulphate of Potash fertilizer project securing domestic agricultural inputs.' },
   { ticker: 'BCI', name: 'BCI Minerals', sector: 'agtech', desc: 'World-class solar salt and potash project for agriculture and chemical manufacturing inputs.' },
   { ticker: 'SHV', name: 'Select Harvests', sector: 'agtech', desc: "One of the world's largest vertically integrated almond producers with water-efficiency tech." },
-  { ticker: 'BFC', name: 'Beston Global Food Company', sector: 'agtech', desc: 'Advanced tracking technology alongside dairy and meat processing for food provenance and quality.', delisted: true },
+  { ticker: 'NUF', name: 'Nufarm', sector: 'agtech', desc: 'Global crop protection and seed technology company — developing novel herbicides, biological crop solutions, and genetically engineered omega-3 canola from Melbourne.' },
   { ticker: 'PFT', name: 'Pure Foods Tasmania', sector: 'agtech', desc: 'Value-add food manufacturing driving premium Tasmanian agricultural products to global markets.' },
   { ticker: 'BUB', name: 'Bubs Australia', sector: 'agtech', desc: 'Sovereign infant nutrition through a vertically integrated goat dairy supply chain.' },
 
