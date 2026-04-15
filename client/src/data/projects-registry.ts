@@ -81,6 +81,21 @@ export const PROJECTS: ProjectConfig[] = [
       'Browsable database with filters',
     ],
   },
+  {
+    slug: 'stock-tracker',
+    title: 'ASX Stock Tracker',
+    description: 'Live tracker for 50 ASX-listed small-cap companies building sovereign capability across defence, manufacturing, energy, agtech, and infrastructure.',
+    status: 'Live',
+    group: '💡 Innovation & Industry',
+    path: '/projects/stock-tracker',
+    features: [
+      'Live ASX price data via Markit API',
+      '1-month sparkline charts via Yahoo Finance',
+      'Filter by sector and search by ticker/name',
+      'Grid and table view modes',
+      'Market summary statistics',
+    ],
+  },
 ];
 
 export const PROJECTS_BY_GROUP: Record<string, ProjectConfig[]> = PROJECT_GROUPS.reduce(

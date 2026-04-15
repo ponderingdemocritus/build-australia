@@ -4,7 +4,7 @@ import { PROJECTS } from '../../data/projects-registry';
 import { createWebPageSchema } from '../../lib/seo';
 
 export function getStaticPaths() {
-  const dedicatedProjectRoutes = new Set(['what-can-australia-build']);
+  const dedicatedProjectRoutes = new Set(['what-can-australia-build', 'stock-tracker']);
   return PROJECTS.filter((project) => !dedicatedProjectRoutes.has(project.slug)).map((project) => ({
     params: { slug: project.slug },
     props: { project },

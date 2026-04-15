@@ -1,0 +1,55 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Contact from "@/components/homepage/Contact.astro";
+import StockTracker from "@/components/react/StockTracker";
+import { cdnUrl } from "@/lib/cdn";
+---
+
+<Layout
+  title="ASX Stock Tracker - Build Australia"
+  description="Track 50 ASX small-cap companies building sovereign capability across defence, advanced manufacturing, clean energy, agtech, and critical infrastructure."
+>
+  <!-- Hero -->
+  <section
+    class="grid-lines relative lg:h-[476px] pt-[120px] pb-16 lg:pt-0 lg:pb-0 bg-bark"
+    style="--grid-line-color: #F8F6E820"
+  >
+    <div
+      class="flex flex-col lg:flex-row gap-10 lg:gap-0 z-1 relative h-full text-mist"
+    >
+      <div
+        class="lg:w-1/3 flex items-center lg:h-full pl-5 lg:pl-10 pr-5 lg:pr-5"
+      >
+        <div>
+          <div class="text-h3-mobile lg:text-h3 text-left font-heading">
+            ASX Stock<br />Tracker
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-tight text-mist/50 mt-4">
+            50 Companies &middot; 5 Sectors &middot; Live Data
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:w-1/3 flex items-center lg:h-full justify-center px-5">
+        <div class="text-paragraphs-mobile lg:text-paragraphs text-mist/80">
+          Tracking 50 ASX-listed small-cap companies building sovereign
+          capability across defence, advanced manufacturing, clean energy,
+          agtech, and critical infrastructure.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracker -->
+  <section class="px-5 lg:px-10 py-10">
+    <StockTracker client:only="react" />
+  </section>
+
+  <Contact
+    heading={["Join the", "Movement"]}
+    paragraphs={[
+      "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
+      "High agency, with high expectations that we can build a better Australia.",
+    ]}
+  />
+</Layout>
