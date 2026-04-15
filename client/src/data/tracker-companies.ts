@@ -92,7 +92,7 @@ export const COMPANIES: TrackerCompany[] = [
   // New Energy Tech & Cleantech
   { ticker: 'HZR', name: 'Hazer Group', sector: 'energy', desc: 'Novel process converting natural gas into low-emission hydrogen and synthetic graphite.' },
   { ticker: '14D', name: '1414 Degrees', sector: 'energy', desc: 'High-temperature thermal energy storage using molten silicon for grid stabilization.' },
-  { ticker: 'GNX', name: 'Genex Power', sector: 'energy', desc: 'Large-scale pumped storage hydro and solar generation acting as a giant grid battery.', delisted: true },
+  { ticker: 'BOE', name: 'Boss Energy', sector: 'energy', desc: 'Sovereign uranium production using advanced in-situ recovery technology at the Honeymoon mine in South Australia — critical fuel for nuclear energy transition.' },
   { ticker: 'DEL', name: 'Delorean Corporation', sector: 'energy', desc: 'Bioenergy infrastructure turning organic waste into renewable gas and electricity.' },
   { ticker: 'LGI', name: 'LGI Limited', sector: 'energy', desc: 'Landfill biogas recovery converted into dispatchable, renewable electricity.' },
   { ticker: 'KPO', name: 'Kalina Power', sector: 'energy', desc: 'Proprietary thermodynamics technology converting industrial waste heat into zero-emission power.' },
@@ -115,7 +115,7 @@ export const COMPANIES: TrackerCompany[] = [
 
   // Infrastructure, Resource Tech & Sovereign Capability
   { ticker: 'IMD', name: 'Imdex', sector: 'infra', desc: 'Advanced IoT mining sensors, drilling optimization fluids, and real-time data software.' },
-  { ticker: 'RPM', name: 'RPMGlobal', sector: 'infra', desc: 'Sophisticated simulation, scheduling, and execution SaaS for the mining industry.', delisted: true },
+  { ticker: 'DUG', name: 'DUG Technology', sector: 'infra', desc: 'High-performance computing and supercomputing infrastructure for seismic imaging, reservoir modelling, and resource exploration — built and operated from Perth.' },
   { ticker: '3DP', name: 'Pointerra', sector: 'infra', desc: 'Cloud-based 3D point-cloud processing to map utility networks and physical infrastructure.' },
   { ticker: 'SPZ', name: 'Smart Parking', sector: 'infra', desc: 'Smart city IoT parking bay sensors and management software.' },
   { ticker: 'SRG', name: 'SRG Global', sector: 'infra', desc: 'Engineering-led construction and maintenance for dams, bridges, and mine sites.' },
