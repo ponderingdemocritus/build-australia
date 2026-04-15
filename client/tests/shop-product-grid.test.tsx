@@ -125,6 +125,8 @@ describe('ShopProductGrid', () => {
     render(<ShopProductGrid products={products} />);
 
     const cards = screen.getAllByTestId('shop-product-card');
-    expect(within(cards[1]!).getByText('Sold out')).toBeInTheDocument();
+    const soldOutChip = within(cards[1]!).getByText('Sold out');
+    expect(soldOutChip).toBeInTheDocument();
+    expect(soldOutChip).toHaveClass('inline-flex');
   });
 });

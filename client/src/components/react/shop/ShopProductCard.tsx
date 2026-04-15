@@ -40,12 +40,12 @@ export function ShopProductCard({ product, className = '' }: Props) {
         <h3 className="font-mono text-accents uppercase text-bark tracking-[-0.06em]">
           {product.title}
         </h3>
-        <div className="mt-2 flex items-center justify-between">
+        <div className="mt-2 flex items-center gap-2">
           <span className="font-mono text-accents text-bark/60">
             {formatPrice(price)}
           </span>
           {!product.availableForSale && (
-            <span className="font-mono text-[11px] uppercase text-clay tracking-[-0.06em]">
+            <span className="inline-flex items-center border border-clay/30 px-2 py-0.5 font-mono text-[9px] uppercase leading-none tracking-[-0.06em] text-clay">
               Sold out
             </span>
           )}
