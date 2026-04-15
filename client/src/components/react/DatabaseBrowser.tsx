@@ -1,14 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Badge } from '../ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { ArrowLeft, Search, Eye, Filter, X } from 'lucide-react';
-import {
-  PRODUCTS,
-  PRODUCT_CATEGORIES,
-  type Product
-} from '../../data/australia-build-database';
+import { fetchProducts, type ProductSummary } from '../../api/whatAustraliaBuilds';
 
 interface DatabaseFilters {
   category: string;
@@ -17,6 +13,10 @@ interface DatabaseFilters {
 }
 
 export function DatabaseBrowser() {
+  const [products, setProducts] = useState<ProductSummary[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [filters, setFilters] = useState<DatabaseFilters>({
@@ -25,9 +25,31 @@ export function DatabaseBrowser() {
     searchTerm: ''
   });
 
+  useEffect(() => {
+    let isMounted = true;
+    setIsLoading(true);
+    fetchProducts({ limit: 500 })
+      .then((response) => {
+        if (!isMounted) return;
+        setProducts(response.items);
+        setCategories(response.categories);
+        setError('');
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        setError(err instanceof Error ? err.message : 'Could not load products');
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Filter and search logic
   const filteredProducts = useMemo(() => {
-    let filtered = [...PRODUCTS];
+    let filtered = [...products];
 
     // Category filter
     if (filters.category !== 'all') {
@@ -45,13 +67,13 @@ export function DatabaseBrowser() {
       filtered = filtered.filter(p =>
         p.name.toLowerCase().includes(searchTerm) ||
         (p.whyNot && p.whyNot.toLowerCase().includes(searchTerm)) ||
-        p.searchTerms.some(term => term.toLowerCase().includes(searchTerm)) ||
-        p.manufacturers.some(m => m.name.toLowerCase().includes(searchTerm))
+        p.category.toLowerCase().includes(searchTerm) ||
+        p.searchTerms.some(term => term.toLowerCase().includes(searchTerm))
       );
     }
 
     return filtered;
-  }, [filters]);
+  }, [filters, products]);
 
   // Pagination
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
@@ -60,17 +82,19 @@ export function DatabaseBrowser() {
     currentPage * itemsPerPage
   );
 
-  const getBuildStatusColor = (status: Product['builtInAustralia']) => {
+  const getBuildStatusColor = (status: ProductSummary['builtInAustralia']) => {
     switch (status) {
       case 'Y': return 'bg-green-100 text-green-800';
       case 'N': return 'bg-red-100 text-red-800';
+      case 'MIXED': return 'bg-yellow-100 text-yellow-800';
     }
   };
 
-  const getBuildStatusText = (status: Product['builtInAustralia']) => {
+  const getBuildStatusText = (status: ProductSummary['builtInAustralia']) => {
     switch (status) {
       case 'Y': return 'YES';
       case 'N': return 'NO';
+      case 'MIXED': return 'MIXED';
     }
   };
 
@@ -107,13 +131,29 @@ export function DatabaseBrowser() {
             <div>
               <h1 className="text-xl font-bold">Browse Database</h1>
               <p className="text-sm text-muted-foreground">
-                {filteredProducts.length} of {PRODUCTS.length} products
+                {filteredProducts.length} of {products.length} products
               </p>
             </div>
           </div>
         </div>
       </div>
 
+      {isLoading && (
+        <div className="container mx-auto px-6 py-12 text-center text-muted-foreground">
+          Loading products...
+        </div>
+      )}
+
+      {!isLoading && error && (
+        <div className="container mx-auto px-6 py-12 text-center">
+          <p className="text-muted-foreground mb-4">{error}</p>
+          <Button onClick={() => window.location.reload()} variant="outline">
+            Retry
+          </Button>
+        </div>
+      )}
+
+      {!isLoading && !error && (
       <div className="container mx-auto px-6 py-8">
         {/* Filters */}
         <div className="bg-card rounded-lg border p-6 mb-6">
@@ -135,7 +175,7 @@ export function DatabaseBrowser() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Categories</SelectItem>
-                  {PRODUCT_CATEGORIES.map(category => (
+                  {categories.map(category => (
                     <SelectItem key={category} value={category}>
                       {category}
                     </SelectItem>
@@ -158,6 +198,7 @@ export function DatabaseBrowser() {
                   <SelectItem value="all">Yes/No/Mixed</SelectItem>
                   <SelectItem value="Y">Yes</SelectItem>
                   <SelectItem value="N">No</SelectItem>
+                  <SelectItem value="MIXED">Mixed</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -222,7 +263,7 @@ export function DatabaseBrowser() {
                     </td>
                     <td className="py-4 px-6">
                       <span className="font-medium">
-                        {product.manufacturers.length}
+                        {product.manufacturerCount}
                       </span>
                     </td>
                     <td className="py-4 px-6">
@@ -325,6 +366,7 @@ export function DatabaseBrowser() {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

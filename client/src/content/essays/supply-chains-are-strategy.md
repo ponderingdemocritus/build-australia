@@ -4,7 +4,7 @@ description: "Why mapping what we make and where it goes is the first step to in
 author: "Franko Ali"
 date: "2026-02-21"
 image: "/satdish.jpg"
-tag: "Policy"
+tags: ["Policy"]
 related: ["critical-minerals-opportunity", "procurement-as-policy", "sovereign-steel"]
 ---
 

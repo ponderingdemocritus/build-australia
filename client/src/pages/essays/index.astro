@@ -27,7 +27,7 @@ const featuredDate = new Date(featured.date).toLocaleDateString("en-AU", {
 });
 
 const uniqueTags = essays
-  .map((e: Essay) => e.tag)
+  .flatMap((e: Essay) => e.tags)
   .filter((tag: string, i: number, arr: string[]) => arr.indexOf(tag) === i);
 const tags = ["All", ...uniqueTags];
 
@@ -146,6 +146,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
         >
           {
             essays.map((essay: Essay) => {
+              const primaryTag = essay.tags[0] ?? "Essay";
               const formattedDate = new Date(essay.date).toLocaleDateString(
                 "en-AU",
                 {
@@ -155,7 +156,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
                 },
               );
               return (
-                <div class="px-5 essay-card" data-tag={essay.tag}>
+                <div class="px-5 essay-card" data-tags={essay.tags.join("|")} data-tag={primaryTag}>
                   <a href={`/essays/${essay.slug}`} class="block h-full">
                     <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full">
                       <img
@@ -234,8 +235,9 @@ const canonicalUrl = "https://buildaustralia.com/essays";
     btns.forEach((b) => b.classList.toggle("active", b.dataset.filter === tag));
     let index = 0;
     cards.forEach((card) => {
+      const tags = card.dataset.tags?.split("|") ?? [];
       card.style.display =
-        tag === "All" || card.dataset.tag === tag ? "" : "none";
+        tag === "All" || tags.includes(tag) ? "" : "none";
       card.classList.remove(...allPad);
       if (card.style.display !== "none") {
         pad[index % 3].forEach((p) => card.classList.add(p));

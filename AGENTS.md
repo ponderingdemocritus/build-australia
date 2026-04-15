@@ -7,11 +7,11 @@
 - **Production URL**: `build-australia.pages.dev`
 - **Deploy to production**:
   ```bash
-  npm run build --prefix client
-  cd client && wrangler pages deploy dist --project-name=build-australia --branch=master
+  cd client && D1_DATABASE_ID=<production-d1-database-id> npm run deploy:production
   ```
 - IMPORTANT: `--branch=master` is required for production. Any other branch name (including `main`) creates a preview deployment only.
 - IMPORTANT: Deploy must run from `client/` directory so wrangler picks up `client/functions/` (Pages Functions for R2 image serving). Running `wrangler pages deploy client/dist` from the root will NOT include the functions bundle.
+- IMPORTANT: `D1_DATABASE_ID` must be the real Cloudflare D1 database UUID. The deploy script patches `client/wrangler.toml` before running remote migrations and deploying.
 
 ## Project Structure
 

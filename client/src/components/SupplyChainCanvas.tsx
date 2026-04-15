@@ -1,14 +1,21 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
-import { ProductTaxonomy, TaxonomyItem } from '@/data/taxonomy-structure'
-import { getCrossProductUsage } from '@/data/cross-product-relationships'
+import type {
+  Manufacturer,
+  ProductTaxonomy,
+  SharedMaterial,
+  SourceLink,
+  TaxonomyItem,
+} from '@/api/whatAustraliaBuilds'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ExternalLink, X, ZoomIn, ZoomOut, Maximize2, Network, Map } from 'lucide-react'
-import { LINKS, MANUFACTURERS } from '@/data/australia-build-database'
 
 interface SupplyChainCanvasProps {
   taxonomy: ProductTaxonomy
+  manufacturers: Manufacturer[]
+  links: SourceLink[]
+  crossProductMaterials: SharedMaterial[]
 }
 
 interface NodePosition {
@@ -18,7 +25,12 @@ interface NodePosition {
   item: TaxonomyItem
 }
 
-export function SupplyChainCanvas({ taxonomy }: SupplyChainCanvasProps) {
+export function SupplyChainCanvas({
+  taxonomy,
+  manufacturers,
+  links,
+  crossProductMaterials,
+}: SupplyChainCanvasProps) {
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
@@ -87,13 +99,13 @@ export function SupplyChainCanvas({ taxonomy }: SupplyChainCanvasProps) {
   // Get related companies and links
   const relatedCompanies = useMemo(() => {
     if (!selectedItem) return []
-    return MANUFACTURERS.filter(m => selectedItem.companies.includes(m.id))
-  }, [selectedItem])
+    return manufacturers.filter(m => selectedItem.companies.includes(m.id))
+  }, [manufacturers, selectedItem])
 
   const relatedLinks = useMemo(() => {
     if (!selectedItem) return []
-    return LINKS.filter(l => selectedItem.articlesLinks.includes(l.id))
-  }, [selectedItem])
+    return links.filter(l => selectedItem.articlesLinks.includes(l.id))
+  }, [links, selectedItem])
 
   const getBuildStatusColor = (status: TaxonomyItem['builtInAustralia']) => {
     switch (status) {
@@ -546,7 +558,13 @@ export function SupplyChainCanvas({ taxonomy }: SupplyChainCanvasProps) {
 
             {/* Cross-Product Usage */}
             {(() => {
-              const crossProducts = getCrossProductUsage(selectedItem.id, taxonomy.productId)
+              const crossProducts = crossProductMaterials
+                .filter(material => material.itemId === selectedItem.id)
+                .flatMap(material =>
+                  material.usedIn
+                    .filter(usage => usage.productId !== taxonomy.productId)
+                    .map(usage => ({ ...usage, itemId: material.itemId, itemName: material.itemName })),
+                )
               return crossProducts.length > 0 && (
                 <div>
                   <h3 className="font-semibold mb-2 flex items-center gap-2">
@@ -561,14 +579,8 @@ export function SupplyChainCanvas({ taxonomy }: SupplyChainCanvasProps) {
                             <div className="font-medium text-blue-900">{cp.productName}</div>
                             <div className="text-xs text-blue-700">{cp.itemName}</div>
                           </div>
-                          <Badge className={
-                            cp.builtInAustralia === 'Y'
-                              ? 'bg-green-100 text-green-800 text-xs'
-                              : cp.builtInAustralia === 'N'
-                              ? 'bg-red-100 text-red-800 text-xs'
-                              : 'bg-yellow-100 text-yellow-800 text-xs'
-                          }>
-                            {cp.builtInAustralia === 'Y' ? 'YES' : cp.builtInAustralia === 'N' ? 'NO' : 'MIXED'}
+                          <Badge className="bg-blue-100 text-blue-800 text-xs">
+                            {cp.level.replace('_', ' ')}
                           </Badge>
                         </div>
                       </div>

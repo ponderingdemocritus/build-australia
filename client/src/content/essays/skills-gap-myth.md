@@ -4,7 +4,7 @@ description: "We don't have a skills shortage—we have a coordination failure. 
 author: "Franko Ali"
 date: "2026-03-07"
 image: "/satdish.jpg"
-tag: "Policy"
+tags: ["Policy"]
 related: ["forgotten-factories", "procurement-as-policy", "defence-industrial-base"]
 ---
 

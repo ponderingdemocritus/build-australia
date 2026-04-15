@@ -2,14 +2,20 @@ import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Badge } from '../ui/badge';
-import { ArrowLeft, Search, ExternalLink, Flag, UserPlus, HelpCircle } from 'lucide-react';
-import { searchProducts, logSearch, getPopularSearches, getLinksByProductId, type Product } from '../../data/australia-build-database';
+import { ArrowLeft, Search, Flag, UserPlus, HelpCircle } from 'lucide-react';
+import {
+  searchManufacturingProducts,
+  type ProductSummary,
+} from '../../api/whatAustraliaBuilds';
+
+const POPULAR_SEARCHES = ['rockets', 'cars', 'solar panels', 'steel', 'batteries', 'chips'];
 
 export function SearchResults() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [results, setResults] = useState<Product[]>([]);
+  const [results, setResults] = useState<ProductSummary[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [error, setError] = useState('');
 
   // Get query from URL on mount
   useEffect(() => {
@@ -24,17 +30,17 @@ export function SearchResults() {
   const performSearch = async (query: string) => {
     setIsLoading(true);
     setHasSearched(true);
+    setError('');
 
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 300));
-
-    const searchResults = searchProducts(query);
-    setResults(searchResults);
-
-    // Log the search
-    logSearch(query, searchResults.length > 0);
-
-    setIsLoading(false);
+    try {
+      const searchResults = await searchManufacturingProducts(query);
+      setResults(searchResults.items);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Search failed');
+      setResults([]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleNewSearch = () => {
@@ -54,17 +60,19 @@ export function SearchResults() {
     }
   };
 
-  const getBuildStatusColor = (status: Product['builtInAustralia']) => {
+  const getBuildStatusColor = (status: ProductSummary['builtInAustralia']) => {
     switch (status) {
       case 'Y': return 'bg-green-100 text-green-800';
       case 'N': return 'bg-red-100 text-red-800';
+      case 'MIXED': return 'bg-yellow-100 text-yellow-800';
     }
   };
 
-  const getBuildStatusText = (status: Product['builtInAustralia']) => {
+  const getBuildStatusText = (status: ProductSummary['builtInAustralia']) => {
     switch (status) {
       case 'Y': return 'YES';
       case 'N': return 'NO';
+      case 'MIXED': return 'MIXED';
     }
   };
 
@@ -117,7 +125,14 @@ export function SearchResults() {
       </div>
 
       <div className="container mx-auto px-6 py-8">
-        {results.length > 0 ? (
+        {error ? (
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-muted-foreground mb-4">{error}</p>
+            <Button onClick={handleNewSearch} variant="outline">
+              Retry
+            </Button>
+          </div>
+        ) : results.length > 0 ? (
           /* Results Found */
           <div className="space-y-6">
             {results.map((product) => (
@@ -146,76 +161,24 @@ export function SearchResults() {
                 </div>
 
                 {/* Manufacturers */}
-                {product.manufacturers.length > 0 && (
+                {product.manufacturerCount > 0 && (
                   <div className="mb-6">
                     <h3 className="font-semibold mb-3">
-                      Manufacturers ({product.manufacturers.length})
+                      Manufacturers ({product.manufacturerCount})
                     </h3>
-                    <div className="grid gap-3">
-                      {product.manufacturers.map((manufacturer, index) => (
-                        <div key={manufacturer.id} className="bg-muted/50 rounded-lg p-4 border">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="font-medium">
-                                  {index + 1}. {manufacturer.name}
-                                </span>
-                                <a
-                                  href={manufacturer.website}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-primary hover:text-primary/80 transition-colors"
-                                >
-                                  <ExternalLink className="h-4 w-4" />
-                                </a>
-                              </div>
-                              {manufacturer.location && (
-                                <p className="text-sm text-muted-foreground">📍 {manufacturer.location}</p>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Open the product page to view manufacturer details and sources.
+                    </p>
                   </div>
                 )}
 
-                {/* Links */}
-                {(() => {
-                  const productLinks = getLinksByProductId(product.id);
-                  return productLinks.length > 0 && (
-                    <div className="mb-4">
-                      <h3 className="font-semibold mb-2">Sources ({productLinks.length})</h3>
-                      <div className="space-y-2">
-                        {productLinks.slice(0, 2).map((link) => (
-                          <div key={link.id} className="text-sm">
-                            <a
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary hover:text-primary/80 underline transition-colors"
-                            >
-                              {link.title}
-                            </a>
-                            {link.note && (
-                              <p className="text-xs text-muted-foreground mt-1">
-                                {link.note}
-                              </p>
-                            )}
-                          </div>
-                        ))}
-                        {productLinks.length > 2 && (
-                          <p className="text-xs text-muted-foreground">
-                            +{productLinks.length - 2} more sources (view product page for all)
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()}
-
                 {/* Action Buttons */}
                 <div className="flex flex-wrap gap-3 pt-4 border-t">
+                  <a href={`/projects/what-can-australia-build/product/${product.slug}`}>
+                    <Button variant="outline" size="sm">
+                      View product
+                    </Button>
+                  </a>
                   <Button variant="outline" size="sm" className="flex items-center gap-2">
                     <Flag className="h-4 w-4" />
                     Report issue
@@ -270,8 +233,7 @@ export function SearchResults() {
                   </a>
                   <Button
                     onClick={() => {
-                      const popular = getPopularSearches();
-                      const randomSearch = popular[Math.floor(Math.random() * popular.length)];
+                      const randomSearch = POPULAR_SEARCHES[Math.floor(Math.random() * POPULAR_SEARCHES.length)];
                       setSearchQuery(randomSearch);
                       performSearch(randomSearch);
                     }}

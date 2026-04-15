@@ -1,11 +1,12 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react'
-import { PRODUCTS, PRODUCT_CATEGORIES } from '@/data/australia-build-database'
-import type { Product } from '@/data/australia-build-database'
-import { Search, ArrowRight, ChevronDown, X, Layers, SlidersHorizontal } from 'lucide-react'
+import type { ProductSummary } from '@/api/whatAustraliaBuilds'
+import { ChevronDown, X } from 'lucide-react'
 import { cdnUrl } from '@/lib/cdn'
 
 interface ProductGridBrowserProps {
-  onProductSelect: (product: Product) => void
+  products: ProductSummary[]
+  categories: string[]
+  onProductSelect: (product: ProductSummary) => void
 }
 
 const STATUS_OPTIONS = [
@@ -15,7 +16,7 @@ const STATUS_OPTIONS = [
   { value: 'MIXED', label: 'PARTIALLY' },
 ] as const
 
-export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps) {
+export function ProductGridBrowser({ products, categories, onProductSelect }: ProductGridBrowserProps) {
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [categoryFilters, setCategoryFilters] = useState<string[]>(['all'])
@@ -102,7 +103,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
   }, [statusFilter, categoryFilters])
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter(product => {
+    return products.filter(product => {
       if (statusFilter !== 'all' && product.builtInAustralia !== statusFilter) return false
       if (!categoryFilters.includes('all') && !categoryFilters.includes(product.category)) return false
       if (searchQuery) {
@@ -114,7 +115,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
       }
       return true
     })
-  }, [statusFilter, categoryFilters, searchQuery])
+  }, [products, statusFilter, categoryFilters, searchQuery])
 
   const stats = useMemo(() => {
     const yes = filteredProducts.filter(p => p.builtInAustralia === 'Y').length
@@ -178,7 +179,7 @@ export function ProductGridBrowser({ onProductSelect }: ProductGridBrowserProps)
         {categoriesOpen && (
           <div className="mt-5 ">
             <Checkbox checked={categoryFilters.includes('all')} onChange={() => toggleCategoryFilter('all')} label="ALL" />
-            {PRODUCT_CATEGORIES.map(cat => (
+            {categories.map(cat => (
               <Checkbox key={cat} checked={categoryFilters.includes(cat)} onChange={() => toggleCategoryFilter(cat)} label={cat.toUpperCase()} />
             ))}
           </div>

@@ -4,7 +4,7 @@ description: "How domestic steel production underpins national resilience and wh
 author: "Franko Ali"
 date: "2026-02-07"
 image: "/satdish.jpg"
-tag: "Manufacturing"
+tags: ["Manufacturing"]
 related: ["we-can-build-more", "defence-industrial-base", "forgotten-factories"]
 ---
 

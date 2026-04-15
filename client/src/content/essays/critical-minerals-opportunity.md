@@ -4,7 +4,7 @@ description: "Australia sits on the resources the world needs—here's how we tu
 author: "Franko Ali"
 date: "2026-02-14"
 image: "/satdish.jpg"
-tag: "Resources"
+tags: ["Resources"]
 related: ["energy-transition-manufacturing", "supply-chains-are-strategy", "we-can-build-more"]
 ---
 

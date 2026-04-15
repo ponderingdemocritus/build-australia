@@ -4,7 +4,7 @@ description: "Lessons from a country that turned industrial policy into a nation
 author: "Franko Ali"
 date: "2026-03-09"
 image: "/satdish.jpg"
-tag: "Policy"
+tags: ["Policy"]
 related: ["we-can-build-more", "energy-transition-manufacturing", "procurement-as-policy"]
 ---
 

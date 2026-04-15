@@ -4,7 +4,7 @@ description: "Government buys billions in goods each year. What if that spending
 author: "Franko Ali"
 date: "2026-03-03"
 image: "/satdish.jpg"
-tag: "Policy"
+tags: ["Policy"]
 related: ["supply-chains-are-strategy", "defence-industrial-base", "what-korea-did-right"]
 ---
 

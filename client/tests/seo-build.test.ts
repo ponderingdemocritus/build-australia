@@ -41,7 +41,7 @@ beforeAll(() => {
     encoding: 'utf8',
     stdio: 'pipe',
   });
-});
+}, 30_000);
 
 describe('SEO + GEO build contract', () => {
   test('every key route emits title, description, canonical, OG and Twitter tags', () => {
@@ -49,7 +49,7 @@ describe('SEO + GEO build contract', () => {
       'index.html',
       'projects/index.html',
       'projects/what-can-australia-build/index.html',
-      'projects/what-can-australia-build/product/P0001/index.html',
+      'projects/what-can-australia-build/product/houses/index.html',
       'essays/we-can-build-more/index.html',
     ];
 
@@ -91,7 +91,7 @@ describe('SEO + GEO build contract', () => {
   });
 
   test('sample product page has product-specific description and Product JSON-LD', () => {
-    const html = readHtml('projects/what-can-australia-build/product/P0001/index.html');
+    const html = readHtml('projects/what-can-australia-build/product/houses/index.html');
     const $ = load(html);
     const description = $('meta[name="description"]').attr('content')?.trim() ?? '';
 

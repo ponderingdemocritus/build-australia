@@ -4,7 +4,7 @@ description: "You can't decarbonise with imports—the case for making clean ene
 author: "Franko Ali"
 date: "2026-03-01"
 image: "/satdish.jpg"
-tag: "Resources"
+tags: ["Resources"]
 related: ["critical-minerals-opportunity", "we-can-build-more", "what-korea-did-right"]
 ---
 

@@ -4,7 +4,7 @@ description: "What AUKUS demands of Australian manufacturing and whether we're r
 author: "Franko Ali"
 date: "2026-02-28"
 image: "/satdish.jpg"
-tag: "Resources"
+tags: ["Resources"]
 related: ["sovereign-steel", "procurement-as-policy", "skills-gap-myth"]
 ---
 

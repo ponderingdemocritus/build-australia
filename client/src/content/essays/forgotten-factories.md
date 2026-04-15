@@ -4,7 +4,7 @@ description: "Inside the regional manufacturers keeping Australia running—with
 author: "Franko Ali"
 date: "2026-03-05"
 image: "/satdish.jpg"
-tag: "Manufacturing"
+tags: ["Manufacturing"]
 related: ["we-can-build-more", "sovereign-steel", "skills-gap-myth"]
 ---
 
