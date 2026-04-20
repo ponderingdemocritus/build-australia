@@ -23,11 +23,17 @@ const isHeaderFixed =
     <a href="/">
       <img
         src={cdnUrl("/Logo-light-navbar.svg")}
+        alt="Build Australia"
+        width="32"
+        height="32"
         class="logo-light absolute inset-0 h-full object-cover transition-opacity duration-300 ml-5 lg:ml-10
              group-[.header-active]:opacity-0"
       />
       <img
         src={cdnUrl("/Logo-dark-navbar.svg")}
+        alt="Build Australia"
+        width="32"
+        height="32"
         class="logo-dark absolute inset-0 h-full object-cover transition-opacity duration-300 opacity-0 ml-5 lg:ml-10
              group-[.header-active]:opacity-100"
       />
@@ -62,7 +68,7 @@ const isHeaderFixed =
       >Get Involved</a
     >
 
-    <MobileMenuDrawer client:load />
+    <MobileMenuDrawer client:idle />
   </div>
 </header>
 

@@ -3,7 +3,7 @@ title: "We Can Build More Than We Think"
 description: "What the database reveals about Australian manufacturing capability—and why we should use it."
 author: "Franko Ali"
 date: "2026-01-24"
-image: "/satdish.jpg"
+image: "/satdish.webp"
 tag: "Manufacturing"
 featured: true
 authorImage: "/machine.png"

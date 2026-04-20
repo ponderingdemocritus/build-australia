@@ -32,9 +32,12 @@ const canonicalUrl = siteUrl("/");
       <!-- Background Image -->
       <div class="absolute inset-0 z-0 overflow-hidden">
         <img
-          src={cdnUrl("/rocket-landscape.jpg")}
+          src={cdnUrl("/rocket-landscape.webp")}
           alt="Rocket landscape representing Australia's ambitious future"
+          width="1456"
+          height="816"
           class="w-full h-full object-cover origin-center ken-burns"
+          fetchpriority="high"
         />
         <div class="absolute inset-0 bg-black/20"></div>
       </div>
@@ -63,7 +66,7 @@ const canonicalUrl = siteUrl("/");
 
     <TextWithImage
       class="[&_.image-class]:object-[25%_0%]"
-      image="/production-plant.jpg"
+      image="/production-plant.webp"
       textColor="text-mist"
       textPosition="bottom"
       gridLineColor="#F8F6E880"
@@ -85,7 +88,7 @@ const canonicalUrl = siteUrl("/");
     <BuildParallax />
 
     <TextWithImage
-      image="/boremachine.jpg"
+      image="/boremachine.webp"
       textColor="text-mist"
       textPosition="bottom"
       gridLineColor="#F8F6E880"
@@ -109,7 +112,7 @@ const canonicalUrl = siteUrl("/");
     </OverviewWithImage>
 
     <TextWithImage
-      image="/inner_city_red_plaza.png"
+      image="/inner_city_red_plaza.webp"
       textColor="text-mist"
       textPosition="bottom"
       gridLineColor="#F8F6E880"
@@ -136,7 +139,7 @@ const canonicalUrl = siteUrl("/");
     </OverviewWithImage>
 
     <TextWithImage
-      image="/rail_station.jpg"
+      image="/rail_station.webp"
       textColor="text-mist"
       textPosition="center"
       gridLineColor="#F8F6E880"
@@ -152,7 +155,7 @@ const canonicalUrl = siteUrl("/");
         name: "What Can Australia build?",
         description:
           "This interactive guide helps you explore the connections between our abundant resources, inventiveness, and production capability, prompting the question: why not us?",
-        image: "/satdish.jpg",
+        image: "/satdish.webp",
         link: "/projects/what-can-australia-build",
       }}
     />

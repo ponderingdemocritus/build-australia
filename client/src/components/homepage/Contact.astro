@@ -24,14 +24,13 @@ const {
   style="--grid-line-color: #F8F6E880;"
 >
   <img
-    src={("/seaside_city.jpeg")}
-    alt=""
-    class="absolute inset-0 w-full h-full object-cover hidden lg:block"
-  />
-  <img
-    src={("/seaside_city.jpeg")}
-    alt=""
-    class="absolute inset-0 w-full h-full object-cover block lg:hidden"
+    src="/seaside_city.webp"
+    alt="Coastal Australian city representing the future we're building"
+    width="1456"
+    height="816"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover"
   />
   <div class="absolute inset-0 bg-black/30"></div>
 
@@ -62,7 +61,7 @@ const {
           alt=""
           class="absolute inset-0 w-full z-1 h-full"
         />
-        <GetInvolvedForm client:load />
+        <GetInvolvedForm client:visible />
       </div>
     </div>
   </div>
