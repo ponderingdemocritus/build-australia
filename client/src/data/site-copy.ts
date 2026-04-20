@@ -316,6 +316,14 @@ export const STATIC_LLM_PAGES: LlmPage[] = [
     ],
   },
   {
+    title: 'Essays',
+    url: siteUrl('/essays'),
+    description: 'Long-form writing on Australian manufacturing, industry, and the case for building.',
+    includeInIndex: true,
+    includeInFull: false,
+    sections: [],
+  },
+  {
     title: NEWSLETTER_COPY.title,
     url: siteUrl('/newsletter'),
     description: NEWSLETTER_COPY.description,
