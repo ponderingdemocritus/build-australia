@@ -1,23 +1,20 @@
 #!/bin/bash
 # Build and deploy with CDN functions
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
 
 echo "🏗️  Building Astro site..."
 cd client
 npm run build
 
-if [ $? -ne 0 ]; then
-    echo "❌ Build failed"
-    exit 1
-fi
+echo "🗄️  Configuring D1 binding..."
+npm run d1:configure
 
-echo "📦 Compiling Pages Functions..."
-cd ..
-wrangler pages functions build client/functions --outdir=client/dist --compatibility-date=2024-11-19
-
-echo "📝 Renaming worker file..."
-mv client/dist/index.js client/dist/_worker.js
+echo "🗄️  Applying D1 migrations..."
+npx wrangler d1 migrations apply build-australia --remote
 
 echo "🚀 Deploying to Cloudflare Pages..."
-wrangler pages deploy client/dist --project-name=build-australia --branch=cdn-preview --commit-dirty=true
+npx wrangler pages deploy dist --project-name=build-australia --branch=cdn-preview --commit-dirty=true
 
 echo "✅ Done! Preview URL: https://cdn-preview.build-australia.pages.dev"

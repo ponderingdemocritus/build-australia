@@ -1,3 +1,16 @@
 # Cloudflare Pages configuration
 name = "build-australia"
 pages_build_output_dir = "./dist"
+compatibility_date = "2024-11-19"
+compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+bucket_name = "build-australia-images"
+binding = "build_australia_images"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "build-australia"
+# Replaced by scripts/set-d1-database-id.mjs during production deploy.
+database_id = "REPLACED_BY_D1_DATABASE_ID"
+migrations_dir = "migrations"

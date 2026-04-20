@@ -11,7 +11,7 @@ const essays = defineCollection({
     authorImage: z.string().optional(),
     date: z.string(),
     image: z.string(),
-    tag: z.string(),
+    tags: z.array(z.string()).min(1),
     featured: z.boolean().optional(),
     related: z.array(z.string()).optional(),
   }),

@@ -58,7 +58,12 @@ export const createWebPageSchema = (
 });
 
 export const buildProductDescription = (product: Product, links: Link[]) => {
-  const buildStatus = product.builtInAustralia === 'Y' ? 'is built' : 'is not currently built';
+  const buildStatus =
+    product.builtInAustralia === 'Y'
+      ? 'is built'
+      : product.builtInAustralia === 'MIXED'
+        ? 'is partially built'
+        : 'is not currently built';
   const manufacturerList = product.manufacturers.map((manufacturer) => manufacturer.name).slice(0, 3);
   const manufacturerText =
     manufacturerList.length > 0
@@ -90,7 +95,12 @@ export const createProductSchema = (
       {
         '@type': 'PropertyValue',
         name: 'Built in Australia',
-        value: product.builtInAustralia === 'Y' ? 'Yes' : 'No',
+        value:
+          product.builtInAustralia === 'Y'
+            ? 'Yes'
+            : product.builtInAustralia === 'MIXED'
+              ? 'Partially'
+              : 'No',
       },
       {
         '@type': 'PropertyValue',

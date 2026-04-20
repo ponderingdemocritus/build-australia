@@ -4,7 +4,7 @@ description: "What the database reveals about Australian manufacturing capabilit
 author: "Franko Ali"
 date: "2026-01-24"
 image: "/satdish.webp"
-tag: "Manufacturing"
+tags: ["Manufacturing"]
 featured: true
 authorImage: "/machine.png"
 related: []

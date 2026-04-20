@@ -41,7 +41,7 @@ beforeAll(() => {
     encoding: 'utf8',
     stdio: 'pipe',
   });
-});
+}, 30_000);
 
 describe('SEO + GEO build contract', () => {
   test('every key route emits title, description, canonical, OG and Twitter tags', () => {

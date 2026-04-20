@@ -1,17 +1,20 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
-import { PRODUCTS, MANUFACTURERS, LINKS, PRODUCT_CATEGORIES, getProductBySlug } from '@/data/australia-build-database'
-import { getTaxonomyByProductId } from '@/data/taxonomy-structure'
-import { getCrossProductUsage } from '@/data/cross-product-relationships'
-import type { Product } from '@/data/australia-build-database'
-import type { TaxonomyItem } from '@/data/taxonomy-structure'
+import {
+  fetchProductBySlug,
+  fetchProducts,
+  type ProductDetail,
+  type ProductDetailResponse,
+  type ProductSummary,
+  type TaxonomyItem,
+} from '@/api/whatAustraliaBuilds'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { ProductGridBrowser } from './ProductGridBrowser'
 import { ProductDetailView } from './ProductDetailView'
 import {
-  ExternalLink, X, ZoomIn, ZoomOut, Maximize2, ChevronLeft, Network, Map,
-  ChevronDown, ChevronRight, Search, Filter, HelpCircle, RotateCcw, Grid3X3, Layers
+  ExternalLink, X, ZoomIn, ZoomOut, Maximize2, ChevronLeft, Network,
+  HelpCircle, RotateCcw
 } from 'lucide-react'
 
 interface NodePosition {
@@ -19,33 +22,15 @@ interface NodePosition {
   x: number
   y: number
   type: 'product' | 'taxonomy'
-  data: Product | TaxonomyItem
+  data: ProductSummary | ProductDetail | TaxonomyItem
   animationIndex: number
 }
 
 type StatusFilter = 'all' | 'Y' | 'N' | 'MIXED'
 type LevelFilter = 'all' | 'raw_material' | 'component' | 'finished_product'
+type Product = ProductDetail
 
 type ViewMode = 'browser' | 'detail' | 'graph'
-
-// Category icons mapping
-const CATEGORY_ICONS: Record<string, string> = {
-  'Space': '🚀',
-  'Transport': '🚗',
-  'Energy': '⚡',
-  'Materials': '🔧',
-  'Electronics': '💻',
-  'Medical & Biotech': '🏥',
-  'Defense': '🛡️',
-  'Food & Beverage': '🍎',
-  'Machinery & Robotics': '🤖',
-  'Consumer Goods': '🛒',
-  'Shipbuilding & Marine': '🚢',
-  'Aerospace & Aviation': '✈️',
-  'Chemicals': '🧪',
-  'Textiles & Apparel': '👕',
-  'Agriculture': '🌾',
-}
 
 const PRODUCT_BASE_URL = '/projects/what-can-australia-build'
 
@@ -54,11 +39,13 @@ interface ProductExplorerCanvasProps {
 }
 
 export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCanvasProps) {
-  // Resolve initial product from slug (if navigated directly to /product/[slug])
-  const initialProduct = initialProductSlug ? getProductBySlug(initialProductSlug) ?? null : null
-
-  const [viewMode, setViewMode] = useState<ViewMode>(initialProduct ? 'detail' : 'browser')
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(initialProduct)
+  const [products, setProducts] = useState<ProductSummary[]>([])
+  const [categories, setCategories] = useState<string[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [apiError, setApiError] = useState('')
+  const [viewMode, setViewMode] = useState<ViewMode>(initialProductSlug ? 'detail' : 'browser')
+  const [selectedProduct, setSelectedProduct] = useState<ProductDetail | null>(null)
+  const [selectedDetail, setSelectedDetail] = useState<ProductDetailResponse | null>(null)
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [highlightedPath, setHighlightedPath] = useState<Set<string>>(new Set())
   const [highlightedEdges, setHighlightedEdges] = useState<Set<string>>(new Set())
@@ -72,10 +59,33 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('all')
-  const [categoryFilter, setCategoryFilter] = useState<string>('all')
-  const [showControlPanel, setShowControlPanel] = useState(true)
   const containerRef = useRef<HTMLDivElement>(null)
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  const loadInitialData = useCallback(async () => {
+    setIsLoading(true)
+    setApiError('')
+    try {
+      const productList = await fetchProducts({ limit: 500 })
+      setProducts(productList.items)
+      setCategories(productList.categories)
+
+      if (initialProductSlug) {
+        const detail = await fetchProductBySlug(initialProductSlug)
+        setSelectedDetail(detail)
+        setSelectedProduct(detail.product)
+        setViewMode('detail')
+      }
+    } catch (error) {
+      setApiError(error instanceof Error ? error.message : 'Could not load manufacturing data')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [initialProductSlug])
+
+  useEffect(() => {
+    void loadInitialData()
+  }, [loadInitialData])
 
   const config = {
     nodeWidth: 140,
@@ -84,6 +94,11 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     verticalSpacing: 120,
     padding: 40,
   }
+
+  const taxonomy = selectedDetail?.taxonomy ?? null
+  const manufacturers = selectedDetail?.manufacturers ?? []
+  const links = selectedDetail?.links ?? []
+  const crossProductMaterials = selectedDetail?.crossProductMaterials ?? []
 
   // Trigger entrance animation on view change
   useEffect(() => {
@@ -101,43 +116,11 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     }
   }, [selectedProduct])
 
-  // Group products by category
-  const productsByCategory = useMemo(() => {
-    const grouped: Record<string, Product[]> = {}
-    PRODUCT_CATEGORIES.forEach(cat => {
-      grouped[cat] = []
-    })
-    PRODUCTS.forEach(product => {
-      if (grouped[product.category]) {
-        grouped[product.category].push(product)
-      }
-    })
-    return grouped
-  }, [])
-
-  // Calculate category stats
-  const categoryStats = useMemo(() => {
-    const stats: Record<string, { yes: number; no: number; mixed: number; total: number }> = {}
-    PRODUCT_CATEGORIES.forEach(cat => {
-      const products = productsByCategory[cat] || []
-      stats[cat] = {
-        yes: products.filter(p => p.builtInAustralia === 'Y').length,
-        no: products.filter(p => p.builtInAustralia === 'N').length,
-        mixed: 0, // Products don't have MIXED, only taxonomy items
-        total: products.length,
-      }
-    })
-    return stats
-  }, [productsByCategory])
-
   // Filter products
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter(product => {
+    return products.filter(product => {
       // Status filter
       if (statusFilter !== 'all' && product.builtInAustralia !== statusFilter) return false
-
-      // Category filter
-      if (categoryFilter !== 'all' && product.category !== categoryFilter) return false
 
       // Search filter
       if (searchQuery) {
@@ -150,16 +133,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
 
       return true
     })
-  }, [statusFilter, categoryFilter, searchQuery])
-
-  // Group filtered products by category
-  const filteredProductsByCategory = useMemo(() => {
-    const grouped: Record<string, Product[]> = {}
-    PRODUCT_CATEGORIES.forEach(cat => {
-      grouped[cat] = filteredProducts.filter(p => p.category === cat)
-    })
-    return grouped
-  }, [filteredProducts])
+  }, [products, statusFilter, searchQuery])
 
   // Calculate positions for taxonomy view
   const nodePositions = useMemo((): NodePosition[] => {
@@ -167,8 +141,6 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     let animIndex = 0
 
     if (selectedProduct) {
-      const taxonomy = getTaxonomyByProductId(selectedProduct.id)
-
       if (taxonomy) {
         const rawMaterials = taxonomy.items.filter(i => i.level === 'raw_material')
         const components = taxonomy.items.filter(i => i.level === 'component')
@@ -219,7 +191,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     }
 
     return positions
-  }, [selectedProduct])
+  }, [selectedProduct, taxonomy])
 
   // Apply filters to taxonomy nodes
   const filteredNodePositions = useMemo(() => {
@@ -248,7 +220,6 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
   // Calculate metrics
   const metrics = useMemo(() => {
     if (selectedProduct) {
-      const taxonomy = getTaxonomyByProductId(selectedProduct.id)
       const items = taxonomy?.items || []
       return {
         yes: items.filter(i => i.builtInAustralia === 'Y').length,
@@ -263,9 +234,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
       mixed: 0,
       total: filteredProducts.length,
     }
-  }, [selectedProduct, filteredProducts])
-
-  const taxonomy = selectedProduct ? getTaxonomyByProductId(selectedProduct.id) : null
+  }, [selectedProduct, filteredProducts, taxonomy])
 
   // Path highlighting logic
   const calculateHighlightedPath = useCallback((nodeId: string) => {
@@ -320,15 +289,21 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     return { width: Math.max(maxX, 800), height: Math.max(maxY, 600) }
   }, [nodePositions])
 
-  const handleProductClick = (product: Product) => {
-    setSelectedProduct(product)
-    setViewMode('detail')
-    setSelectedItem(null)
-    clearHighlightedPath()
-    // Update URL to reflect selected product
-    const productUrl = `${PRODUCT_BASE_URL}/product/${product.slug}`
-    window.history.pushState({ productSlug: product.slug }, '', productUrl)
-    window.scrollTo(0, 0)
+  const handleProductClick = async (product: ProductSummary | ProductDetail) => {
+    setApiError('')
+    try {
+      const detail = await fetchProductBySlug(product.slug)
+      setSelectedDetail(detail)
+      setSelectedProduct(detail.product)
+      setViewMode('detail')
+      setSelectedItem(null)
+      clearHighlightedPath()
+      const productUrl = `${PRODUCT_BASE_URL}/product/${product.slug}`
+      window.history.pushState({ productSlug: product.slug }, '', productUrl)
+      window.scrollTo(0, 0)
+    } catch (error) {
+      setApiError(error instanceof Error ? error.message : 'Could not load product')
+    }
   }
 
   const handleBack = () => {
@@ -337,6 +312,7 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     } else if (viewMode === 'detail') {
       setViewMode('browser')
       setSelectedProduct(null)
+      setSelectedDetail(null)
       // Update URL back to the explorer root
       window.history.pushState({ productSlug: null }, '', PRODUCT_BASE_URL)
     }
@@ -353,19 +329,22 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     const handlePopState = (event: PopStateEvent) => {
       const slug = event.state?.productSlug
       if (slug) {
-        const product = getProductBySlug(slug)
-        if (product) {
-          setSelectedProduct(product)
+        fetchProductBySlug(slug).then((detail) => {
+          setSelectedDetail(detail)
+          setSelectedProduct(detail.product)
           setViewMode('detail')
           setSelectedItem(null)
           clearHighlightedPath()
           window.scrollTo(0, 0)
-          return
-        }
+        }).catch((error) => {
+          setApiError(error instanceof Error ? error.message : 'Could not load product')
+        })
+        return
       }
       // No slug in state = browser view
       setViewMode('browser')
       setSelectedProduct(null)
+      setSelectedDetail(null)
       setSelectedItem(null)
       clearHighlightedPath()
       window.scrollTo(0, 0)
@@ -375,22 +354,11 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
-  const handleShowSupplyChainGraph = () => {
-    setViewMode('graph')
-    setIsAnimating(true)
-    if (animationTimeoutRef.current) {
-      clearTimeout(animationTimeoutRef.current)
-    }
-    animationTimeoutRef.current = setTimeout(() => {
-      setIsAnimating(false)
-    }, 800)
-  }
-
   const handleNodeClick = (node: NodePosition, e: React.MouseEvent) => {
     e.stopPropagation()
 
     if (node.type === 'product') {
-      setSelectedProduct(node.data as Product)
+      setSelectedProduct(node.data as ProductDetail)
       setSelectedItem(null)
       clearHighlightedPath()
     } else {
@@ -558,15 +526,13 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     if (!item) return null
 
     if ('level' in item) {
-      const companies = MANUFACTURERS.filter(m => item.companies.includes(m.id))
-      const links = LINKS.filter(l => item.articlesLinks.includes(l.id))
-      return { item, companies, links, type: 'taxonomy' as const }
+      const itemCompanies = manufacturers.filter(m => item.companies.includes(m.id))
+      const itemLinks = links.filter(l => item.articlesLinks.includes(l.id))
+      return { item, companies: itemCompanies, links: itemLinks, type: 'taxonomy' as const }
     } else {
-      const companies = item.manufacturers
-      const links = LINKS.filter(l => item.articlesLinks.includes(l.id))
-      return { item, companies, links, type: 'product' as const }
+      return { item, companies: manufacturers, links, type: 'product' as const }
     }
-  }, [selectedItem, selectedProduct, taxonomy])
+  }, [links, manufacturers, selectedItem, selectedProduct, taxonomy])
 
   const isNodeDimmed = (nodeId: string) => {
     if (highlightedPath.size === 0) return false
@@ -734,18 +700,42 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
     </div>
   )
 
+  if (isLoading) {
+    return (
+      <div className="min-h-[60vh] bg-mist flex items-center justify-center">
+        <p className="font-mono text-accents uppercase text-bark/60">Loading database...</p>
+      </div>
+    )
+  }
+
+  if (apiError) {
+    return (
+      <div className="min-h-[60vh] bg-mist flex flex-col items-center justify-center gap-4 px-5 text-center">
+        <p className="font-mono text-accents uppercase text-bark/60">{apiError}</p>
+        <Button type="button" onClick={() => void loadInitialData()} variant="outline">
+          Retry
+        </Button>
+      </div>
+    )
+  }
+
   return (
     <div className={`relative w-full ${viewMode === 'graph' ? 'h-[calc(100vh-200px)] min-h-[600px] overflow-hidden bg-gray-50' : 'bg-mist'}`}>
       {/* Main Content */}
       {viewMode === 'browser' && (
-        <ProductGridBrowser onProductSelect={handleProductClick} />
+        <ProductGridBrowser
+          products={products}
+          categories={categories}
+          onProductSelect={handleProductClick}
+        />
       )}
       
       {viewMode === 'detail' && selectedProduct && (
         <ProductDetailView 
           product={selectedProduct} 
+          taxonomy={taxonomy}
+          manufacturers={manufacturers}
           onBack={handleBack}
-          onShowSupplyChainGraph={handleShowSupplyChainGraph}
         />
       )}
 
@@ -922,7 +912,17 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
                 )}
 
                 {sidebarData.type === 'taxonomy' && selectedProduct && (() => {
-                  const crossProducts = getCrossProductUsage((sidebarData.item as TaxonomyItem).id, selectedProduct.id)
+                  const crossProducts = crossProductMaterials
+                    .filter(material => material.itemId === (sidebarData.item as TaxonomyItem).id)
+                    .flatMap(material =>
+                      material.usedIn
+                        .filter(usage => usage.productId !== selectedProduct.id)
+                        .map(usage => ({
+                          ...usage,
+                          itemId: material.itemId,
+                          itemName: material.itemName,
+                        })),
+                    )
                   return crossProducts.length > 0 && (
                     <div>
                       <h3 className="font-semibold mb-2 flex items-center gap-2">
@@ -937,14 +937,8 @@ export function ProductExplorerCanvas({ initialProductSlug }: ProductExplorerCan
                                 <div className="font-medium text-blue-900">{cp.productName}</div>
                                 <div className="text-xs text-blue-700">{cp.itemName}</div>
                               </div>
-                              <Badge className={
-                                cp.builtInAustralia === 'Y'
-                                  ? 'bg-green-100 text-green-800 text-xs'
-                                  : cp.builtInAustralia === 'N'
-                                  ? 'bg-red-100 text-red-800 text-xs'
-                                  : 'bg-yellow-100 text-yellow-800 text-xs'
-                              }>
-                                {cp.builtInAustralia === 'Y' ? 'YES' : cp.builtInAustralia === 'N' ? 'NO' : 'MIXED'}
+                              <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                {cp.level.replace('_', ' ')}
                               </Badge>
                             </div>
                           </div>

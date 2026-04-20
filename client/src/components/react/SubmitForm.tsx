@@ -4,6 +4,7 @@ import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { Label } from '../ui/label';
 import { ArrowLeft, Send, Building2 } from 'lucide-react';
+import { submitManufacturer } from '../../api/whatAustraliaBuilds';
 
 export function SubmitForm() {
   const [formData, setFormData] = useState({
@@ -15,12 +16,22 @@ export function SubmitForm() {
     contact: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would submit to a backend
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      await submitManufacturer(formData);
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Submission failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -207,12 +218,15 @@ export function SubmitForm() {
 
               <Button
                 type="submit"
-                disabled={!formData.productName || !formData.manufacturerName}
+                disabled={!formData.productName || !formData.manufacturerName || isSubmitting}
                 className="w-full flex items-center justify-center gap-2"
               >
                 <Send className="h-4 w-4" />
-                Submit Manufacturer
+                {isSubmitting ? 'Submitting...' : 'Submit Manufacturer'}
               </Button>
+              {error && (
+                <p className="text-sm text-red-600 text-center">{error}</p>
+              )}
             </form>
           </div>
         </div>

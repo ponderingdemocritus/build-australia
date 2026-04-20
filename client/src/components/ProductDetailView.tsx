@@ -1,18 +1,26 @@
 import { useState, useMemo, useEffect } from 'react'
-import { MANUFACTURERS } from '@/data/australia-build-database'
-import { getTaxonomyByProductId } from '@/data/taxonomy-structure'
-import type { Product } from '@/data/australia-build-database'
-import type { TaxonomyItem } from '@/data/taxonomy-structure'
+import type {
+  Manufacturer,
+  ProductDetail,
+  ProductTaxonomy,
+  TaxonomyItem,
+} from '@/api/whatAustraliaBuilds'
 import { X, ExternalLink } from 'lucide-react'
 import { cdnUrl } from '@/lib/cdn'
 
 interface ProductDetailViewProps {
-  product: Product
+  product: ProductDetail
+  taxonomy: ProductTaxonomy | null
+  manufacturers: Manufacturer[]
   onBack: () => void
-  onShowSupplyChainGraph: () => void
 }
 
-export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: ProductDetailViewProps) {
+export function ProductDetailView({
+  product,
+  taxonomy,
+  manufacturers,
+  onBack,
+}: ProductDetailViewProps) {
   const [selectedItem, setSelectedItem] = useState<TaxonomyItem | null>(null)
   const [statusFilter, setStatusFilter] = useState<'all' | 'Y' | 'N' | 'MIXED'>('all')
 
@@ -28,10 +36,6 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
       }
     }
   }, [])
-
-  const taxonomy = useMemo(() => {
-    return getTaxonomyByProductId(product.id)
-  }, [product.id])
 
   const allItems = useMemo(() => {
     return taxonomy?.items || []
@@ -73,8 +77,8 @@ export function ProductDetailView({ product, onBack, onShowSupplyChainGraph }: P
 
   const companies = useMemo(() => {
     if (!selectedItem) return []
-    return MANUFACTURERS.filter(m => selectedItem.companies.includes(m.id))
-  }, [selectedItem])
+    return manufacturers.filter(m => selectedItem.companies.includes(m.id))
+  }, [manufacturers, selectedItem])
 
 
 
