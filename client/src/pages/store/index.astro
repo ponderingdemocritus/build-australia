@@ -14,14 +14,9 @@ interface ProductsResponse {
 }
 
 let products: any[] = [];
-let fetchError: string | null = null;
 
-try {
-  const data = await shopifyFetch<ProductsResponse>(PRODUCTS_QUERY);
-  products = normalizeProducts(data.products);
-} catch (err: any) {
-  fetchError = err.message;
-}
+const data = await shopifyFetch<ProductsResponse>(PRODUCTS_QUERY);
+products = normalizeProducts(data.products);
 
 const title = `${STORE_COPY.title} - Build Australia`;
 const description = STORE_COPY.description;
@@ -39,14 +34,7 @@ const description = STORE_COPY.description;
     </section>
     <div class="relative ">
       {
-        fetchError ? (
-          <div class="border border-clay/30 bg-clay/5 p-8">
-            <p class="font-mono text-accents uppercase text-clay tracking-[-0.06em]">
-              Unable to load products
-            </p>
-            <p class="mt-2 font-mono text-[11px] text-bark/40">{fetchError}</p>
-          </div>
-        ) : products.length === 0 ? (
+        products.length === 0 ? (
           <p class="font-mono text-accents uppercase text-bark/40 tracking-[-0.06em] text-center py-20">
             No products available yet
           </p>

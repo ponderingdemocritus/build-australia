@@ -1,14 +1,12 @@
-const SHOPIFY_DOMAIN = (import.meta as any).env?.PUBLIC_SHOPIFY_SHOP || '';
-const STOREFRONT_TOKEN = (import.meta as any).env?.PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN || '';
-const API_VERSION = '2025-10';
-
-const endpoint = `https://${SHOPIFY_DOMAIN}/api/${API_VERSION}/graphql.json`;
+import { getShopifyConfig } from './config';
 
 export async function shopifyFetch<T>(
   query: string,
   variables: Record<string, unknown> = {},
 ): Promise<T> {
-  if (!SHOPIFY_DOMAIN || !STOREFRONT_TOKEN) {
+  const { shop, storefrontToken, endpoint } = getShopifyConfig();
+
+  if (!shop || !storefrontToken) {
     throw new Error(
       'Missing Shopify env vars: PUBLIC_SHOPIFY_SHOP and PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN must be set',
     );
@@ -18,7 +16,7 @@ export async function shopifyFetch<T>(
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN,
+      'X-Shopify-Storefront-Access-Token': storefrontToken,
     },
     body: JSON.stringify({ query, variables }),
   });

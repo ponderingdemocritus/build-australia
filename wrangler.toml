@@ -6,6 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 PUBLIC_SHOPIFY_SHOP = "buildaustralia.myshopify.com"
 PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN = "0739599bb0a71f17594f7ed77341d211"
+PUBLIC_SHOPIFY_STOREFRONT_API_VERSION = "2026-04"
 
 [[r2_buckets]]
 bucket_name = "build-australia-images"

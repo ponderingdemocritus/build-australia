@@ -20,6 +20,35 @@ export interface ShopifyProductVariant {
   image: ShopifyImage | null;
 }
 
+export interface ShopifyCartCost {
+  subtotalAmount: ShopifyPrice;
+  totalAmount: ShopifyPrice;
+}
+
+export interface ShopifyCartLine {
+  id: string;
+  quantity: number;
+  merchandise: ShopifyProductVariant & {
+    product: Pick<ShopifyProduct, 'id' | 'handle' | 'title' | 'featuredImage'>;
+  };
+  cost: {
+    totalAmount: ShopifyPrice;
+  };
+}
+
+export interface ShopifyCart {
+  id: string;
+  checkoutUrl: string;
+  totalQuantity: number;
+  lines: ShopifyCartLine[];
+  cost: ShopifyCartCost;
+}
+
+export interface ShopifyUserError {
+  field: string[] | null;
+  message: string;
+}
+
 export interface AccordionItem {
   title: string;
   description: string;

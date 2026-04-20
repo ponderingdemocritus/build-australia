@@ -1,9 +1,10 @@
 import { useState, useCallback, useEffect } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import type { ShopifyProduct } from '@/lib/shopify/types';
-import { formatPrice, isOnSale, getCheckoutUrl } from '@/lib/shopify/helpers';
+import { formatPrice, isOnSale } from '@/lib/shopify/helpers';
 import { useShopifyProduct } from './useShopifyProduct';
 import { ShopProductCard } from './ShopProductCard';
+import { useShopCart } from './cart-store';
 
 interface Props {
   initialProduct: ShopifyProduct;
@@ -12,12 +13,16 @@ interface Props {
 
 export function ShopProductDetail({ initialProduct, recommendations = [] }: Props) {
   const { product: liveProduct } = useShopifyProduct(initialProduct.handle);
+  const { addLine } = useShopCart();
   const product = liveProduct || initialProduct;
 
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [quantity, setQuantity] = useState(1);
+  const [quantityInput, setQuantityInput] = useState('1');
   const [openAccordions, setOpenAccordions] = useState<Set<number>>(new Set([0]));
+  const [addStatus, setAddStatus] = useState<string | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
 
@@ -42,9 +47,10 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
 
   const variant = product.variants[selectedVariantIndex];
   const hasMultipleVariants = product.variants.length > 1;
-  const domain = (import.meta as any).env?.PUBLIC_SHOPIFY_SHOP || '';
+  const quantity = Math.max(1, parseInt(quantityInput, 10) || 1);
 
   const category = product.tags[0] || product.productType || '';
+  const canAddToCart = Boolean(product.availableForSale && variant?.availableForSale);
 
   const toggleAccordion = (index: number) => {
     setOpenAccordions((prev) => {
@@ -56,6 +62,23 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
   };
 
   const related = recommendations.slice(0, 4);
+
+  const handleAddToCart = async () => {
+    if (!variant || !canAddToCart || adding) return;
+
+    setAdding(true);
+    setAddStatus(null);
+    setAddError(null);
+
+    try {
+      await addLine(variant.id, quantity);
+      setAddStatus('Added to cart.');
+    } catch (error) {
+      setAddError(error instanceof Error ? error.message : 'Unable to add this item to cart.');
+    } finally {
+      setAdding(false);
+    }
+  };
 
   return (
     <div className='relative grid-lines grid-lines--no-left-inner grid-lines--no-right-inner border-t-[0.5px] border-t-bark/40'>
@@ -122,14 +145,14 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
               {category && (
                 <>
                   <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6.25684 4.44824C6.32388 4.44826 6.37485 4.46878 6.42676 4.52051L9.72363 7.81738C9.75945 7.85329 9.7764 7.8817 9.78418 7.90039C9.794 7.92407 9.7998 7.95098 9.7998 7.9834C9.79977 8.0158 9.79405 8.04273 9.78418 8.06641C9.77636 8.08516 9.75963 8.1134 9.72363 8.14941L6.41016 11.4619C6.35845 11.5135 6.31439 11.5283 6.26074 11.5264C6.1979 11.5241 6.14331 11.5027 6.08594 11.4453C6.03395 11.3933 6.01367 11.3416 6.01367 11.2744C6.01374 11.2074 6.03415 11.1564 6.08594 11.1045L9.20703 7.9834L8.97168 7.74707L6.06934 4.84473C6.01782 4.79306 6.00391 4.74895 6.00586 4.69531C6.00816 4.63247 6.02857 4.57788 6.08594 4.52051C6.13801 4.46845 6.18958 4.44824 6.25684 4.44824Z" fill="black" stroke="black" stroke-width="0.666667" />
+                    <path d="M6.25684 4.44824C6.32388 4.44826 6.37485 4.46878 6.42676 4.52051L9.72363 7.81738C9.75945 7.85329 9.7764 7.8817 9.78418 7.90039C9.794 7.92407 9.7998 7.95098 9.7998 7.9834C9.79977 8.0158 9.79405 8.04273 9.78418 8.06641C9.77636 8.08516 9.75963 8.1134 9.72363 8.14941L6.41016 11.4619C6.35845 11.5135 6.31439 11.5283 6.26074 11.5264C6.1979 11.5241 6.14331 11.5027 6.08594 11.4453C6.03395 11.3933 6.01367 11.3416 6.01367 11.2744C6.01374 11.2074 6.03415 11.1564 6.08594 11.1045L9.20703 7.9834L8.97168 7.74707L6.06934 4.84473C6.01782 4.79306 6.00391 4.74895 6.00586 4.69531C6.00816 4.63247 6.02857 4.57788 6.08594 4.52051C6.13801 4.46845 6.18958 4.44824 6.25684 4.44824Z" fill="black" stroke="black" strokeWidth="0.666667" />
                   </svg>
                   </span>
                   <span>{category}</span>
                 </>
               )}
               <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6.25684 4.44824C6.32388 4.44826 6.37485 4.46878 6.42676 4.52051L9.72363 7.81738C9.75945 7.85329 9.7764 7.8817 9.78418 7.90039C9.794 7.92407 9.7998 7.95098 9.7998 7.9834C9.79977 8.0158 9.79405 8.04273 9.78418 8.06641C9.77636 8.08516 9.75963 8.1134 9.72363 8.14941L6.41016 11.4619C6.35845 11.5135 6.31439 11.5283 6.26074 11.5264C6.1979 11.5241 6.14331 11.5027 6.08594 11.4453C6.03395 11.3933 6.01367 11.3416 6.01367 11.2744C6.01374 11.2074 6.03415 11.1564 6.08594 11.1045L9.20703 7.9834L8.97168 7.74707L6.06934 4.84473C6.01782 4.79306 6.00391 4.74895 6.00586 4.69531C6.00816 4.63247 6.02857 4.57788 6.08594 4.52051C6.13801 4.46845 6.18958 4.44824 6.25684 4.44824Z" fill="black" stroke="black" stroke-width="0.666667" />
+                <path d="M6.25684 4.44824C6.32388 4.44826 6.37485 4.46878 6.42676 4.52051L9.72363 7.81738C9.75945 7.85329 9.7764 7.8817 9.78418 7.90039C9.794 7.92407 9.7998 7.95098 9.7998 7.9834C9.79977 8.0158 9.79405 8.04273 9.78418 8.06641C9.77636 8.08516 9.75963 8.1134 9.72363 8.14941L6.41016 11.4619C6.35845 11.5135 6.31439 11.5283 6.26074 11.5264C6.1979 11.5241 6.14331 11.5027 6.08594 11.4453C6.03395 11.3933 6.01367 11.3416 6.01367 11.2744C6.01374 11.2074 6.03415 11.1564 6.08594 11.1045L9.20703 7.9834L8.97168 7.74707L6.06934 4.84473C6.01782 4.79306 6.00391 4.74895 6.00586 4.69531C6.00816 4.63247 6.02857 4.57788 6.08594 4.52051C6.13801 4.46845 6.18958 4.44824 6.25684 4.44824Z" fill="black" stroke="black" strokeWidth="0.666667" />
               </svg>
               </span>
               <span className="text-bark">{product.title}</span>
@@ -188,16 +211,25 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
 
             {/* Quantity */}
             <div className="mb-8">
-              <label className="font-mono text-accents uppercase block mb-2">
+              <label htmlFor="shop-product-quantity" className="font-mono text-accents uppercase block mb-2">
                 Qty
               </label>
               <input
+                id="shop-product-quantity"
                 type="number"
                 min={1}
-                value={quantity}
-                onChange={(e) =>
-                  setQuantity(Math.max(1, parseInt(e.target.value) || 1))
-                }
+                value={quantityInput}
+                onChange={(e) => {
+                  const nextValue = e.target.value;
+                  if (nextValue === '') {
+                    setQuantityInput('');
+                    return;
+                  }
+                  setQuantityInput(String(Math.max(1, parseInt(nextValue, 10) || 1)));
+                }}
+                onBlur={() => {
+                  setQuantityInput(String(quantity));
+                }}
                 className="w-16 px-3 py-3 border-[0.5px] border-bark bg-transparent font-mono text-accents text-bark text-center focus:border-bark focus:outline-none transition-colors"
               />
             </div>
@@ -205,18 +237,20 @@ export function ShopProductDetail({ initialProduct, recommendations = [] }: Prop
             {/* Action buttons */}
             {variant && product.availableForSale && (
               <div className="mb-8 space-y-5">
-                {/* <a
-                  href={getCheckoutUrl(domain, variant.id, quantity)}
-                  className="block w-full text-center py-3 border-[0.5px] border-bark font-mono text-accents uppercase hover:border-bark/60 transition-colors duration-200"
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  disabled={!canAddToCart || adding}
+                  className="block w-full text-center py-3 bg-bark font-mono text-accents uppercase tracking-[-0.06em] text-mist hover:bg-bark/90 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Add to Cart
-                </a> */}
-                <a
-                  href={getCheckoutUrl(domain, variant.id, quantity)}
-                  className="block w-full text-center py-3 bg-bark font-mono text-accents uppercase tracking-[-0.06em] text-mist hover:bg-bark/90 transition-colors duration-200"
-                >
-                  Buy Now
-                </a>
+                  {adding ? 'Adding...' : 'Add to Cart'}
+                </button>
+                {addStatus && (
+                  <p className="font-mono text-[11px] uppercase text-bark/60">{addStatus}</p>
+                )}
+                {addError && (
+                  <p className="font-mono text-[11px] uppercase text-clay">{addError}</p>
+                )}
               </div>
             )}
 

@@ -1,10 +1,12 @@
 import type {
+  ShopifyCart,
   ShopifyProduct,
   ShopifyProductVariant,
   ShopifyPrice,
   ShopifyConnection,
   ShopifyImage,
   AccordionItem,
+  ShopifyUserError,
 } from './types';
 
 /** Flatten Shopify edges/nodes into a plain array */
@@ -39,6 +41,29 @@ export function normalizeProduct(raw: any): ShopifyProduct {
 /** Normalize an array of raw products */
 export function normalizeProducts(rawProducts: ShopifyConnection<any>): ShopifyProduct[] {
   return flattenEdges(rawProducts).map(normalizeProduct);
+}
+
+export class ShopifyUserErrorResponse extends Error {
+  userErrors: ShopifyUserError[];
+
+  constructor(userErrors: ShopifyUserError[]) {
+    super(userErrors.map((error) => error.message).join(', '));
+    this.name = 'ShopifyUserErrorResponse';
+    this.userErrors = userErrors;
+  }
+}
+
+export function throwIfUserErrors(userErrors: unknown): asserts userErrors is [] | undefined {
+  if (!Array.isArray(userErrors) || userErrors.length === 0) return;
+  throw new ShopifyUserErrorResponse(userErrors as ShopifyUserError[]);
+}
+
+/** Normalize a Shopify cart response and flatten line edges */
+export function normalizeCart(raw: any): ShopifyCart {
+  return {
+    ...raw,
+    lines: flattenEdges(raw.lines),
+  };
 }
 
 /** Format a Shopify price as AUD string */

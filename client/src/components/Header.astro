@@ -1,5 +1,6 @@
 ---
 import { MobileMenuDrawer } from "./react/MobileMenuDrawer";
+import { CartHeaderButton } from "./react/shop/CartHeaderButton";
 import { cdnUrl } from "@/lib/cdn";
 
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
@@ -62,6 +63,7 @@ const isHeaderFixed =
     >
   </div>
   <div class="lg:w-1/3 flex gap-2.5 justify-end pr-5 lg:pr-10">
+    <CartHeaderButton client:load />
     <a
       href="/get-involved"
       class="bg-bark text-mist py-[14px] px-4 font-mono uppercase text-[12px] leading-none tracking-[-0.06em] h-fit hover:opacity-80 transition-opacity duration-300"
