@@ -1,34 +1,15 @@
 ---
 import Button from "../Button.astro";
+import { PROJECTS } from "@/data/projects-registry";
 
-const projects = [
-  {
-    title: "What Can Australia Build?",
-    description:
-      "A searchable database tool that lets people discover what goods are manufactured in Australia, with manufacturer links and context.",
-    tag: "Data",
-    images: ["/machine.png", "/rocks.png"],
-    features: [
-      "Product search functionality",
-      "Australian manufacturer database",
-      "Built-in-Australia status tracking",
-    ],
-    link: "/projects/what-can-australia-build",
-  },
-  {
-    title: "ASX Stock Tracker",
-    description:
-      "Live tracker for 50 ASX-listed small-cap companies building sovereign capability across defence, manufacturing, energy, agtech, and infrastructure.",
-    tag: "Data",
-    images: ["/machine.png", "/rocks.png"],
-    features: [
-      "Live ASX price data",
-      "1-month sparkline charts",
-      "Sector filtering and search",
-    ],
-    link: "/projects/stock-tracker",
-  },
-];
+const projects = PROJECTS.filter((p) => p.status === "Live").map((p) => ({
+  title: p.title,
+  description: p.description,
+  tag: "Data",
+  image: p.image,
+  features: p.features.slice(0, 3),
+  link: p.path,
+}));
 
 const uniqueTags = projects
   .map((p) => p.tag)
@@ -74,15 +55,15 @@ const tags = ["All", ...uniqueTags];
                 {project.description}
               </div>
             </div>
-            <div class="flex">
-              {project.images.map((img) => (
+            {project.image && (
+              <div class="rounded-[4px] overflow-hidden">
                 <img
-                  src={img}
-                  alt=""
-                  class="w-1/2 h-auto object-cover mix-blend-darken"
+                  src={project.image}
+                  alt={project.title}
+                  class="w-full h-auto object-cover"
                 />
-              ))}
-            </div>
+              </div>
+            )}
             <div class="flex flex-col gap-5">
               <div class="font-mono uppercase text-accents">Features:</div>
               {project.features.map((feature) => (

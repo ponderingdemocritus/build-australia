@@ -18,13 +18,15 @@ const essays = allEssays
   )
   .map((e: Essay) => ({ slug: e.id, ...e.data }));
 
-// Get the featured essay data
-const featured = essays.find((e: Essay) => e.featured) || essays[0];
-const featuredDate = new Date(featured.date).toLocaleDateString("en-AU", {
+const hasEssays = essays.length > 0;
+
+// Get the featured essay data (only if essays exist)
+const featured = hasEssays ? (essays.find((e: Essay) => e.featured) || essays[0]) : null;
+const featuredDate = featured ? new Date(featured.date).toLocaleDateString("en-AU", {
   day: "numeric",
   month: "long",
   year: "numeric",
-});
+}) : "";
 
 const uniqueTags = essays
   .map((e: Essay) => e.tag)
@@ -45,173 +47,188 @@ const canonicalUrl = "https://buildaustralia.com/essays";
 >
   <div class="min-h-screen bg-background">
     <section class="grid-lines relative pt-10 lg:pt-20">
-      <!-- Header -->
-      <a
-        href={`/essays/${featured.slug}`}
-        class="mx-5 lg:mx-10 rounded-[6px] overflow-hidden h-[500px] relative mb-16 lg:mb-20 block group"
-      >
-        <img
-          src={cdnUrl(featured.image)}
-          alt=""
-          class="absolute inset-0 w-full h-full object-cover z-2"
-        />
-        <div
-          class="z-3 relative p-2.5 lg:p-5 lg:pt-10 flex flex-col justify-between h-full"
-        >
-          <div class="flex flex-col gap-2">
-            <div class="text-paragraphs-mobile lg:text-paragraphs text-mist">
-              {featured.title}
-            </div>
-            <div
-              class="pl-5 border-l border-l-clay text-accents font-mono text-mist uppercase"
-            >
-              Featured essay
-            </div>
-          </div>
-          <div
-            class="bg-mist rounded-[6px] p-5 border border-bark flex flex-col gap-5 max-w-[421px]"
+      {hasEssays && featured ? (
+        <>
+          <!-- Featured Essay Header -->
+          <a
+            href={`/essays/${featured.slug}`}
+            class="mx-5 lg:mx-10 rounded-[6px] overflow-hidden h-[500px] relative mb-16 lg:mb-20 block group"
           >
-            <div>
-              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
-                {featured.title}
+            <img
+              src={cdnUrl(featured.image)}
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover z-2"
+            />
+            <div
+              class="z-3 relative p-2.5 lg:p-5 lg:pt-10 flex flex-col justify-between h-full"
+            >
+              <div class="flex flex-col gap-2">
+                <div class="text-paragraphs-mobile lg:text-paragraphs text-mist">
+                  {featured.title}
+                </div>
+                <div
+                  class="pl-5 border-l border-l-clay font-mono text-accents text-mist uppercase"
+                >
+                  Featured essay
+                </div>
               </div>
               <div
-                class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5"
+                class="bg-mist rounded-[6px] p-5 border border-bark flex flex-col gap-5 max-w-[421px]"
               >
-                {featured.description}
-              </div>
-            </div>
-            <div
-              class="w-full"
-              style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
-            >
-            </div>
-
-            <div class="flex justify-between items-center">
-              <div class="flex gap-4 items-center">
-                {
-                  featured.authorImage ? (
-                    <img
-                      src={cdnUrl(featured.authorImage)}
-                      alt={featured.author}
-                      class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
-                    />
-                  ) : (
-                    <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
-                  )
-                }
                 <div>
-                  <div class="text-accents font-mono text-bark uppercase">
-                    {featured.author}
+                  <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                    {featured.title}
                   </div>
-                  <div class="text-accents font-mono text-bark/40 uppercase">
-                    {featuredDate}
+                  <div
+                    class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5"
+                  >
+                    {featured.description}
                   </div>
                 </div>
-              </div>
-              <Button
-                class="px-2.5! py-2.5! h-fit text-accents"
-                text="Read Essay"
-                bgColor="bg-coast"
-                textColor="text-mist"
-              />
-            </div>
-          </div>
-        </div>
-      </a>
+                <div
+                  class="w-full"
+                  style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                >
+                </div>
 
-      <!-- Essays -->
-      <section class="grid-lines relative">
-        <!-- Filter Bar -->
-        <div
-          class="flex gap-10 overflow-x-scroll lg:gap-8 px-5 lg:px-10 no-scrollbar"
-          id="essay-filters"
-        >
-          {
-            tags.map((tag) => (
-              <button
-                class={`tag-buttons py-2.5 font-mono text-accents uppercase cursor-pointer text-bark/40 [&.active]:text-bark ${tag === "All" ? "active" : ""}`}
-                data-filter={tag}
-              >
-                {tag}
-              </button>
-            ))
-          }
-        </div>
-
-        <!-- Essays Grid -->
-        <div
-          class="grid grid-cols-1 gap-y-5 lg:gap-y-10 lg:grid-cols-[33.33%_33.33%_33.33%] pt-6 pb-10 lg:pt-10 lg:pb-20"
-          id="essay-grid"
-        >
-          {
-            essays.map((essay: Essay) => {
-              const formattedDate = new Date(essay.date).toLocaleDateString(
-                "en-AU",
-                {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                },
-              );
-              return (
-                <div class="px-5 essay-card" data-tag={essay.tag}>
-                  <a href={`/essays/${essay.slug}`} class="block h-full">
-                    <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full">
-                      <img
-                        src={cdnUrl(essay.image)}
-                        alt=""
-                        class="w-full h-[200px] object-cover"
-                      />
-                      <div class="p-5 flex flex-col gap-5">
-                        <div>
-                          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
-                            {essay.title}
-                          </div>
-                          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5">
-                            {essay.description}
-                          </div>
-                        </div>
-                        <div
-                          class="w-full"
-                          style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                <div class="flex justify-between items-center">
+                  <div class="flex gap-4 items-center">
+                    {
+                      featured.authorImage ? (
+                        <img
+                          src={cdnUrl(featured.authorImage)}
+                          alt={featured.author}
+                          class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
                         />
-                        <div class="flex justify-between items-center">
-                          <div class="flex gap-4 items-center">
-                            {essay.authorImage ? (
-                              <img
-                                src={cdnUrl(essay.authorImage)}
-                                alt={essay.author}
-                                class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
-                              />
-                            ) : (
-                              <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
-                            )}
-                            <div>
-                              <div class="text-accents font-mono text-bark uppercase">
-                                {essay.author}
-                              </div>
-                              <div class="text-accents font-mono text-bark/40 uppercase">
-                                {formattedDate}
-                              </div>
-                            </div>
-                          </div>
-                          <Button
-                            class="px-2.5! py-2.5! h-fit text-accents"
-                            text="Read Essay"
-                            bgColor="bg-coast"
-                            textColor="text-mist"
-                          />
-                        </div>
+                      ) : (
+                        <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
+                      )
+                    }
+                    <div>
+                      <div class="text-accents font-mono text-bark uppercase">
+                        {featured.author}
+                      </div>
+                      <div class="text-accents font-mono text-bark/40 uppercase">
+                        {featuredDate}
                       </div>
                     </div>
-                  </a>
+                  </div>
+                  <Button
+                    class="px-2.5! py-2.5! h-fit text-accents"
+                    text="Read Essay"
+                    bgColor="bg-coast"
+                    textColor="text-mist"
+                  />
                 </div>
-              );
-            })
-          }
+              </div>
+            </div>
+          </a>
+
+          <!-- Essays -->
+          <section class="grid-lines relative">
+            <!-- Filter Bar -->
+            <div
+              class="flex gap-10 overflow-x-scroll lg:gap-8 px-5 lg:px-10 no-scrollbar"
+              id="essay-filters"
+            >
+              {
+                tags.map((tag) => (
+                  <button
+                    class={`tag-buttons py-2.5 font-mono text-accents uppercase cursor-pointer text-bark/40 [&.active]:text-bark ${tag === "All" ? "active" : ""}`}
+                    data-filter={tag}
+                  >
+                    {tag}
+                  </button>
+                ))
+              }
+            </div>
+
+            <!-- Essays Grid -->
+            <div
+              class="grid grid-cols-1 gap-y-5 lg:gap-y-10 lg:grid-cols-[33.33%_33.33%_33.33%] pt-6 pb-10 lg:pt-10 lg:pb-20"
+              id="essay-grid"
+            >
+              {
+                essays.map((essay: Essay) => {
+                  const formattedDate = new Date(essay.date).toLocaleDateString(
+                    "en-AU",
+                    {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    },
+                  );
+                  return (
+                    <div class="px-5 essay-card" data-tag={essay.tag}>
+                      <a href={`/essays/${essay.slug}`} class="block h-full">
+                        <div class="bg-[#E4DECC] border-[0.5px] border-bark rounded-[6px] overflow-clip h-full">
+                          <img
+                            src={cdnUrl(essay.image)}
+                            alt=""
+                            class="w-full h-[200px] object-cover"
+                          />
+                          <div class="p-5 flex flex-col gap-5">
+                            <div>
+                              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark">
+                                {essay.title}
+                              </div>
+                              <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 mt-2.5">
+                                {essay.description}
+                              </div>
+                            </div>
+                            <div
+                              class="w-full"
+                              style="border-top: 0.5px dashed; border-color: #463C2E4D; background-image: none; border-image: repeating-linear-gradient(to right, #463C2E4D 0px, #463C2E4D 6px, transparent 6px, transparent 8px) 1;"
+                            />
+                            <div class="flex justify-between items-center">
+                              <div class="flex gap-4 items-center">
+                                {essay.authorImage ? (
+                                  <img
+                                    src={cdnUrl(essay.authorImage)}
+                                    alt={essay.author}
+                                    class="h-12 w-12 rounded-[2px] object-cover hidden lg:block"
+                                  />
+                                ) : (
+                                  <div class="bg-khaki h-12 w-12 rounded-[2px] hidden lg:block" />
+                                )}
+                                <div>
+                                  <div class="text-accents font-mono text-bark uppercase">
+                                    {essay.author}
+                                  </div>
+                                  <div class="text-accents font-mono text-bark/40 uppercase">
+                                    {formattedDate}
+                                  </div>
+                                </div>
+                              </div>
+                              <Button
+                                class="px-2.5! py-2.5! h-fit text-accents"
+                                text="Read Essay"
+                                bgColor="bg-coast"
+                                textColor="text-mist"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  );
+                })
+              }
+            </div>
+          </section>
+        </>
+      ) : (
+        <!-- No essays yet -->
+        <div class="flex flex-col items-center justify-center py-20 lg:py-40 px-5">
+          <div class="text-h3-mobile lg:text-h3 text-bark text-center">Essays Coming Soon</div>
+          <div class="text-paragraphs-mobile lg:text-paragraphs text-bark/40 text-center mt-5 max-w-[600px]">
+            We're working on a series of essays on manufacturing capability, economic strategy, and long-term national productivity.
+          </div>
+          <a href="/get-involved" class="mt-10">
+            <Button text="Get Involved" />
+          </a>
         </div>
-      </section>
+      )}
 
       <Contact
         heading={["What are you doing to ", "manifest Hyperaustralia?"]}

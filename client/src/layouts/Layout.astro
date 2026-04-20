@@ -78,6 +78,15 @@ const schemaList = [
     }
     <link rel="icon" type="image/svg+xml" href={cdnUrl('/favicon.svg')} />
     <title>{title}</title>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7F0YWDS05"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-X7F0YWDS05');
+    </script>
   </head>
   <body class="overflow-x-hidden">
     <div class="min-h-screen flex flex-col">

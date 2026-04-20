@@ -13,6 +13,7 @@ export interface ProjectConfig {
   status: 'Live' | 'Example' | 'Coming Soon';
   group: string;
   path: string;
+  image?: string;
   features: string[];
   chart?: {
     type: ChartType;
@@ -73,6 +74,7 @@ export const PROJECTS: ProjectConfig[] = [
     status: 'Live',
     group: '💡 Innovation & Industry',
     path: '/projects/what-can-australia-build',
+    image: '/what-can-australia-build-cover.jpg',
     features: [
       'Product search functionality',
       'Australian manufacturer database',
@@ -88,6 +90,7 @@ export const PROJECTS: ProjectConfig[] = [
     status: 'Live',
     group: '💡 Innovation & Industry',
     path: '/projects/stock-tracker',
+    image: '/asx-share-tracker-cover.jpg',
     features: [
       'Live ASX price data via Markit API',
       '1-month sparkline charts via Yahoo Finance',
