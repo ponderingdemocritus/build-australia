@@ -7,7 +7,7 @@ image: "/satdish.jpg"
 tag: "Manufacturing"
 featured: true
 authorImage: "/machine.png"
-related: ["sovereign-steel", "critical-minerals-opportunity", "what-korea-did-right"]
+related: []
 ---
 
 There's a common assumption in Australia that we don't make things anymore. That the ships have sailed, the factories have closed, and our role in the global economy is to dig things up and send them overseas.
