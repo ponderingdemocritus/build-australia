@@ -42,12 +42,15 @@ const {
 
 const canonicalHref = toAbsoluteUrl(canonicalUrl ?? Astro.url.pathname);
 const ogImageUrl = toAbsoluteUrl(ogImage);
-const pageSchema = createWebPageSchema(title, description, canonicalHref);
+
+// Only add auto-generated WebPage schema if the page didn't provide its own jsonLd
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const hasWebPageSchema = extraSchemas.some((s) => s?.['@type'] === 'WebPage');
 const schemaList = [
   createOrganizationSchema(),
   createWebsiteSchema(),
-  pageSchema,
-  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+  ...(hasWebPageSchema ? [] : [createWebPageSchema(title, description, canonicalHref)]),
+  ...extraSchemas,
 ];
 ---
 
@@ -78,15 +81,6 @@ const schemaList = [
     }
     <link rel="icon" type="image/svg+xml" href={cdnUrl('/favicon.svg')} />
     <title>{title}</title>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7F0YWDS05"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-X7F0YWDS05');
-    </script>
   </head>
   <body class="overflow-x-hidden">
     <div class="min-h-screen flex flex-col">
@@ -96,5 +90,14 @@ const schemaList = [
       </main>
       <Footer />
     </div>
+
+    <!-- Google Analytics (deferred to avoid blocking render) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-X7F0YWDS05');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7F0YWDS05"></script>
   </body>
 </html>

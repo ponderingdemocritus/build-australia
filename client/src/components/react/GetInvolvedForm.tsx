@@ -157,6 +157,7 @@ export function GetInvolvedForm() {
           value={formData.location}
           onChange={(e) => handleInputChange('location', e.target.value)}
           required
+          aria-label="Location"
         >
           <option value="" disabled>Location</option>
           <option value="nsw">New South Wales</option>

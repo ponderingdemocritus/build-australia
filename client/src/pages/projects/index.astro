@@ -2,6 +2,7 @@
 import Contact from "@/components/homepage/Contact.astro";
 import ExploreProjects from "@/components/what-australia-builds/explore-projects.astro";
 import { PROJECTS_COPY, SHARED_CONTACT_COPY } from "@/data/site-copy";
+import { cdnUrl } from "@/lib/cdn";
 import Layout from "@/layouts/Layout.astro";
 ---
 
@@ -11,7 +12,7 @@ import Layout from "@/layouts/Layout.astro";
     style="--grid-line-color: #F8F6E880"
   >
     <img
-      src="/MOBILE-AQUA-FARM.webp"
+      src={cdnUrl("/MOBILE-AQUA-FARM.webp")}
       alt="Aquaculture farm representing Australian innovation"
       width="1920"
       height="635"
