@@ -14,7 +14,7 @@ There's a common assumption in Australia that we don't make things anymore. That
 
 The data tells a different story.
 
-We built a database. We asked a simple question: *What can Australia build?* The answer surprised us.
+We built a database. We asked a simple question: *What Can Australia Build?* The answer surprised us.
 
 Across **80+ products** and **15 categories**, we found Australian companies manufacturing things most people don't know about. Incat in Hobart built the world's largest battery-electric ship. CSL in Melbourne operates the largest plasma fractionation facility in the Southern Hemisphere, turning donated blood into life-saving therapies. Orica, headquartered in Melbourne, supplies mining explosives to operations in over 100 countries.
 

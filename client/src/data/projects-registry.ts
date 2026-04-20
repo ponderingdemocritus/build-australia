@@ -69,7 +69,7 @@ export const PROJECTS: ProjectConfig[] = [
   // },
   {
     slug: 'what-can-australia-build',
-    title: 'What can Australia Build?',
+    title: 'What Can Australia Build?',
     description: 'A searchable database tool that lets people discover what goods are manufactured in Australia, with manufacturer links and context.',
     status: 'Live',
     group: '💡 Innovation & Industry',

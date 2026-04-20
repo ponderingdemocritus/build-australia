@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { DatabaseBrowser } from '../../../components/react/DatabaseBrowser';
 import { createDatasetSchema, createWebPageSchema } from '../../../lib/seo';
 
-const pageTitle = 'Browse Database - What can Australia Build?';
+const pageTitle = 'Browse Database - What Can Australia Build?';
 const pageDescription =
   "Browse Build Australia's full product database by category and local manufacturing status.";
 const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/database';
@@ -15,7 +15,7 @@ const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-bui
   canonicalUrl={canonicalUrl}
   jsonLd={[
     createWebPageSchema(pageTitle, pageDescription, canonicalUrl),
-    createDatasetSchema('What can Australia Build? database browser', pageDescription, canonicalUrl),
+    createDatasetSchema('What Can Australia Build? database browser', pageDescription, canonicalUrl),
   ]}
 >
   <DatabaseBrowser client:load />

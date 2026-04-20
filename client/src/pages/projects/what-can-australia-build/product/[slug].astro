@@ -12,12 +12,12 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const product = getProductBySlug(slug);
-const title = product ? `${product.name} - What can Australia Build?` : 'Product Not Found';
+const title = product ? `${product.name} - What Can Australia Build?` : 'Product Not Found';
 const canonicalUrl = `https://buildaustralia.com/projects/what-can-australia-build/product/${slug}`;
 const productLinks = product ? getLinksByProductId(product.id) : [];
 const description = product
   ? buildProductDescription(product, productLinks)
-  : 'This product could not be found in the What can Australia Build? dataset.';
+  : 'This product could not be found in the What Can Australia Build? dataset.';
 const jsonLd = product
   ? [
       createWebPageSchema(title, description, canonicalUrl),
@@ -34,7 +34,7 @@ const jsonLd = product
   jsonLd={jsonLd}
 >
   <div class="min-h-screen bg-[#FAF8F3]">
-    <h1 class="sr-only">{product ? product.name : 'Product Not Found'} - What can Australia Build?</h1>
+    <h1 class="sr-only">{product ? product.name : 'Product Not Found'} - What Can Australia Build?</h1>
     <ProductExplorerCanvas initialProductSlug={slug} client:only="react" />
   </div>
 </Layout>
