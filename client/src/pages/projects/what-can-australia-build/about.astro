@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { createWebPageSchema } from '../../../lib/seo';
+import { siteUrl } from '../../../lib/site';
+import { WCAB_ABOUT_COPY } from '../../../data/site-copy';
 
 const pageTitle = 'About What Can Australia Build? - Build Australia';
 const pageDescription =
   "Learn how the What Can Australia Build? project tracks local manufacturing capability and verified source evidence.";
-const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/about';
+const canonicalUrl = siteUrl('/projects/what-can-australia-build/about');
 ---
 
 <Layout
@@ -30,10 +32,9 @@ const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-bui
         <!-- Header -->
         <div class="text-center mb-12">
           <div class="text-4xl mb-4">🦘</div>
-          <h1 class="text-4xl font-bold mb-4">What Can Australia Build?</h1>
+          <h1 class="text-4xl font-bold mb-4">{WCAB_ABOUT_COPY.title}</h1>
           <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A tool to help Australians discover what goods are manufactured locally,
-            supporting Australian-made products and industries.
+            {WCAB_ABOUT_COPY.description}
           </p>
         </div>
 
@@ -44,12 +45,10 @@ const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-bui
             <div>
               <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
               <p class="text-foreground text-lg leading-relaxed mb-4">
-                For users, "What Can Australia Build?" is a tool that lets people learn and realize
-                what goods are built in Australia.
+                {WCAB_ABOUT_COPY.mission[0]}
               </p>
               <p class="text-foreground text-lg leading-relaxed">
-                Over the long run, we hope this can educate and inspire more Australians to
-                build, buy, and support manufacturing in Australia.
+                {WCAB_ABOUT_COPY.mission[1]}
               </p>
             </div>
           </div>

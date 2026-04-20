@@ -3,8 +3,10 @@ import { getCollection, render } from "astro:content";
 import { cdnUrl } from "@/lib/cdn";
 import Layout from "../../layouts/Layout.astro";
 import { createArticleSchema } from "../../lib/seo";
+import { siteUrl } from "../../lib/site";
 import Button from "@/components/Button.astro";
 import Contact from "@/components/homepage/Contact.astro";
+import { SHARED_CONTACT_COPY } from "@/data/site-copy";
 
 export async function getStaticPaths() {
   const essays = await getCollection("essays");
@@ -26,7 +28,7 @@ const related =
     ? allEssays.filter((e) => relatedSlugs.includes(e.id))
     : allEssays.filter((e) => e.id !== essay.id).slice(0, 3);
 
-const canonicalUrl = `https://buildaustralia.com/essays/${essay.id}`;
+const canonicalUrl = siteUrl(`/essays/${essay.id}`);
 const formattedDate = new Date(date).toLocaleDateString("en-AU", {
   day: "numeric",
   month: "long",
@@ -253,10 +255,7 @@ const tocHeadings = headings.filter(
 
     <Contact
       heading={["What are you doing to ", "manifest Hyperaustralia?"]}
-      paragraphs={[
-        "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
-        "High agency, with high expectations that we can build a better Australia.",
-      ]}
+      paragraphs={SHARED_CONTACT_COPY.paragraphs}
     />
   </div>
 </Layout>

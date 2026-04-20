@@ -4,6 +4,7 @@ import { ShopProductDetail } from '../../../components/react/shop/ShopProductDet
 import { shopifyFetch, normalizeProducts, normalizeProduct, PRODUCTS_QUERY, PRODUCT_RECOMMENDATIONS_QUERY } from '../../../lib/shopify';
 import type { ShopifyProduct } from '../../../lib/shopify/types';
 import type { ShopifyConnection } from '../../../lib/shopify/types';
+import { siteUrl } from '../../../lib/site';
 
 interface ProductsResponse {
   products: ShopifyConnection<any>;
@@ -51,7 +52,7 @@ const { product, recommendations } = Astro.props as {
 };
 const title = `${product.title} - Store - Build Australia`;
 const description = product.description?.slice(0, 160) || `Shop ${product.title} at Build Australia.`;
-const canonicalUrl = `https://buildaustralia.com/store/product/${product.handle}`;
+const canonicalUrl = siteUrl(`/store/product/${product.handle}`);
 ---
 
 <Layout

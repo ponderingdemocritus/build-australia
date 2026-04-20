@@ -1,7 +1,9 @@
 import type { Link, Product } from '../data/australia-build-database';
 import { toIsoDate } from './date';
+import { SITE_URL } from './site';
 
-export const SITE_URL = 'https://build-australia.pages.dev';
+export { SITE_URL } from './site';
+
 export const DEFAULT_OG_IMAGE_PATH = '/api/images/og-image-ba.jpeg';
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 export const DEFAULT_DESCRIPTION =

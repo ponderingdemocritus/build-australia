@@ -3,8 +3,10 @@ import { getCollection } from "astro:content";
 import { cdnUrl } from "@/lib/cdn";
 import Layout from "../../layouts/Layout.astro";
 import { createWebPageSchema } from "../../lib/seo";
+import { siteUrl } from "../../lib/site";
 import Button from "@/components/Button.astro";
 import Contact from "@/components/homepage/Contact.astro";
+import { SHARED_CONTACT_COPY } from "@/data/site-copy";
 
 // Fetch from the content directory
 const allEssays = await getCollection("essays");
@@ -36,7 +38,7 @@ const tags = ["All", ...uniqueTags];
 const pageTitle = "Essays - Build Australia";
 const pageDescription =
   "Read Build Australia essays on manufacturing capability, economic strategy, and long-term national productivity.";
-const canonicalUrl = "https://buildaustralia.com/essays";
+const canonicalUrl = siteUrl("/essays");
 ---
 
 <Layout
@@ -232,10 +234,7 @@ const canonicalUrl = "https://buildaustralia.com/essays";
 
       <Contact
         heading={["What are you doing to ", "manifest Hyperaustralia?"]}
-        paragraphs={[
-          "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
-          "High agency, with high expectations that we can build a better Australia.",
-        ]}
+        paragraphs={SHARED_CONTACT_COPY.paragraphs}
       />
     </section>
   </div>

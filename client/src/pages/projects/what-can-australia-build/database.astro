@@ -2,11 +2,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import { DatabaseBrowser } from '../../../components/react/DatabaseBrowser';
 import { createDatasetSchema, createWebPageSchema } from '../../../lib/seo';
+import { siteUrl } from '../../../lib/site';
 
 const pageTitle = 'Browse Database - What Can Australia Build?';
 const pageDescription =
   "Browse Build Australia's full product database by category and local manufacturing status.";
-const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/database';
+const canonicalUrl = siteUrl('/projects/what-can-australia-build/database');
 ---
 
 <Layout

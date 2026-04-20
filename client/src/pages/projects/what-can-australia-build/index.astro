@@ -2,11 +2,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import { ProductExplorerCanvas } from '../../../components/ProductExplorerCanvas';
 import { createDatasetSchema, createWebPageSchema } from '../../../lib/seo';
+import { siteUrl } from '../../../lib/site';
 
 const pageTitle = 'What Australia Builds - Build Australia';
 const pageDescription =
   "Explore Build Australia's searchable dataset of products made in Australia, local manufacturers, and verified sources.";
-const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build';
+const canonicalUrl = siteUrl('/projects/what-can-australia-build');
 ---
 
 <Layout

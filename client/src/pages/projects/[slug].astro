@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS } from '../../data/projects-registry';
 import { createWebPageSchema } from '../../lib/seo';
+import { siteUrl } from '../../lib/site';
 
 export function getStaticPaths() {
   const dedicatedProjectRoutes = new Set(['what-can-australia-build', 'stock-tracker']);
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const canonicalUrl = `https://buildaustralia.com/projects/${project.slug}`;
+const canonicalUrl = siteUrl(`/projects/${project.slug}`);
 const description = project.description;
 
 // Redirect to the project's actual path if it exists

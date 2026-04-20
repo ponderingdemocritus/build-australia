@@ -8,11 +8,12 @@ import BuildParallax from "@/components/homepage/BuildParallax.astro";
 import { createWebPageSchema } from "@/lib/seo";
 import { cdnUrl } from "@/lib/cdn";
 import TheLatest from "@/components/homepage/TheLatest.astro";
+import { siteUrl } from "@/lib/site";
+import { HOME_COPY, SHARED_CONTACT_COPY } from "@/data/site-copy";
 
-const pageTitle = "Build Australia";
-const pageDescription =
-  "Build Australia is a movement and mindset shift to shake this country out of stagnation. Join us.";
-const canonicalUrl = "https://buildaustralia.com/";
+const pageTitle = HOME_COPY.title;
+const pageDescription = HOME_COPY.description;
+const canonicalUrl = siteUrl("/");
 ---
 
 <Layout
@@ -57,7 +58,7 @@ const canonicalUrl = "https://buildaustralia.com/";
 
     <TextWithTextures
       heading={["The Old Australian", "Dream is dead."]}
-      body="For too long, Australia has relied on digging up rocks, selling houses, and banking on being lucky."
+      body={HOME_COPY.sections[0].body[0]}
     />
 
     <TextWithImage
@@ -77,9 +78,7 @@ const canonicalUrl = "https://buildaustralia.com/";
       ]}
     >
       <span>
-        We have traded the hard yakka of building for the easy comfort of
-        rent-seeking. It has left us with an economy that is fragile, a
-        culture that feels stuck, and a living standard starting to dip.
+        {HOME_COPY.sections[1].body[0]}
       </span>
     </OverviewWithImage>
 
@@ -101,14 +100,11 @@ const canonicalUrl = "https://buildaustralia.com/";
       ]}
     >
       <span>
-        We believe the best way to raise living standards is to build. A shift
-        from rent-seeking to risk-taking.
+        {HOME_COPY.sections[2].body[0]}
       </span>
       <br /><br />
       <span>
-        We need capital flowing into productive and creative industries -
-        companies, factories, infrastructure, culture, and abundant energy - not
-        just investment properties.
+        {HOME_COPY.sections[2].body[1]}
       </span>
     </OverviewWithImage>
 
@@ -130,16 +126,12 @@ const canonicalUrl = "https://buildaustralia.com/";
       ]}
     >
       <span>
-        Industry at scale creates the high-wage jobs and lower costs that allow
-        Australian families to thrive, rather than just survive. It ensures our
-        children inherit a nation of opportunity, not just a housing market they
-        can’t afford.
+        {HOME_COPY.sections[3].body[0]}
       </span>
       <br />
       <br />
       <span>
-        We have the land, the potential energy, the creativity, and the talent. Now we need the
-        courage.
+        {HOME_COPY.sections[3].body[1]}
       </span>
     </OverviewWithImage>
 
@@ -166,12 +158,8 @@ const canonicalUrl = "https://buildaustralia.com/";
     />
 
     <Contact
-      heading={["Join the", "Movement"]}
-      paragraphs={[
-        "Our community is open and ambitious. We are entrepreneurs, creators, builders. People who believe, who try.",
-        "High agency, with high expectations that we can build a better Australia.",
-      ]}
+      heading={SHARED_CONTACT_COPY.heading}
+      paragraphs={SHARED_CONTACT_COPY.paragraphs}
     />
   </div>
 </Layout>
-

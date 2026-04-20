@@ -1,15 +1,13 @@
 ---
 import Contact from "@/components/homepage/Contact.astro";
+import { GET_INVOLVED_COPY, SHARED_CONTACT_COPY } from "@/data/site-copy";
 import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout title="What Australia Builds - Build Australia">
+<Layout title={`${GET_INVOLVED_COPY.title} - Build Australia`} description={GET_INVOLVED_COPY.description}>
   <Contact
-    heading={["Join the", "Movement"]}
-    paragraphs={[
-      "Our community is open and ambitious. We are entrepreneurs, creators, builders, creatives,  and technologists, tradespeople and technologists. People who believe, and who try.",
-      "High agency, with high expectations that we can build a better Australia.",
-    ]}
+    heading={SHARED_CONTACT_COPY.heading}
+    paragraphs={[GET_INVOLVED_COPY.description, SHARED_CONTACT_COPY.paragraphs[1]]}
     parentClass=" lg:pt-24"
     contentClass="relative pt-20 lg:pt-0 lg:border-t-[0.5px] lg:border-t-mist "
     gridLinesOn="child"

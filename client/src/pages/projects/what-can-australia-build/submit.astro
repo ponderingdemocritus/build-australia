@@ -2,11 +2,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import { SubmitForm } from '../../../components/react/SubmitForm';
 import { createWebPageSchema } from '../../../lib/seo';
+import { siteUrl } from '../../../lib/site';
 
 const pageTitle = 'Submit a Manufacturer - What Can Australia Build?';
 const pageDescription =
   "Submit a manufacturer update to improve Build Australia's product and supply-chain coverage.";
-const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/submit';
+const canonicalUrl = siteUrl('/projects/what-can-australia-build/submit');
 ---
 
 <Layout

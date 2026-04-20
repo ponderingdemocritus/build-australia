@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { cdnUrl } from '@/lib/cdn';
+import { MANIFESTO_COPY } from '@/data/site-copy';
 ---
 
 <Layout title="Manifesto - Build Australia">
@@ -8,33 +9,26 @@ import { cdnUrl } from '@/lib/cdn';
     <div class="max-w-4xl mx-auto">
       <header class="text-center mb-12">
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
-          A call to Build Australia
+          {MANIFESTO_COPY.title}
         </h1>
       </header>
 
       <div class="space-y-8 text-lg leading-relaxed">
         <div>
           <p class="mb-4">
-            Build Australia is a movement to shake us out of stagnation and
-            reignite Australian industry, excellence, and ambition. We exist
-            to ensure our luck persists for generations to come.
+            {MANIFESTO_COPY.introduction[0]}
           </p>
 
           <p class="mb-4">
-            We believe Australia is the best country in the world, and with
-            enough courage, we can be better still.
+            {MANIFESTO_COPY.introduction[1]}
           </p>
 
           <p class="mb-4">
-            We will tell a story of forward-looking optimism. A future that
-            inspires Australians to build, dream bigger and unlock our full
-            potential.
+            {MANIFESTO_COPY.introduction[2]}
           </p>
 
           <p>
-            The best way to raise living standards for all Australians is to
-            create value at scale, unlocking builders today so future
-            generations can thrive.
+            {MANIFESTO_COPY.introduction[3]}
           </p>
         </div>
 

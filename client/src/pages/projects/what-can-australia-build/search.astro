@@ -2,11 +2,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import { SearchResults } from '../../../components/react/SearchResults';
 import { createWebPageSchema } from '../../../lib/seo';
+import { siteUrl } from '../../../lib/site';
 
 const pageTitle = 'Search - What Can Australia Build?';
 const pageDescription =
   'Search the Build Australia manufacturing database for products, categories, and local producers.';
-const canonicalUrl = 'https://buildaustralia.com/projects/what-can-australia-build/search';
+const canonicalUrl = siteUrl('/projects/what-can-australia-build/search');
 ---
 
 <Layout
