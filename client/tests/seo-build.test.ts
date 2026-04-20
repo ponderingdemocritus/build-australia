@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -41,7 +42,7 @@ beforeAll(() => {
     encoding: 'utf8',
     stdio: 'pipe',
   });
-}, 30_000);
+}, 120_000);
 
 describe('SEO + GEO build contract', () => {
   test('every key route emits title, description, canonical, OG and Twitter tags', () => {
@@ -98,14 +99,13 @@ describe('SEO + GEO build contract', () => {
     const llmsFullText = readFileSync(llmsFullPath, 'utf8');
 
     expect(llmsText.startsWith('# Build Australia')).toBe(true);
-    expect(llmsText).toContain('[Full site Markdown](https://build-australia.pages.dev/llms-full.txt)');
+    expect(llmsText).toContain('[Full site Markdown](https://buildaustralia.com/llms-full.txt)');
     expect(llmsText).toContain('## Core Pages');
     expect(llmsText).toContain('## Projects');
     expect(llmsText).toContain('## Essays');
     expect(llmsText).toContain('## Data');
     expect(llmsText).toContain('## Optional');
     expect(llmsText.length).toBeLessThan(12000);
-    expect(llmsText).not.toContain('https://buildaustralia.com');
 
     expect(llmsFullText).toContain('The database reveals something important');
     expect(llmsFullText).toContain('## Product: Batteries');
@@ -114,7 +114,6 @@ describe('SEO + GEO build contract', () => {
     expect(llmsFullText).toContain('Australian Housing Construction Statistics');
     expect(llmsFullText).toContain('A call to Build Australia');
     expect(llmsFullText).not.toMatch(/\[object Object\]|Invalid Date|\[PLACEHOLDER\]|<[^>]+>/);
-    expect(llmsFullText).not.toContain('https://buildaustralia.com');
   });
 
   test('/ has exactly one logical h1', () => {

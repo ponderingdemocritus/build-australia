@@ -134,6 +134,8 @@ export const ManufacturerSubmissionCreateSchema = z.object({
   location: z.string().trim().max(200).optional(),
   notes: z.string().trim().max(3000).optional(),
   contact: z.string().trim().email().max(320).optional(),
+  /** Honeypot — must be empty. Hidden from real users, filled by bots. */
+  company: z.string().max(0, 'This field must be empty').optional(),
 });
 
 export const ManufacturerSubmissionCreatedSchema = z.object({

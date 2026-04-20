@@ -9,6 +9,7 @@ import {
   ValidationErrorSchema,
 } from '../schemas';
 import { createManufacturerSubmission } from '../services/submissionsRepository';
+import { getClientIp, hashIp, rateLimit } from '../middleware/spam-protection';
 
 export const submissionsRoutes = new Hono<ApiEnv>();
 
@@ -33,14 +34,23 @@ submissionsRoutes.post(
       },
     },
   }),
+  rateLimit(),
   validator('json', ManufacturerSubmissionCreateSchema, (result, c) => {
     if (!result.success) return validationIssuesError(c, result.error);
   }),
   async (c) => {
+    const body = c.req.valid('json');
+
+    // Honeypot: if the hidden "company" field has a value, silently accept but don't persist.
+    if (body.company) {
+      return c.json({ id: crypto.randomUUID(), status: 'pending' as const, message: 'Submission received' as const }, 201);
+    }
+
     try {
-      const result = await createManufacturerSubmission(c.env, c.req.valid('json'), {
+      const ipHash = (c.get('ipHash' as never) as string | null) ?? await hashIp(getClientIp(c));
+      const result = await createManufacturerSubmission(c.env, body, {
         userAgent: c.req.header('user-agent') ?? null,
-        ipHash: null,
+        ipHash,
       });
       return c.json(result, 201);
     } catch (error) {

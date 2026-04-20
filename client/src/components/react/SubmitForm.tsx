@@ -13,7 +13,8 @@ export function SubmitForm() {
     website: '',
     location: '',
     notes: '',
-    contact: ''
+    contact: '',
+    company: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -67,7 +68,8 @@ export function SubmitForm() {
                     website: '',
                     location: '',
                     notes: '',
-                    contact: ''
+                    contact: '',
+                    company: '',
                   });
                 }}
                 className="w-full"
@@ -205,6 +207,20 @@ export function SubmitForm() {
                 <p className="text-xs text-muted-foreground mt-1">
                   In case we need to follow up with questions
                 </p>
+              </div>
+
+              {/* Honeypot field — hidden from real users, filled by bots */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }}>
+                <label htmlFor="company">Company</label>
+                <input
+                  id="company"
+                  name="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.company ?? ''}
+                  onChange={handleChange}
+                />
               </div>
 
               <div className="bg-muted/50 rounded-lg p-4">

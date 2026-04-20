@@ -2,6 +2,19 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ShopifyCart } from '../src/lib/shopify/types';
 
+// Node 22+ ships a minimal localStorage that lacks .clear()/.removeItem().
+// Replace it with a proper in-memory implementation so the cart-store code works.
+const storage = new Map<string, string>();
+const localStorageShim: Storage = {
+  getItem: (key: string) => storage.get(key) ?? null,
+  setItem: (key: string, value: string) => { storage.set(key, value); },
+  removeItem: (key: string) => { storage.delete(key); },
+  clear: () => { storage.clear(); },
+  get length() { return storage.size; },
+  key: (index: number) => [...storage.keys()][index] ?? null,
+};
+Object.defineProperty(globalThis, 'localStorage', { value: localStorageShim, writable: true });
+
 vi.mock('../src/lib/shopify/cart', () => ({
   addCartLines: vi.fn(),
   createCart: vi.fn(),

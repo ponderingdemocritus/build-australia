@@ -2,7 +2,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { Context } from 'hono';
 import { ZodError } from 'zod';
 
-export const jsonError = (c: Context, status: 400 | 404 | 422 | 500, code: string, message: string) =>
+export const jsonError = (c: Context, status: 400 | 404 | 422 | 429 | 500, code: string, message: string) =>
   c.json({ error: { code, message } }, status);
 
 interface ValidationIssueLike {

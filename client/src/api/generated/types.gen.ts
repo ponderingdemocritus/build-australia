@@ -320,6 +320,7 @@ export type CreateManufacturerSubmissionData = {
         location?: string;
         notes?: string;
         contact?: string;
+        company?: string;
     };
     path?: never;
     query?: never;
